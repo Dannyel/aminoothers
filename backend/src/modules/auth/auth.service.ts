@@ -185,7 +185,7 @@ export class AuthService {
       throw new UnauthorizedException(INVALID_CREDENTIALS);
     if (user.status !== UserStatus.ACTIVE) {
       throw new ForbiddenException(
-        'Su cuenta está bloqueada o inactiva. Comuníquese con la farmacia.',
+        'Su cuenta está bloqueada o inactiva. Comuníquese con la tienda.',
       );
     }
 
@@ -268,7 +268,7 @@ export class AuthService {
       if (current.status !== UserStatus.ACTIVE) {
         // Revierte la transacción: el token no se gasta y la contraseña no cambia.
         throw new ForbiddenException(
-          'Su cuenta está bloqueada o inactiva. Comuníquese con la farmacia.',
+          'Su cuenta está bloqueada o inactiva. Comuníquese con la tienda.',
         );
       }
       // Quien recibió el enlace por correo demostró ser dueño de la dirección.

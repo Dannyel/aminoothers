@@ -37,7 +37,7 @@ export const authMails = {
       subject: 'Acceso al panel administrativo',
       paragraphs: [
         `Hola, ${name}:`,
-        'Se creó su usuario en el panel administrativo de la farmacia. Defina su contraseña con el siguiente enlace, que vence en 72 horas.',
+        'Se creó su usuario en el panel administrativo de la tienda. Defina su contraseña con el siguiente enlace, que vence en 72 horas.',
       ],
       action: { label: 'Definir contraseña', url },
     }),
@@ -47,7 +47,7 @@ export const authMails = {
       subject: 'Se restableció su doble factor',
       paragraphs: [
         `Hola, ${name}:`,
-        'Un administrador restableció el doble factor de su cuenta y se cerraron sus sesiones. En su próximo inicio de sesión deberá configurar de nuevo su app autenticadora. Si usted no lo solicitó, comuníquese con la farmacia.',
+        'Un administrador restableció el doble factor de su cuenta y se cerraron sus sesiones. En su próximo inicio de sesión deberá configurar de nuevo su app autenticadora. Si usted no lo solicitó, comuníquese con la tienda.',
       ],
     }),
 
@@ -56,7 +56,7 @@ export const authMails = {
       subject: 'Su contraseña fue cambiada',
       paragraphs: [
         `Hola, ${name}:`,
-        'La contraseña de su cuenta fue cambiada y se cerraron sus otras sesiones. Si no fue usted, restablezca su contraseña de inmediato y contacte a la farmacia.',
+        'La contraseña de su cuenta fue cambiada y se cerraron sus otras sesiones. Si no fue usted, restablezca su contraseña de inmediato y contacte a la tienda.',
       ],
     }),
 };

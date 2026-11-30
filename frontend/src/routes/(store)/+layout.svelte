@@ -216,7 +216,7 @@
 					{#if info.taxId}<span>NIT {info.taxId}</span>{/if}
 					{#if info.fiscalAddress}<span>{info.fiscalAddress}</span>{/if}
 					{#if info.sanitaryLicense}<span>Licencia sanitaria {info.sanitaryLicense}</span>{/if}
-					{#if info.regentName}<span>Regente farmacéutico: {info.regentName}</span>{/if}
+					{#if info.regentName}<span>Responsable técnico: {info.regentName}</span>{/if}
 				</p>
 				<p class="max-w-4xl">{info.regulatoryNotice}</p>
 			</div>

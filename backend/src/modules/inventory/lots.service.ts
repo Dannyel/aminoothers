@@ -265,7 +265,7 @@ export class LotsService {
     if (!input.expirationDate) {
       if (isMedicine) {
         throw new BadRequestException(
-          'La fecha de vencimiento es obligatoria para medicamentos',
+          'La fecha de vencimiento es obligatoria para productos con principio activo',
         );
       }
       return;

@@ -216,7 +216,7 @@ export class NotificationDispatcherService
     });
     return {
       frontendUrl: this.frontendUrl,
-      storeName: settings?.tradeName ?? 'Farmacia en línea',
+      storeName: settings?.tradeName ?? 'Tienda en línea',
     };
   }
 

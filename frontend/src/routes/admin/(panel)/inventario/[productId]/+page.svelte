@@ -119,7 +119,9 @@
 					type="date"
 					required={isMedicine}
 					value={values?.expirationDate ?? ''}
-					hint={isMedicine ? 'Obligatorio para medicamentos.' : 'Déjelo vacío si no vence.'}
+					hint={isMedicine
+						? 'Obligatorio para productos con principio activo.'
+						: 'Déjelo vacío si no vence.'}
 				/>
 				<TextField
 					label="Fabricación"

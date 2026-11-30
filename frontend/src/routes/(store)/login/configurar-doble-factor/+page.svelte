@@ -9,7 +9,7 @@
 
 <AuthCard
 	title="Proteja su cuenta"
-	subtitle="Para cuidar sus datos de salud y sus compras, la cuenta exige una app autenticadora además de la contraseña."
+	subtitle="Para cuidar sus datos y sus compras, la cuenta exige una app autenticadora además de la contraseña."
 >
 	<MfaEnrollment enrollment={data.enrollment} {form} loginHref={resolve('login')} />
 </AuthCard>

@@ -251,7 +251,7 @@ export class ProductsService {
       }
       if (product.saleCondition !== SaleCondition.OTC) {
         throw new BadRequestException(
-          'En esta versión solo se venden en línea productos de venta libre. Los que requieren receta o son controlados se muestran como venta en farmacia.',
+          'En esta versión solo se venden en línea productos de venta libre. Los que requieren receta o son controlados se muestran como no disponibles en línea.',
         );
       }
     }

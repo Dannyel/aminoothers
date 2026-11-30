@@ -290,7 +290,7 @@ export class OrderWorkflowService {
         tx,
         id,
         actorId,
-        'Paquete devuelto a la farmacia',
+        'Paquete devuelto a la tienda',
       );
     });
   }

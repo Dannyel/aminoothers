@@ -74,7 +74,8 @@
 {#snippet careTab()}
 	<div class="flex max-w-prose flex-col gap-3 text-stone-700">
 		<p>
-			Lea las indicaciones del empaque. Ante cualquier duda, consulte a un profesional de la salud.
+			Producto destinado a investigación de laboratorio. Consérvelo según la ficha (los
+			liofilizados, refrigerados y protegidos de la luz) y manipúlelo con el equipo adecuado.
 		</p>
 		<p class="text-sm text-stone-500">{data.info.regulatoryNotice}</p>
 	</div>
@@ -211,7 +212,7 @@
 				{#if product.availability === 'PHARMACY_ONLY'}
 					<Alert
 						variant="info"
-						messages="Este producto requiere receta médica. Por ahora solo se vende en la farmacia; consulte con su médico o farmacéutico."
+						messages="Este producto no está disponible para compra en línea. Comuníquese con la tienda para más información."
 					/>
 				{:else if product.maxQuantity > 0}
 					<form
@@ -268,7 +269,7 @@
 			tabs={[
 				{ key: 'descripcion', label: 'Descripción', content: descriptionTab },
 				{ key: 'detalles', label: 'Detalles', content: detailsTab },
-				{ key: 'uso', label: 'Uso responsable', content: careTab }
+				{ key: 'uso', label: 'Uso y conservación', content: careTab }
 			]}
 		/>
 	</section>

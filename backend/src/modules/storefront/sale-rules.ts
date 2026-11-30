@@ -48,7 +48,7 @@ export function saleBlocker(product: SaleFacts): string | null {
     return 'El producto ya no está disponible';
   }
   if (product.saleCondition !== SaleCondition.OTC) {
-    return 'Este producto requiere receta médica y solo se vende en la farmacia';
+    return 'Este producto no está disponible para compra en línea';
   }
   if (!product.onlineSaleEnabled) {
     return 'Este producto no está habilitado para la venta en línea';

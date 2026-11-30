@@ -19,7 +19,7 @@
 
 <PageHeading
 	title="Devoluciones"
-	description="Las unidades devueltas solo vuelven al inventario tras la inspección del regente."
+	description="Las unidades devueltas solo vuelven al inventario tras la inspección del responsable técnico."
 />
 
 <form method="get" class="mb-4 flex items-end gap-2">

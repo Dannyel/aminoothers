@@ -54,7 +54,7 @@ export const actions: Actions = {
 			});
 			return {
 				success:
-					'Recibimos su comprobante. La farmacia verificará el pago; el estado del pedido se actualiza en esta página.'
+					'Recibimos su comprobante. La tienda verificará el pago; el estado del pedido se actualiza en esta página.'
 			};
 		} catch (err) {
 			return failFromApi(err, values);

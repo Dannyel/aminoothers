@@ -231,7 +231,7 @@
 					use:enhance={keep}
 				>
 					<label class="flex flex-1 flex-col gap-1">
-						<span class="font-medium text-stone-700">El paquete volvió a la farmacia</span>
+						<span class="font-medium text-stone-700">El paquete volvió a la tienda</span>
 						<input name="note" required maxlength={500} class={field} />
 					</label>
 					<Button type="submit" variant="secondary">Registrar devolución del paquete</Button>
@@ -570,7 +570,8 @@
 				<input name="reason" required maxlength={500} placeholder="Motivo" class={field} />
 				<input name="notes" maxlength={1000} placeholder="Notas (opcional)" class={field} />
 				<p class="text-xs text-stone-500">
-					Las unidades devueltas no vuelven al inventario hasta que el regente las inspeccione.
+					Las unidades devueltas no vuelven al inventario hasta que el responsable técnico las
+					inspeccione.
 				</p>
 				<div><Button type="submit" variant="secondary">Registrar devolución</Button></div>
 			</form>

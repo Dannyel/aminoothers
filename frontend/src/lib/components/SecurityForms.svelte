@@ -101,8 +101,7 @@
 			</form>
 		{/if}
 		<p class="mt-4 text-xs text-stone-500">
-			Si cambia de teléfono y perdió los códigos, pida a la farmacia que restablezca su doble
-			factor.
+			Si cambia de teléfono y perdió los códigos, pida a la tienda que restablezca su doble factor.
 		</p>
 	</section>
 

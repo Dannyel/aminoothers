@@ -122,7 +122,8 @@
 	</div>
 	<p class="text-xs text-stone-500">
 		Deje la cantidad vacía en las líneas que no llegaron. El vencimiento es obligatorio para
-		medicamentos. Toda la recepción se registra o, si hay un error, no se registra nada.
+		productos con principio activo. Toda la recepción se registra o, si hay un error, no se registra
+		nada.
 	</p>
 	{#if pendingItems.length > 0}
 		<div><Button type="submit" loading={submitting}>Registrar recepción</Button></div>

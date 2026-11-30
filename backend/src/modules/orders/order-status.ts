@@ -61,7 +61,7 @@ export const ORDER_STATUS_NAMES: Readonly<Record<OrderStatus, string>> = {
   SHIPPED: 'enviado',
   DELIVERED: 'entregado',
   DELIVERY_FAILED: 'entrega fallida',
-  RETURNED_TO_STORE: 'devuelto a la farmacia',
+  RETURNED_TO_STORE: 'devuelto a la tienda',
   CANCELLED: 'cancelado',
   EXPIRED: 'vencido',
 };

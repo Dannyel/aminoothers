@@ -76,8 +76,7 @@
 		{/if}
 		{#if order.status === 'PAYMENT_IN_REVIEW'}
 			<p class="text-sm text-stone-700">
-				Recibimos su comprobante. La farmacia verifica cada transferencia antes de preparar el
-				pedido.
+				Recibimos su comprobante. La tienda verifica cada transferencia antes de preparar el pedido.
 			</p>
 		{/if}
 		{#if order.cancelReason}
@@ -111,7 +110,7 @@
 			{#if data.bankAccounts.length === 0}
 				<Alert
 					variant="warning"
-					messages="Por ahora no hay cuentas disponibles. Comuníquese con la farmacia."
+					messages="Por ahora no hay cuentas disponibles. Comuníquese con la tienda."
 				/>
 			{:else}
 				<ul class="grid gap-3 sm:grid-cols-2">

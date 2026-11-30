@@ -195,7 +195,7 @@ export const ADMIN_MENU: ReadonlyArray<{ title: string; items: MenuItem[] }> = [
 			{
 				href: resolve('admin/configuracion'),
 				match: '/admin/configuracion',
-				label: 'Farmacia',
+				label: 'Tienda',
 				permission: 'settings.manage'
 			},
 			{

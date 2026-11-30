@@ -133,7 +133,7 @@ export class EnvironmentVariables {
   /** Nombre que muestran las apps autenticadoras. */
   @IsString()
   @IsNotEmpty()
-  MFA_ISSUER: string = 'Farmacia en línea';
+  MFA_ISSUER: string = 'Tienda en línea';
 
   // ─── Archivos ──────────────────────────────────────────────────────────────
 

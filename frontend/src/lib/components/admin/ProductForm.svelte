@@ -185,7 +185,7 @@
 		/>
 		<div class="text-sm text-stone-600 sm:self-end">
 			{#if saleCondition !== 'OTC'}
-				No se vende en línea en esta versión; se muestra como «venta en farmacia».
+				No se vende en línea en esta versión; se muestra como «no disponible en línea».
 			{/if}
 		</div>
 		<TextField

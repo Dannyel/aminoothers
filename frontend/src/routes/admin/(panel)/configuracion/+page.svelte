@@ -16,7 +16,7 @@
 </script>
 
 <PageHeading
-	title="Configuración de la farmacia"
+	title="Configuración de la tienda"
 	description="Datos que muestra la tienda y parámetros de los pedidos."
 />
 
@@ -58,7 +58,7 @@
 
 	<form method="post" action="?/update" class="flex flex-col gap-6" use:enhance={keep}>
 		<section class={box}>
-			<h2 class="font-semibold text-stone-900 sm:col-span-2">Datos de la farmacia</h2>
+			<h2 class="font-semibold text-stone-900 sm:col-span-2">Datos de la tienda</h2>
 			<TextField
 				label="Nombre comercial"
 				name="tradeName"
@@ -100,7 +100,7 @@
 		<section class={box}>
 			<h2 class="font-semibold text-stone-900 sm:col-span-2">Información regulatoria</h2>
 			<p class="text-sm text-stone-600 sm:col-span-2">
-				El texto exacto debe validarlo el regente farmacéutico con las disposiciones vigentes.
+				El texto exacto debe validarlo el responsable técnico con las disposiciones vigentes.
 			</p>
 			<TextField
 				label="Licencia sanitaria del establecimiento"
@@ -109,7 +109,7 @@
 				value={s.sanitaryLicense ?? ''}
 			/>
 			<TextField
-				label="Regente farmacéutico"
+				label="Responsable técnico"
 				name="regentName"
 				maxlength={150}
 				value={s.regentName ?? ''}

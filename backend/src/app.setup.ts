@@ -53,7 +53,7 @@ export function configureApp(app: NestExpressApplication): void {
     const document = SwaggerModule.createDocument(
       app,
       new DocumentBuilder()
-        .setTitle('Farmacia en línea · API')
+        .setTitle('Tienda en línea · API')
         .setDescription('API REST de la tienda y del panel administrativo.')
         .setVersion('1')
         .addBearerAuth()

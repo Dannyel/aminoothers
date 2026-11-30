@@ -152,7 +152,7 @@ export const PERMISSION_CATALOG: ReadonlyArray<{
     code: PERMISSIONS.SETTINGS_MANAGE,
     module: 'settings',
     description:
-      'Configurar los datos de la farmacia, los parámetros de pedidos, los métodos de envío, las mensajerías y las cuentas bancarias',
+      'Configurar los datos de la tienda, los parámetros de pedidos, los métodos de envío, las mensajerías y las cuentas bancarias',
   },
   {
     code: PERMISSIONS.ORDERS_READ,

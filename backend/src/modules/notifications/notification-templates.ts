@@ -140,9 +140,9 @@ function statusMessage(p: OrderStatusPayload): {
       };
     case OrderStatus.RETURNED_TO_STORE:
       return {
-        subject: `Su pedido ${label} regresó a la farmacia`,
+        subject: `Su pedido ${label} regresó a la tienda`,
         paragraphs: [
-          `Su pedido ${label} regresó a la farmacia sin entregarse. Comuníquese con nosotros para resolverlo.`,
+          `Su pedido ${label} regresó a la tienda sin entregarse. Comuníquese con nosotros para resolverlo.`,
         ],
       };
     case OrderStatus.CANCELLED:

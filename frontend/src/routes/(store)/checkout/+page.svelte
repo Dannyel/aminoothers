@@ -151,7 +151,7 @@
 					<span>
 						<span class="font-medium text-stone-950">{PAYMENT_METHOD_LABELS.BANK_TRANSFER}</span>
 						<span class="block text-stone-600">
-							Reservamos sus productos mientras realiza la transferencia. La farmacia verifica cada
+							Reservamos sus productos mientras realiza la transferencia. La tienda verifica cada
 							pago antes de preparar el pedido.
 						</span>
 					</span>

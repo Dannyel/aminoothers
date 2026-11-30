@@ -157,7 +157,7 @@ export const AVAILABILITY_LABELS: Record<Availability, string> = {
 	AVAILABLE: 'Disponible',
 	LOW_STOCK: 'Últimas unidades',
 	OUT_OF_STOCK: 'Agotado',
-	PHARMACY_ONLY: 'Venta solo en farmacia',
+	PHARMACY_ONLY: 'No disponible en línea',
 	NOT_FOR_SALE: 'No disponible en línea'
 };
 
@@ -178,7 +178,7 @@ export const ORDER_STATUS_LABELS: Record<OrderStatus, string> = {
 	SHIPPED: 'Enviado',
 	DELIVERED: 'Entregado',
 	DELIVERY_FAILED: 'Entrega fallida',
-	RETURNED_TO_STORE: 'Devuelto a la farmacia',
+	RETURNED_TO_STORE: 'Devuelto a la tienda',
 	CANCELLED: 'Cancelado',
 	EXPIRED: 'Vencido'
 };
@@ -235,7 +235,7 @@ export const SHIPMENT_STATUS_LABELS: Record<ShipmentStatus, string> = {
 	IN_TRANSIT: 'En tránsito',
 	DELIVERED: 'Entregado',
 	FAILED: 'Entrega fallida',
-	RETURNED: 'Devuelto a la farmacia'
+	RETURNED: 'Devuelto a la tienda'
 };
 
 export const RETURN_STATUS_LABELS: Record<ReturnStatus, string> = {
