@@ -552,7 +552,7 @@ model StoreSettings {
   // Información regulatoria (D19): el texto exacto lo provee el regente.
   sanitaryLicense  String? @map("sanitary_license") @db.VarChar(100)
   regentName       String? @map("regent_name") @db.VarChar(150)
-  regulatoryNotice String  @default("La información de esta tienda no sustituye la consulta con un profesional de la salud.") @map("regulatory_notice") @db.VarChar(2000)
+  regulatoryNotice String  @default("Los productos de esta tienda están destinados exclusivamente a investigación de laboratorio. No son aptos para consumo humano ni veterinario.") @map("regulatory_notice") @db.VarChar(2000)
 
   // Pedidos.
   /// Horas para pagar un pedido por transferencia antes de liberar la reserva (D3).

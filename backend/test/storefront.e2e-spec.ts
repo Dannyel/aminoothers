@@ -177,7 +177,7 @@ describe('Tienda: catálogo y configuración (e2e)', () => {
       const info = await http().get('/api/v1/store/info').expect(200);
       expect(info.body).toMatchObject({
         tradeName: 'Farmacia en línea',
-        regulatoryNotice: expect.stringContaining('profesional de la salud'),
+        regulatoryNotice: expect.stringContaining('investigación de laboratorio'),
       });
 
       const updated = await http()
