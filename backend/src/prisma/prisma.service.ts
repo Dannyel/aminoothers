@@ -11,8 +11,12 @@ export class PrismaService
   implements OnModuleInit, OnModuleDestroy
 {
   constructor(config: ConfigService<EnvironmentVariables, true>) {
+    // El adaptador escribe las fechas en UTC sin zona y lee timestamptz como
+    // UTC: la sesión debe estar en UTC, sin importar la zona del servidor.
+    // Si no, las fechas quedan corridas y el SQL con AT TIME ZONE falla.
     const adapter = new PrismaPg({
       connectionString: config.get('DATABASE_URL', { infer: true }),
+      options: '-c TimeZone=UTC',
     });
     super({ adapter });
   }

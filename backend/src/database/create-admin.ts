@@ -75,7 +75,10 @@ async function main(): Promise<void> {
     process.loadEnvFile(process.env.ENV_FILE ?? '.env');
   }
   const prisma = new PrismaClient({
-    adapter: new PrismaPg({ connectionString: process.env.DATABASE_URL }),
+    adapter: new PrismaPg({
+      connectionString: process.env.DATABASE_URL,
+      options: '-c TimeZone=UTC', // ver prisma.service.ts
+    }),
   });
 
   try {
