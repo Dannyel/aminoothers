@@ -1,0 +1,37 @@
+<template>
+  <style>
+    #root { position:absolute; inset:0; overflow:hidden; background: radial-gradient(120% 90% at 70% 40%, #1d3a57 0%, #0e2134 45%, #07131f 100%); }
+    .amb-layer { position:absolute; left:-160px; top:-100px; width:2240px; height:1400px; background:url(assets/peptide-chain.svg) center/cover no-repeat; mix-blend-mode:screen; }
+    #amb-chain-a { opacity:.55; }
+    #amb-chain-b { opacity:.22; transform-origin:50% 50%; }
+    .amb-glow { position:absolute; border-radius:50%; }
+    #amb-glow-ice { width:1100px; height:1100px; left:980px; top:-180px; background:radial-gradient(circle, rgba(143,179,209,.32) 0%, rgba(143,179,209,0) 62%); }
+    #amb-glow-copper { width:900px; height:900px; left:-200px; top:420px; background:radial-gradient(circle, rgba(194,122,78,.22) 0%, rgba(194,122,78,0) 62%); }
+    .amb-p { position:absolute; border-radius:50%; }
+    #amb-vignette { position:absolute; inset:0; background:linear-gradient(90deg, rgba(7,19,31,.75) 0%, rgba(7,19,31,.2) 50%, rgba(7,19,31,0) 100%); }
+  </style>
+  <div id="root" data-composition-id="ambient" data-width="1920" data-height="1080">
+    <div id="amb-glow-ice" class="amb-glow"></div>
+    <div id="amb-glow-copper" class="amb-glow"></div>
+    <div id="amb-chain-b" class="amb-layer"></div>
+    <div id="amb-chain-a" class="amb-layer"></div>
+    <div id="amb-particles"><span id="amb-p0" class="amb-p" style="left:869px;top:605px;width:6px;height:6px;background:#c27a4e;opacity:0.48"></span><span id="amb-p1" class="amb-p" style="left:1128px;top:199px;width:8px;height:8px;background:#c27a4e;opacity:0.53"></span><span id="amb-p2" class="amb-p" style="left:1523px;top:102px;width:6px;height:6px;background:#8fb3d1;opacity:0.29"></span><span id="amb-p3" class="amb-p" style="left:1555px;top:749px;width:4px;height:4px;background:#c27a4e;opacity:0.68"></span><span id="amb-p4" class="amb-p" style="left:1256px;top:665px;width:4px;height:4px;background:#8fb3d1;opacity:0.62"></span><span id="amb-p5" class="amb-p" style="left:121px;top:39px;width:4px;height:4px;background:#8fb3d1;opacity:0.60"></span><span id="amb-p6" class="amb-p" style="left:626px;top:638px;width:4px;height:4px;background:#8fb3d1;opacity:0.54"></span><span id="amb-p7" class="amb-p" style="left:960px;top:715px;width:6px;height:6px;background:#c9dbe9;opacity:0.43"></span><span id="amb-p8" class="amb-p" style="left:1058px;top:1006px;width:4px;height:4px;background:#c9dbe9;opacity:0.39"></span><span id="amb-p9" class="amb-p" style="left:441px;top:312px;width:4px;height:4px;background:#8fb3d1;opacity:0.43"></span><span id="amb-p10" class="amb-p" style="left:1625px;top:417px;width:4px;height:4px;background:#8fb3d1;opacity:0.35"></span><span id="amb-p11" class="amb-p" style="left:1780px;top:57px;width:6px;height:6px;background:#c27a4e;opacity:0.44"></span><span id="amb-p12" class="amb-p" style="left:1087px;top:214px;width:12px;height:12px;background:#c9dbe9;opacity:0.40"></span><span id="amb-p13" class="amb-p" style="left:598px;top:16px;width:6px;height:6px;background:#8fb3d1;opacity:0.31"></span><span id="amb-p14" class="amb-p" style="left:1357px;top:12px;width:6px;height:6px;background:#c27a4e;opacity:0.33"></span><span id="amb-p15" class="amb-p" style="left:1074px;top:483px;width:4px;height:4px;background:#8fb3d1;opacity:0.44"></span><span id="amb-p16" class="amb-p" style="left:737px;top:426px;width:4px;height:4px;background:#8fb3d1;opacity:0.37"></span><span id="amb-p17" class="amb-p" style="left:1864px;top:868px;width:6px;height:6px;background:#8fb3d1;opacity:0.34"></span><span id="amb-p18" class="amb-p" style="left:757px;top:923px;width:12px;height:12px;background:#8fb3d1;opacity:0.27"></span><span id="amb-p19" class="amb-p" style="left:281px;top:477px;width:4px;height:4px;background:#c9dbe9;opacity:0.62"></span><span id="amb-p20" class="amb-p" style="left:741px;top:80px;width:4px;height:4px;background:#8fb3d1;opacity:0.26"></span><span id="amb-p21" class="amb-p" style="left:708px;top:672px;width:4px;height:4px;background:#c27a4e;opacity:0.62"></span><span id="amb-p22" class="amb-p" style="left:261px;top:417px;width:12px;height:12px;background:#8fb3d1;opacity:0.39"></span><span id="amb-p23" class="amb-p" style="left:438px;top:659px;width:12px;height:12px;background:#8fb3d1;opacity:0.32"></span><span id="amb-p24" class="amb-p" style="left:1208px;top:598px;width:12px;height:12px;background:#c27a4e;opacity:0.65"></span><span id="amb-p25" class="amb-p" style="left:1159px;top:455px;width:4px;height:4px;background:#8fb3d1;opacity:0.27"></span><span id="amb-p26" class="amb-p" style="left:1848px;top:257px;width:12px;height:12px;background:#c27a4e;opacity:0.37"></span><span id="amb-p27" class="amb-p" style="left:1582px;top:644px;width:6px;height:6px;background:#8fb3d1;opacity:0.67"></span><span id="amb-p28" class="amb-p" style="left:1876px;top:137px;width:6px;height:6px;background:#8fb3d1;opacity:0.38"></span><span id="amb-p29" class="amb-p" style="left:1761px;top:220px;width:4px;height:4px;background:#8fb3d1;opacity:0.37"></span><span id="amb-p30" class="amb-p" style="left:856px;top:65px;width:4px;height:4px;background:#c9dbe9;opacity:0.42"></span><span id="amb-p31" class="amb-p" style="left:1099px;top:142px;width:6px;height:6px;background:#8fb3d1;opacity:0.65"></span><span id="amb-p32" class="amb-p" style="left:1883px;top:709px;width:12px;height:12px;background:#8fb3d1;opacity:0.52"></span><span id="amb-p33" class="amb-p" style="left:1773px;top:513px;width:6px;height:6px;background:#c9dbe9;opacity:0.68"></span><span id="amb-p34" class="amb-p" style="left:41px;top:687px;width:6px;height:6px;background:#8fb3d1;opacity:0.58"></span><span id="amb-p35" class="amb-p" style="left:612px;top:1079px;width:4px;height:4px;background:#c27a4e;opacity:0.50"></span></div>
+    <div id="amb-vignette"></div>
+  </div>
+  <script>
+    // Bucle continuo: cada movimiento vuelve a su estado inicial al final (12 s).
+    const D = 12;
+    const tl = gsap.timeline({ paused: true });
+    const loop = (sel, to, d = D) => tl.fromTo(sel, { x: 0, y: 0, scale: 1, rotation: 0 }, { ...to, duration: d / 2, ease: "sine.inOut", yoyo: true, repeat: 1 }, 0);
+    loop("#amb-chain-a", { x: -140, y: 24 });
+    loop("#amb-chain-b", { x: 120, y: -30, scale: 1.08, rotation: -2 });
+    loop("#amb-glow-ice", { x: -180, y: 90, scale: 1.12 });
+    loop("#amb-glow-copper", { x: 160, y: -70, scale: 0.9 });
+    // Partículas: deriva vertical determinista, un ciclo completo por bucle.
+    document.querySelectorAll(".amb-p").forEach((el, i) => {
+      const dy = -30 - (i % 5) * 14, dx = ((i % 3) - 1) * 18;
+      loop(el, { x: dx, y: dy });
+    });
+    window.__timelines["ambient"] = tl;
+  </script>
+</template>

@@ -1,30 +1,31 @@
-# Sistema de diseño del frontend: «Carbón y piedra»
+# Sistema de diseño del frontend: «Tinta y cobre»
 
-La tienda se presenta como un comercio en línea moderno y minimalista, no como una farmacia: sin verde dominante, cruces ni símbolos sanitarios. La dirección salió de la skill **UI/UX Pro Max**:
-
-- **Sistema de diseño:** `--design-system "premium minimal ecommerce retail editorial modern"`.
-- **Paleta:** perfil «E-commerce Luxury».
-- **Tipografía:** pareja «Geometric Modern».
+La tienda se especializa en péptidos de investigación. Se presenta como un comercio editorial de laboratorio: azul tinta sobre blanco escarcha, neutros fríos y un acento cobre. No usa verde de farmacia, cruces ni símbolos sanitarios. La paleta sale de las imágenes de referencia (viales azul tinta con detalles de cobre y vidrio esmerilado). El sitio de referencia aminoclub.com solo muestra una verificación de edad sin estilos, así que de él no se tomaron valores.
 
 ## Fundamentos
 
+La escala `stone` de Tailwind se redefine en `src/routes/layout.css` como neutros fríos teñidos de tinta, de modo que todas las clases `stone-*` usan la paleta nueva sin reescribir componentes.
+
 | Rol | Valor | Uso |
 |---|---|---|
-| Primario (`brand-700`, `stone-900`) | `#1C1917` carbón | Botones principales, texto fuerte, estados activos. Contraste 17:1 |
-| Fondo (`canvas`) | `#FAFAF9` blanco roto cálido | Fondo de página |
+| Primario (`brand-700`, `stone-900`) | `#0B1B2B` tinta | Botones principales, texto fuerte, estados activos. Contraste 17:1 |
+| Fondo (`canvas`) | `#F4F6F8` blanco escarcha | Fondo de página |
 | Superficie (`surface`) | `#FFFFFF` | Resúmenes, menús, diálogos |
-| Hundido (`sunken`) | `#F3F2F0` | Fondo de las fotos de producto y de los bloques editoriales |
-| Neutros | escala `stone` | Texto secundario (`stone-500` o más oscuro), bordes (`stone-200` y `stone-300`) |
-| Acento (`accent-700`) | `#C2410C` naranja quemado | **Solo** ofertas, precio rebajado, contador del carrito y avisos de pocas unidades. Contraste 5.2:1 |
+| Hundido (`sunken`) | `#E9EEF2` | Fondo de las fotos de producto |
+| Noche (`night`) | `#07131F` | Portada con video y bandas oscuras |
+| Neutros | escala `stone` (fría) | Texto secundario (`stone-500` o más oscuro, 4.7:1), bordes (`stone-200` y `stone-300`) |
+| Acento (`accent-700`) | `#8C4F2D` cobre | **Solo** ofertas, precio rebajado, contador del carrito y avisos de pocas unidades. 6.1:1 sobre blanco. `accent-300`/`500` solo sobre tinta |
+| Hielo (`ice-200`, `ice-400`) | `#C9DBE9`, `#8FB3D1` | Luces y textos sobre fondos de tinta; nunca texto sobre blanco |
 | Estados | `emerald` (éxito), `amber` (aviso), `red` (error), `sky` (información) | Siempre con texto o ícono, nunca solo color |
 
-**Tipografía:**
+**Tipografía:** pareja «Geometric Modern».
 
 | Uso | Fuente | Detalle |
 |---|---|---|
 | Títulos | Outfit (`font-display`) | Peso 400 a 500 y espaciado negativo en los grandes |
 | Texto | Work Sans (`font-sans`) | 15 px, interlineado 1.6 |
 | Rótulos | Clase `.eyebrow` | 12 px en mayúsculas con espaciado amplio |
+| Datos técnicos | Clase `.spec` (`font-mono`) | 11 px monoespaciada en mayúsculas: dosis, pureza, cifras de la portada |
 
 **Escala de títulos:**
 
@@ -37,13 +38,13 @@ La tienda se presenta como un comercio en línea moderno y minimalista, no como 
 
 **Formas:**
 
-- **Radios:** controles de 8 px; tarjetas de 16 a 24 px; botones y chips en píldora.
-- **Elevación:** casi plana, con bordes de 1 px. La sombra `shadow-raised` es solo para lo que flota: menús, diálogos y el panel de filtros en móvil.
+- **Radios:** controles de 8 px; tarjetas de 16 a 24 px; bandas editoriales `rounded-panel` (28 px); botones y chips en píldora.
+- **Elevación:** casi plana, con bordes de 1 px. Las sombras están teñidas de tinta. `shadow-raised` es solo para lo que flota: menús, diálogos y el panel de filtros en móvil.
 
 **Movimiento:**
 
 - **Transiciones:** de 150 a 300 ms, con la curva `ease-out-soft`.
-- **Entrada de contenido:** `animate-fade-up`.
+- **Entrada de contenido:** `animate-fade-up`; el vial de la portada flota con `animate-float`.
 - **Carga:** siluetas con `.skeleton`.
 - **Preferencia del usuario:** todo se anula con `prefers-reduced-motion`.
 
@@ -57,7 +58,7 @@ La tienda se presenta como un comercio en línea moderno y minimalista, no como 
 
 | Componente | Dónde |
 |---|---|
-| Botón (`primary`, `secondary`, `danger`, `ghost`; tamaños `sm`, `md`, `lg`) | `lib/components/ui/Button.svelte`; para enlaces, las clases `.btn .btn-primary` y `.btn .btn-secondary` |
+| Botón (`primary`, `secondary`, `danger`, `ghost`; tamaños `sm`, `md`, `lg`) | `lib/components/ui/Button.svelte`; para enlaces, `.btn` con `.btn-primary` o `.btn-secondary`, y sobre fondos oscuros `.btn-light` o `.btn-ghost-light` |
 | Campos, selects, casillas y archivos | Estilos base en `src/routes/layout.css`; `TextField` y `SelectField` |
 | Selector de cantidad | `ui/QuantityStepper.svelte` (funciona sin JavaScript) |
 | Pestañas | `ui/Tabs.svelte` (patrón WAI-ARIA, con flechas) |
@@ -72,8 +73,8 @@ La tienda se presenta como un comercio en línea moderno y minimalista, no como 
 ## Páginas de la tienda
 
 - **Portada:**
-  - hero editorial con fotos reales de los productos más recientes;
-  - beneficios, categorías, novedades y ofertas.
+  - hero oscuro con video ambiental de fondo y el vial de la marca;
+  - beneficios, categorías, novedades, banda editorial «Claridad en cada vial» y ofertas.
 - **Catálogo:**
   - filtros laterales (en móvil, un panel desplegable) y chips de filtros activos;
   - orden y paginación, con siluetas mientras carga.
@@ -87,6 +88,16 @@ La tienda se presenta como un comercio en línea moderno y minimalista, no como 
 - **Ofertas:** la API no tiene un filtro de ofertas. La portada toma las vigentes de entre los 48 productos más recientes, que es el máximo por página.
 - **Más vendidos:** no hay sección, porque la API no expone un ranking de ventas. Se decidió no ampliar la API.
 
+## Imágenes y video de la marca
+
+Están en `frontend/static/brand/`. Las ilustraciones de los viales se dibujaron como vectores y se exportaron con VectorCraft; sus textos están en inglés:
+
+- `vial-cutout.webp`: el vial de la portada.
+- `vials-trio.webp`: la banda editorial.
+- `vial-hero.webp`: libre para otros usos.
+
+El fondo de la portada (`hero.webm`, `hero.mp4` y `hero-poster.webp`) es un bucle de 12 s, sin sonido, con cadenas de aminoácidos en movimiento. Se hizo con HyperFrames y su fuente está en `design/hero-video/`. Para cambiarlo: editar `compositions/ambient.html`, renderizar con `npx hyperframes render --output renders/hero.mp4` y volver a codificarlo a 1280 px con ffmpeg (H.264 y VP9, sin audio). Con `prefers-reduced-motion` se muestra solo el póster.
+
 ## Fuentes alojadas en el sitio
 
 La CSP solo permite `font-src 'self'`. Por eso Outfit y Work Sans se sirven desde `static/fonts/`: subconjunto latino, que cubre el español, en formato woff2 variable. Sus licencias OFL están junto a ellas.
@@ -94,6 +105,6 @@ La CSP solo permite `font-src 'self'`. Por eso Outfit y Work Sans se sirven desd
 ## Reglas
 
 - No usar el verde como color de marca ni íconos sanitarios en la interfaz de la tienda. Los textos regulatorios, como la licencia, el regente y el aviso, se mantienen en el pie.
-- El acento naranja se reserva para ofertas y señales puntuales. Las acciones usan carbón.
+- El acento cobre se reserva para ofertas y señales puntuales. Las acciones usan tinta.
 - Los elementos táctiles miden al menos 44 px en pantallas táctiles.
 - Todo texto de interfaz tiene un contraste mínimo de 4.5:1.

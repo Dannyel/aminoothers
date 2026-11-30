@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1000" viewBox="0 0 1000 1000"><defs>
+ <linearGradient id="glass" x1="0" x2="1"><stop offset="0" stop-color="#dfe8f0" stop-opacity=".9"/><stop offset=".25" stop-color="#ffffff" stop-opacity=".55"/><stop offset=".7" stop-color="#eaf1f7" stop-opacity=".45"/><stop offset="1" stop-color="#b9c9d8" stop-opacity=".85"/></linearGradient>
+ <linearGradient id="metal" x1="0" x2="1"><stop offset="0" stop-color="#8a96a3"/><stop offset=".3" stop-color="#eef2f6"/><stop offset=".55" stop-color="#aab5c1"/><stop offset=".8" stop-color="#dfe5eb"/><stop offset="1" stop-color="#7d8995"/></linearGradient>
+ <linearGradient id="capC" x1="0" x2="1"><stop offset="0" stop-color="#8b4a28"/><stop offset=".3" stop-color="#d79a72"/><stop offset=".6" stop-color="#b4683f"/><stop offset="1" stop-color="#7a3f20"/></linearGradient>
+ <linearGradient id="capI" x1="0" x2="1"><stop offset="0" stop-color="#050d16"/><stop offset=".3" stop-color="#2b3f55"/><stop offset=".6" stop-color="#0f1f30"/><stop offset="1" stop-color="#03080e"/></linearGradient>
+ <linearGradient id="capW" x1="0" x2="1"><stop offset="0" stop-color="#c7ced6"/><stop offset=".3" stop-color="#ffffff"/><stop offset=".6" stop-color="#e6ebf0"/><stop offset="1" stop-color="#b3bcc6"/></linearGradient>
+ <linearGradient id="powder" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e3e9ef"/></linearGradient>
+ <radialGradient id="shadow"><stop offset="0" stop-color="#0b1b2b" stop-opacity=".35"/><stop offset="1" stop-color="#0b1b2b" stop-opacity="0"/></radialGradient>
+ <radialGradient id="glow" cx=".5" cy=".42" r=".6"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e6edf3"/></radialGradient>
+ <radialGradient id="inkglow" cx=".62" cy=".4" r=".75"><stop offset="0" stop-color="#1f3a56"/><stop offset=".55" stop-color="#0e2134"/><stop offset="1" stop-color="#07131f"/></radialGradient>
+</defs>
+<g transform="translate(300,95) scale(2.25)">
+  <ellipse cx="100" cy="362" rx="98" ry="10" fill="url(#shadow)"/>
+  <!-- cap -->
+  <rect x="34" y="0" width="132" height="46" rx="10" fill="url(#capC)"/>
+  <rect x="34" y="38" width="132" height="8" fill="#000" opacity=".18"/>
+  <!-- crimp -->
+  <rect x="40" y="44" width="120" height="34" rx="4" fill="url(#metal)"/>
+  <rect x="40" y="70" width="120" height="8" fill="#000" opacity=".12"/>
+  <!-- neck -->
+  <path d="M52 78 H148 V96 C148 104 168 106 176 116 C182 124 184 132 184 144 V340 C184 352 174 360 162 360 H38 C26 360 16 352 16 340 V144 C16 132 18 124 24 116 C32 106 52 104 52 96 Z" fill="url(#glass)" stroke="#c9d6e2" stroke-width="1.2"/>
+  <!-- powder -->
+  <path d="M18 312 C60 304 140 304 182 312 V340 C182 351 173 358 162 358 H38 C27 358 18 351 18 340 Z" fill="url(#powder)"/>
+  <!-- label -->
+  <rect x="16" y="168" width="168" height="128" fill="#0b1b2b"/>
+  <rect x="16" y="168" width="168" height="3" fill="#c27a4e"/>
+  <rect x="16" y="293" width="168" height="3" fill="#c27a4e"/>
+  <text x="100" y="206" text-anchor="middle" font-family="Source Sans 3, sans-serif" font-size="9" letter-spacing="2.4" fill="#c27a4e">RESEARCH GRADE</text>
+  <text x="100" y="240" text-anchor="middle" font-family="Source Sans 3, sans-serif" font-size="27" font-weight="600" fill="#fff">BPC-157</text>
+  <text x="100" y="264" text-anchor="middle" font-family="Source Sans 3, sans-serif" font-size="9.5" letter-spacing="1.1" fill="#fff" opacity=".75">10 MG · PURITY ≥99%</text>
+  <text x="100" y="284" text-anchor="middle" font-family="Source Sans 3, sans-serif" font-size="6.5" letter-spacing="1" fill="#fff" opacity=".55">FOR LABORATORY RESEARCH ONLY</text>
+  <!-- highlights -->
+  <rect x="30" y="140" width="10" height="200" rx="5" fill="#fff" opacity=".45"/>
+  <rect x="160" y="150" width="5" height="180" rx="2.5" fill="#fff" opacity=".25"/>
+  <rect x="48" y="4" width="10" height="34" rx="5" fill="#fff" opacity=".22"/>
+</g></svg>

@@ -7,8 +7,6 @@
 	let { data }: PageProps = $props();
 	const catalogPath = resolve('productos');
 	const categories = $derived(data.categories.filter((c) => c.productCount > 0).slice(0, 6));
-	// Las imágenes del hero son las fotos reales de los productos más recientes.
-	const showcase = $derived(data.latest.filter((p) => p.primaryImageFileId).slice(0, 3));
 	// Columnas según la cantidad, para que la última fila no quede con una tarjeta sola.
 	const categoryCols = $derived(
 		categories.length === 4
@@ -46,78 +44,93 @@
 <!-- eslint-disable svelte/no-navigation-without-resolve -->
 
 <svelte:head>
-	<title>{data.info.tradeName} · Tienda en línea</title>
+	<title>{data.info.tradeName} · Péptidos de investigación</title>
 	<meta
 		name="description"
-		content="Compre en línea en {data.info
+		content="Péptidos de investigación en {data.info
 			.tradeName}. Entrega a domicilio y pago por transferencia o en efectivo al recibir."
 	/>
 </svelte:head>
 
-<!-- Hero -->
-<section class="mx-auto max-w-7xl px-4 pt-10 pb-16 sm:px-6 sm:pt-16 lg:pb-24">
-	<div class="grid items-center gap-12 lg:grid-cols-[1.05fr_1fr] lg:gap-16">
+<!-- Hero: video ambiental de fondo (design/hero-video, HyperFrames) con el vial de la marca. -->
+<section class="relative isolate overflow-hidden bg-night text-white">
+	<video
+		class="absolute inset-0 -z-10 size-full object-cover motion-reduce:hidden"
+		autoplay
+		muted
+		loop
+		playsinline
+		preload="metadata"
+		poster="/brand/hero-poster.webp"
+		aria-hidden="true"
+	>
+		<source src="/brand/hero.webm" type="video/webm" />
+		<source src="/brand/hero.mp4" type="video/mp4" />
+	</video>
+	<img
+		src="/brand/hero-poster.webp"
+		alt=""
+		class="absolute inset-0 -z-10 hidden size-full object-cover motion-reduce:block"
+	/>
+	<div
+		class="absolute inset-0 -z-10 bg-linear-to-r from-night/85 via-night/40 to-transparent"
+		aria-hidden="true"
+	></div>
+
+	<div
+		class="mx-auto grid max-w-7xl items-center gap-6 px-4 pt-14 pb-12 sm:px-6 sm:pt-20 lg:grid-cols-[1.1fr_0.9fr] lg:gap-10 lg:pt-24 lg:pb-20"
+	>
 		<div class="animate-fade-up">
-			<p class="eyebrow">{data.info.tradeName}</p>
+			<p class="spec text-ice-200!">Research grade · Lyophilized</p>
 			<h1
-				class="mt-5 text-[2.75rem] leading-[1.02] font-normal tracking-[-0.035em] sm:text-6xl lg:text-7xl"
+				class="mt-5 text-[2.6rem] leading-[1.02] font-normal tracking-[-0.035em] text-white sm:text-6xl lg:text-[4.5rem]"
 			>
-				Lo que necesita, <span class="text-stone-400">en la puerta de su casa.</span>
+				Péptidos de investigación, <span class="text-ice-200/80">con precisión de laboratorio.</span
+				>
 			</h1>
-			<p class="mt-6 max-w-md text-base text-stone-600 sm:text-lg">
-				Compre en minutos, reciba a domicilio y pague como prefiera: transferencia o efectivo al
-				recibir.
+			<p class="mt-6 max-w-md text-base text-stone-300 sm:text-lg">
+				Un catálogo enfocado en péptidos. Fichas claras, entrega a domicilio y pago por
+				transferencia o en efectivo al recibir.
 			</p>
 			<div class="mt-9 flex flex-wrap gap-3">
-				<a href={catalogPath} class="btn btn-primary min-h-12 px-7"
-					>Comprar ahora <Icon name="arrowRight" class="size-4" /></a
+				<a href={catalogPath} class="btn btn-light min-h-12 px-7"
+					>Ver catálogo <Icon name="arrowRight" class="size-4" /></a
 				>
 				{#if data.offers.length > 0}
-					<a href="#ofertas" class="btn btn-secondary min-h-12 px-7">Ver ofertas</a>
+					<a href="#ofertas" class="btn btn-ghost-light min-h-12 px-7">Ver ofertas</a>
 				{:else}
-					<a href={resolve('categorias')} class="btn btn-secondary min-h-12 px-7">Categorías</a>
+					<a href={resolve('categorias')} class="btn btn-ghost-light min-h-12 px-7">Categorías</a>
 				{/if}
 			</div>
 			{#if data.total > 0}
-				<p class="mt-10 text-sm text-stone-500">
-					<span class="font-display text-2xl font-medium text-stone-950 tabular-nums"
-						>{data.total}</span
-					>
-					productos disponibles en el catálogo
-				</p>
+				<dl class="mt-12 flex gap-10 border-t border-white/15 pt-6">
+					<div>
+						<dt class="spec text-stone-400!">Productos</dt>
+						<dd class="mt-1 font-display text-3xl font-light tabular-nums">{data.total}</dd>
+					</div>
+					{#if categories.length > 0}
+						<div>
+							<dt class="spec text-stone-400!">Líneas</dt>
+							<dd class="mt-1 font-display text-3xl font-light tabular-nums">
+								{categories.length}
+							</dd>
+						</div>
+					{/if}
+				</dl>
 			{/if}
 		</div>
 
-		{#if showcase.length > 0}
-			<div class="grid grid-cols-2 gap-3 sm:gap-4" aria-hidden="true">
-				{#each showcase as product, i (product.id)}
-					<div
-						class="flex items-center justify-center overflow-hidden rounded-3xl {[
-							'row-span-2 aspect-[4/5] h-full bg-sunken',
-							'aspect-square bg-stone-200/60',
-							'aspect-square bg-white ring-1 ring-stone-200'
-						][i]}"
-					>
-						<img
-							src="/media/{product.primaryImageFileId}"
-							alt=""
-							class="size-full object-contain p-8 mix-blend-multiply"
-							fetchpriority={i === 0 ? 'high' : 'auto'}
-						/>
-					</div>
-				{/each}
-			</div>
-		{:else}
-			<div
-				class="flex aspect-[5/4] flex-col justify-end rounded-3xl bg-stone-900 p-8 text-stone-300 sm:p-10"
-			>
-				<Icon name="bag" class="size-10 text-white" strokeWidth={1.25} />
-				<p class="mt-6 font-display text-3xl font-light tracking-tight text-white sm:text-4xl">
-					Comprar en línea nunca fue tan simple.
-				</p>
-				<p class="mt-3 text-sm">Catálogo, carrito y seguimiento de su pedido en un solo lugar.</p>
-			</div>
-		{/if}
+		<div class="relative mx-auto w-full max-w-xs sm:max-w-sm lg:max-w-md" aria-hidden="true">
+			<div class="absolute inset-x-6 top-1/4 bottom-6 rounded-full bg-ice-400/25 blur-3xl"></div>
+			<img
+				src="/brand/vial-cutout.webp"
+				alt=""
+				width="1000"
+				height="1000"
+				class="relative w-full animate-float drop-shadow-[0_40px_40px_rgb(0_0_0/0.45)]"
+				fetchpriority="high"
+			/>
+		</div>
 	</div>
 </section>
 
@@ -163,7 +176,7 @@
 									src="/media/{category.imageFileId}"
 									alt=""
 									loading="lazy"
-									class="absolute right-4 bottom-4 size-20 object-contain opacity-90 transition-transform duration-500 ease-out-soft group-hover:scale-105 sm:size-28 {i ===
+									class="absolute right-4 bottom-4 hidden size-20 object-contain opacity-90 transition-transform duration-500 ease-out-soft group-hover:scale-105 sm:block sm:size-28 {i ===
 									0
 										? ''
 										: 'mix-blend-multiply'}"
@@ -212,6 +225,44 @@
 				{/each}
 			</ul>
 		{/if}
+	</section>
+
+	<!-- Banda editorial: ilustración de viales (VectorCraft) y lo que ofrece la tienda. -->
+	<section
+		aria-labelledby="home-story"
+		class="grid overflow-hidden rounded-panel bg-night text-white lg:grid-cols-2"
+	>
+		<img
+			src="/brand/vials-trio.webp"
+			alt="Tres viales de péptidos liofilizados sobre fondo azul tinta"
+			loading="lazy"
+			width="2400"
+			height="1500"
+			class="aspect-[16/10] size-full self-center mask-radial-from-55% mask-radial-to-80% object-contain"
+		/>
+		<div class="flex flex-col justify-center gap-8 p-8 sm:p-12 lg:p-16">
+			<div>
+				<p class="spec text-ice-200!">Cómo trabajamos</p>
+				<h2 id="home-story" class="mt-3 text-3xl text-white sm:text-4xl">Claridad en cada vial.</h2>
+			</div>
+			<ul class="flex flex-col gap-5 text-stone-300">
+				<li class="flex gap-4">
+					<span class="spec mt-1 text-accent-300!">01</span>
+					<p>Cada ficha muestra presentación, concentración y disponibilidad actualizada.</p>
+				</li>
+				<li class="flex gap-4">
+					<span class="spec mt-1 text-accent-300!">02</span>
+					<p>El precio se confirma antes de pagar, sin cargos sorpresa.</p>
+				</li>
+				<li class="flex gap-4">
+					<span class="spec mt-1 text-accent-300!">03</span>
+					<p>Entrega a domicilio con número de guía para seguir su pedido.</p>
+				</li>
+			</ul>
+			<a href={catalogPath} class="btn btn-light self-start">
+				Explorar el catálogo <Icon name="arrowRight" class="size-4" />
+			</a>
+		</div>
 	</section>
 
 	{#if data.offers.length > 0}

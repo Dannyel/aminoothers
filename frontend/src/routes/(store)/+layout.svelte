@@ -76,7 +76,7 @@
 					name="q"
 					value={search}
 					maxlength={100}
-					placeholder="Buscar productos, marcas o ingredientes"
+					placeholder="Buscar péptidos o productos"
 					class="min-h-11 w-full rounded-full! border-stone-200! bg-white py-2 pr-4 pl-11 text-sm"
 				/>
 			</form>

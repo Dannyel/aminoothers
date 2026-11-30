@@ -2,9 +2,9 @@
 @plugin '@tailwindcss/forms';
 
 /*
- * Sistema de diseño «Carbón y piedra» (docs/diseno.md). Comercio minimalista y editorial:
- * carbón sobre blanco roto cálido, neutros piedra y un único acento naranja quemado
- * reservado para ofertas y señales puntuales.
+ * Sistema de diseño «Tinta y cobre» (docs/diseno.md). Comercio editorial de laboratorio:
+ * azul tinta sobre blanco escarcha, neutros fríos, un acento cobre reservado para ofertas
+ * y señales puntuales, y un azul hielo solo para luces en fondos oscuros.
  * Las fuentes se alojan en el propio sitio, porque la CSP solo permite font-src 'self'.
  */
 
@@ -36,10 +36,27 @@
 	--font-sans: 'Work Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 	--font-display: 'Outfit', 'Work Sans', ui-sans-serif, system-ui, sans-serif;
 
+	--font-mono: ui-monospace, 'SF Mono', 'JetBrains Mono', Menlo, Consolas, monospace;
+
 	/*
-	 * brand = color de interacción principal (carbón). brand-700 (#1c1917) es el de los
-	 * botones primarios: contraste 17:1 sobre blanco. brand-800 es su estado hover.
+	 * Neutros: la escala «stone» se redefine como neutros fríos teñidos de tinta, así cada
+	 * clase stone-* del sitio usa la paleta nueva. stone-900 (#0b1b2b) es la tinta: texto
+	 * principal y botones primarios (contraste 17:1 sobre blanco). stone-500 es el texto
+	 * secundario más claro permitido (4.7:1 sobre blanco).
 	 */
+	--color-stone-50: #f6f8fa;
+	--color-stone-100: #eef2f5;
+	--color-stone-200: #e1e7ed;
+	--color-stone-300: #c8d2dc;
+	--color-stone-400: #93a3b3;
+	--color-stone-500: #627488;
+	--color-stone-600: #4a5b6e;
+	--color-stone-700: #33455a;
+	--color-stone-800: #1b2e43;
+	--color-stone-900: #0b1b2b;
+	--color-stone-950: #06111c;
+
+	/* brand = color de interacción principal (tinta). brand-700 = botones, brand-800 = hover. */
 	--color-brand-50: var(--color-stone-100);
 	--color-brand-100: var(--color-stone-200);
 	--color-brand-200: var(--color-stone-300);
@@ -50,30 +67,54 @@
 	--color-brand-700: var(--color-stone-900);
 	--color-brand-800: var(--color-stone-800);
 	--color-brand-900: var(--color-stone-950);
-	--color-brand-950: #0a0908;
+	--color-brand-950: #040b12;
 
-	/* Acento: solo ofertas, contadores y señales puntuales. accent-700 = 5.2:1 sobre blanco. */
-	--color-accent-50: var(--color-orange-50);
-	--color-accent-100: var(--color-orange-100);
-	--color-accent-200: var(--color-orange-200);
-	--color-accent-500: var(--color-orange-500);
-	--color-accent-600: var(--color-orange-600);
-	--color-accent-700: var(--color-orange-700);
-	--color-accent-800: var(--color-orange-800);
+	/*
+	 * Acento cobre: solo ofertas, contadores y señales puntuales. accent-700 = 6.1:1 sobre
+	 * blanco (texto); accent-500 solo como superficie o sobre tinta (5.3:1 sobre stone-900).
+	 */
+	--color-accent-50: #fbf4ef;
+	--color-accent-100: #f6e5da;
+	--color-accent-200: #ecc8b1;
+	--color-accent-300: #dca27f;
+	--color-accent-500: #c27a4e;
+	--color-accent-600: #a9623a;
+	--color-accent-700: #8c4f2d;
+	--color-accent-800: #713f24;
+
+	/* Hielo: luces y detalles sobre fondos de tinta. Nunca como texto sobre blanco. */
+	--color-ice-200: #c9dbe9;
+	--color-ice-400: #8fb3d1;
 
 	/* Superficies. */
-	--color-canvas: #fafaf9;
+	--color-canvas: #f4f6f8;
 	--color-surface: #ffffff;
-	--color-sunken: #f3f2f0;
+	--color-sunken: #e9eef2;
+	--color-night: #07131f;
 
-	/* Elevación: solo para lo que flota (menús, diálogos, encabezado fijo). */
-	--shadow-card: 0 1px 2px 0 rgb(28 25 23 / 0.04);
-	--shadow-raised: 0 12px 32px -12px rgb(28 25 23 / 0.18), 0 2px 6px -2px rgb(28 25 23 / 0.06);
+	/* Radios: controles y botones en píldora; tarjetas 2xl; medios y bandas 3xl. */
+	--radius-panel: 1.75rem;
+
+	/* Elevación (sombras teñidas de tinta): solo para lo que flota. */
+	--shadow-card: 0 1px 2px 0 rgb(11 27 43 / 0.05);
+	--shadow-raised: 0 16px 40px -16px rgb(11 27 43 / 0.24), 0 2px 6px -2px rgb(11 27 43 / 0.08);
+	--shadow-glow: 0 30px 80px -20px rgb(143 179 209 / 0.45);
 
 	--ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
 
 	--animate-shimmer: shimmer 1.6s linear infinite;
 	--animate-fade-up: fade-up 0.5s var(--ease-out-soft) both;
+	--animate-float: float 7s ease-in-out infinite;
+
+	@keyframes float {
+		0%,
+		100% {
+			transform: translateY(0);
+		}
+		50% {
+			transform: translateY(-14px);
+		}
+	}
 
 	@keyframes shimmer {
 		from {
@@ -231,5 +272,19 @@
 
 	.btn-secondary {
 		@apply border border-stone-300 bg-white text-stone-900 hover:border-stone-900 active:bg-stone-100;
+	}
+
+	/* Botones sobre fondos de tinta (portada, bandas oscuras). */
+	.btn-light {
+		@apply bg-white text-stone-900 hover:bg-ice-200 focus-visible:outline-white active:bg-stone-200;
+	}
+
+	.btn-ghost-light {
+		@apply border border-white/30 text-white hover:border-white hover:bg-white/10 focus-visible:outline-white;
+	}
+
+	/* Dato técnico (dosis, pureza, lote): monoespaciada, pequeña y espaciada. */
+	.spec {
+		@apply font-mono text-[0.6875rem] tracking-[0.08em] text-stone-500 uppercase;
 	}
 }
