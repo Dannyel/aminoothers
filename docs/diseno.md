@@ -67,7 +67,7 @@ La escala `stone` de Tailwind se redefine en `src/routes/layout.css` como neutro
 | Insignias y alertas | `ui/Badge.svelte`, `ui/Alert.svelte`, `store/AvailabilityBadge.svelte` |
 | Tarjeta de producto y su silueta | `store/ProductCard.svelte`, `store/ProductCardSkeleton.svelte` |
 | Progreso de compra | `store/CheckoutSteps.svelte` |
-| Identidad | `store/BrandMark.svelte` (logotipo configurado o monograma) |
+| Identidad | `store/BrandMark.svelte` (logotipo subido en Configuración o, si no hay, el de la marca) |
 | Íconos | `ui/Icon.svelte`: trazos de Lucide (licencia ISC), sin emojis |
 
 ## Páginas de la tienda
@@ -97,6 +97,14 @@ Están en `frontend/static/brand/`. Las ilustraciones de los viales se dibujaron
 - `vial-hero.webp`: libre para otros usos.
 
 El fondo de la portada (`hero.webm`, `hero.mp4` y `hero-poster.webp`) es un bucle de 12 s, sin sonido, con moléculas de péptido en 3D (esferas y enlaces con iluminación física, Three.js) que giran una vuelta completa por bucle; las del fondo van desenfocadas para dar profundidad. Se hizo con HyperFrames y su fuente está en `design/hero-video/` (Three.js r170 copiado en `assets/lib/`). Para cambiarlo: editar `compositions/ambient.html`, renderizar con `npx hyperframes render --quality delivery --output renders/hero-master.mp4` y codificarlo a 1920×1080 con ffmpeg (H.264 CRF 20 y VP9 CRF 30, sin audio; unos 3 MB y 1,7 MB). En móvil una capa oscura más fuerte mantiene legible el título. Con `prefers-reduced-motion` se muestra solo el póster.
+
+## Logotipo y favicon
+
+La marca es «Amino Otter». Los originales (verde azulado, SVG de Inkscape y PNG) están en `design/brand/source/`. Con VectorCraft se recolorearon a tinta (`#0B1B2B`) y a blanco, se ajustó la mesa de trabajo al dibujo y se armaron los íconos; los resultados están en `design/brand/out/`.
+
+- **Logotipo:** vectorial, `static/brand/logo.svg` (tinta, fondos claros) y `logo-white.svg` (fondos oscuros). Lo usa `BrandMark` en el encabezado y el pie cuando no hay un logotipo subido en Configuración.
+- **Favicon:** nutria blanca sobre un cuadrado redondeado de tinta, visible en pestañas claras y oscuras: `static/favicon.svg`, con `favicon-32.png` y `favicon.png` (512 px) para navegadores sin SVG. `apple-touch-icon.png` es cuadrado completo porque iOS redondea las esquinas.
+- **Panel:** la barra lateral usa la nutria blanca (`static/brand/mark-white.svg`).
 
 ## Fuentes alojadas en el sitio
 

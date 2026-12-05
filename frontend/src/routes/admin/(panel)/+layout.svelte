@@ -48,10 +48,13 @@
 				href={resolve('admin')}
 				class="flex items-center gap-2.5 font-display font-semibold text-white"
 			>
-				<span
-					class="flex size-9 items-center justify-center rounded-lg bg-white font-semibold text-stone-950"
-					aria-hidden="true">A</span
-				>
+				<img
+					src="/brand/mark-white.svg"
+					alt=""
+					width="1438"
+					height="1587"
+					class="h-9 w-auto shrink-0"
+				/>
 				<span class="leading-tight">
 					Administración
 					<span class="block text-xs font-normal text-stone-400">Panel de la tienda</span>
