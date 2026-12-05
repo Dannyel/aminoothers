@@ -73,7 +73,7 @@
 		class="absolute inset-0 -z-10 hidden size-full object-cover motion-reduce:block"
 	/>
 	<div
-		class="absolute inset-0 -z-10 bg-linear-to-r from-night/85 via-night/40 to-transparent"
+		class="absolute inset-0 -z-10 bg-night/65 lg:bg-transparent lg:bg-linear-to-r lg:from-night/85 lg:via-night/40 lg:to-transparent"
 		aria-hidden="true"
 	></div>
 

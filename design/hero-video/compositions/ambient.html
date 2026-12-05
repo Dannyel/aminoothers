@@ -1,37 +1,216 @@
 <template>
   <style>
     #root { position:absolute; inset:0; overflow:hidden; background: radial-gradient(120% 90% at 70% 40%, #1d3a57 0%, #0e2134 45%, #07131f 100%); }
-    .amb-layer { position:absolute; left:-160px; top:-100px; width:2240px; height:1400px; background:url(assets/peptide-chain.svg) center/cover no-repeat; mix-blend-mode:screen; }
-    #amb-chain-a { opacity:.55; }
-    #amb-chain-b { opacity:.22; transform-origin:50% 50%; }
     .amb-glow { position:absolute; border-radius:50%; }
-    #amb-glow-ice { width:1100px; height:1100px; left:980px; top:-180px; background:radial-gradient(circle, rgba(143,179,209,.32) 0%, rgba(143,179,209,0) 62%); }
-    #amb-glow-copper { width:900px; height:900px; left:-200px; top:420px; background:radial-gradient(circle, rgba(194,122,78,.22) 0%, rgba(194,122,78,0) 62%); }
+    #amb-glow-ice { width:1100px; height:1100px; left:980px; top:-180px; background:radial-gradient(circle, rgba(143,179,209,.30) 0%, rgba(143,179,209,0) 62%); }
+    #amb-glow-copper { width:900px; height:900px; left:-200px; top:420px; background:radial-gradient(circle, rgba(194,122,78,.20) 0%, rgba(194,122,78,0) 62%); }
+    /* Dos planos de moléculas: el de fondo desenfocado (profundidad de campo), el frontal nítido. */
+    .amb-gl { position:absolute; inset:0; width:1920px; height:1080px; }
+    #amb-gl-back { filter: blur(7px); opacity: .55; }
+    #amb-gl-front { opacity: .95; }
     .amb-p { position:absolute; border-radius:50%; }
-    #amb-vignette { position:absolute; inset:0; background:linear-gradient(90deg, rgba(7,19,31,.75) 0%, rgba(7,19,31,.2) 50%, rgba(7,19,31,0) 100%); }
+    #amb-vignette { position:absolute; inset:0; background:linear-gradient(90deg, rgba(7,19,31,.78) 0%, rgba(7,19,31,.25) 48%, rgba(7,19,31,0) 100%); }
   </style>
   <div id="root" data-composition-id="ambient" data-width="1920" data-height="1080">
     <div id="amb-glow-ice" class="amb-glow"></div>
     <div id="amb-glow-copper" class="amb-glow"></div>
-    <div id="amb-chain-b" class="amb-layer"></div>
-    <div id="amb-chain-a" class="amb-layer"></div>
-    <div id="amb-particles"><span id="amb-p0" class="amb-p" style="left:869px;top:605px;width:6px;height:6px;background:#c27a4e;opacity:0.48"></span><span id="amb-p1" class="amb-p" style="left:1128px;top:199px;width:8px;height:8px;background:#c27a4e;opacity:0.53"></span><span id="amb-p2" class="amb-p" style="left:1523px;top:102px;width:6px;height:6px;background:#8fb3d1;opacity:0.29"></span><span id="amb-p3" class="amb-p" style="left:1555px;top:749px;width:4px;height:4px;background:#c27a4e;opacity:0.68"></span><span id="amb-p4" class="amb-p" style="left:1256px;top:665px;width:4px;height:4px;background:#8fb3d1;opacity:0.62"></span><span id="amb-p5" class="amb-p" style="left:121px;top:39px;width:4px;height:4px;background:#8fb3d1;opacity:0.60"></span><span id="amb-p6" class="amb-p" style="left:626px;top:638px;width:4px;height:4px;background:#8fb3d1;opacity:0.54"></span><span id="amb-p7" class="amb-p" style="left:960px;top:715px;width:6px;height:6px;background:#c9dbe9;opacity:0.43"></span><span id="amb-p8" class="amb-p" style="left:1058px;top:1006px;width:4px;height:4px;background:#c9dbe9;opacity:0.39"></span><span id="amb-p9" class="amb-p" style="left:441px;top:312px;width:4px;height:4px;background:#8fb3d1;opacity:0.43"></span><span id="amb-p10" class="amb-p" style="left:1625px;top:417px;width:4px;height:4px;background:#8fb3d1;opacity:0.35"></span><span id="amb-p11" class="amb-p" style="left:1780px;top:57px;width:6px;height:6px;background:#c27a4e;opacity:0.44"></span><span id="amb-p12" class="amb-p" style="left:1087px;top:214px;width:12px;height:12px;background:#c9dbe9;opacity:0.40"></span><span id="amb-p13" class="amb-p" style="left:598px;top:16px;width:6px;height:6px;background:#8fb3d1;opacity:0.31"></span><span id="amb-p14" class="amb-p" style="left:1357px;top:12px;width:6px;height:6px;background:#c27a4e;opacity:0.33"></span><span id="amb-p15" class="amb-p" style="left:1074px;top:483px;width:4px;height:4px;background:#8fb3d1;opacity:0.44"></span><span id="amb-p16" class="amb-p" style="left:737px;top:426px;width:4px;height:4px;background:#8fb3d1;opacity:0.37"></span><span id="amb-p17" class="amb-p" style="left:1864px;top:868px;width:6px;height:6px;background:#8fb3d1;opacity:0.34"></span><span id="amb-p18" class="amb-p" style="left:757px;top:923px;width:12px;height:12px;background:#8fb3d1;opacity:0.27"></span><span id="amb-p19" class="amb-p" style="left:281px;top:477px;width:4px;height:4px;background:#c9dbe9;opacity:0.62"></span><span id="amb-p20" class="amb-p" style="left:741px;top:80px;width:4px;height:4px;background:#8fb3d1;opacity:0.26"></span><span id="amb-p21" class="amb-p" style="left:708px;top:672px;width:4px;height:4px;background:#c27a4e;opacity:0.62"></span><span id="amb-p22" class="amb-p" style="left:261px;top:417px;width:12px;height:12px;background:#8fb3d1;opacity:0.39"></span><span id="amb-p23" class="amb-p" style="left:438px;top:659px;width:12px;height:12px;background:#8fb3d1;opacity:0.32"></span><span id="amb-p24" class="amb-p" style="left:1208px;top:598px;width:12px;height:12px;background:#c27a4e;opacity:0.65"></span><span id="amb-p25" class="amb-p" style="left:1159px;top:455px;width:4px;height:4px;background:#8fb3d1;opacity:0.27"></span><span id="amb-p26" class="amb-p" style="left:1848px;top:257px;width:12px;height:12px;background:#c27a4e;opacity:0.37"></span><span id="amb-p27" class="amb-p" style="left:1582px;top:644px;width:6px;height:6px;background:#8fb3d1;opacity:0.67"></span><span id="amb-p28" class="amb-p" style="left:1876px;top:137px;width:6px;height:6px;background:#8fb3d1;opacity:0.38"></span><span id="amb-p29" class="amb-p" style="left:1761px;top:220px;width:4px;height:4px;background:#8fb3d1;opacity:0.37"></span><span id="amb-p30" class="amb-p" style="left:856px;top:65px;width:4px;height:4px;background:#c9dbe9;opacity:0.42"></span><span id="amb-p31" class="amb-p" style="left:1099px;top:142px;width:6px;height:6px;background:#8fb3d1;opacity:0.65"></span><span id="amb-p32" class="amb-p" style="left:1883px;top:709px;width:12px;height:12px;background:#8fb3d1;opacity:0.52"></span><span id="amb-p33" class="amb-p" style="left:1773px;top:513px;width:6px;height:6px;background:#c9dbe9;opacity:0.68"></span><span id="amb-p34" class="amb-p" style="left:41px;top:687px;width:6px;height:6px;background:#8fb3d1;opacity:0.58"></span><span id="amb-p35" class="amb-p" style="left:612px;top:1079px;width:4px;height:4px;background:#c27a4e;opacity:0.50"></span></div>
+    <canvas id="amb-gl-back" class="amb-gl" width="1920" height="1080"></canvas>
+    <canvas id="amb-gl-front" class="amb-gl" width="1920" height="1080"></canvas>
+    <div id="amb-particles"></div>
     <div id="amb-vignette"></div>
   </div>
   <script>
-    // Bucle continuo: cada movimiento vuelve a su estado inicial al final (12 s).
+    // Bucle de 12 s: todo vuelve a su estado inicial al final.
     const D = 12;
+    // Partículas finas de luz (semilla fija).
+    (function () {
+      let s = 7;
+      const rnd = () => ((s = (s * 16807) % 2147483647) / 2147483647);
+      const colors = ["#8fb3d1", "#8fb3d1", "#c9dbe9", "#c27a4e"];
+      const box = document.getElementById("amb-particles");
+      for (let i = 0; i < 40; i++) {
+        const el = document.createElement("span");
+        const size = 2 + Math.round(rnd() * 3);
+        el.id = "amb-p" + i;
+        el.className = "amb-p";
+        el.style.cssText = `left:${Math.round(rnd() * 1920)}px;top:${Math.round(rnd() * 1080)}px;width:${size}px;height:${size}px;background:${colors[i % 4]};opacity:${(0.25 + rnd() * 0.4).toFixed(2)};box-shadow:0 0 ${size * 3}px ${colors[i % 4]}`;
+        box.appendChild(el);
+      }
+    })();
     const tl = gsap.timeline({ paused: true });
-    const loop = (sel, to, d = D) => tl.fromTo(sel, { x: 0, y: 0, scale: 1, rotation: 0 }, { ...to, duration: d / 2, ease: "sine.inOut", yoyo: true, repeat: 1 }, 0);
-    loop("#amb-chain-a", { x: -140, y: 24 });
-    loop("#amb-chain-b", { x: 120, y: -30, scale: 1.08, rotation: -2 });
+    const loop = (sel, to) => tl.fromTo(sel, { x: 0, y: 0, scale: 1 }, { ...to, duration: D / 2, ease: "sine.inOut", yoyo: true, repeat: 1 }, 0);
     loop("#amb-glow-ice", { x: -180, y: 90, scale: 1.12 });
     loop("#amb-glow-copper", { x: 160, y: -70, scale: 0.9 });
-    // Partículas: deriva vertical determinista, un ciclo completo por bucle.
-    document.querySelectorAll(".amb-p").forEach((el, i) => {
-      const dy = -30 - (i % 5) * 14, dx = ((i % 3) - 1) * 18;
-      loop(el, { x: dx, y: dy });
-    });
+    document.querySelectorAll(".amb-p").forEach((el, i) => loop(el, { x: ((i % 3) - 1) * 18, y: -24 - (i % 5) * 12 }));
     window.__timelines["ambient"] = tl;
+  </script>
+  <script type="module">
+    import * as THREE from "./assets/lib/three.module.min.js";
+    import { RoomEnvironment } from "./assets/lib/RoomEnvironment.js";
+
+    const D = 12;
+    const TAU = Math.PI * 2;
+
+    // ---- Geometría de un péptido (Å): cadena N–Cα–C(=O) con cadenas laterales e hidrógenos.
+    // Zigzag plano de la cadena principal; la paridad alterna cada residuo, como en una hebra beta.
+    const SIDE = ["G", "A", "S", "V", "K", "A", "T", "G", "L", "S", "A", "V", "E", "A"];
+    function peptide(n, offset) {
+      const atoms = [];
+      const add = (el, x, y, z) => (atoms.push({ el, p: new THREE.Vector3(x, y, z) }), atoms.length - 1);
+      const tet = (base, dir, len, el) => {
+        const v = dir.clone().normalize().multiplyScalar(len).add(base);
+        return add(el, v.x, v.y, v.z);
+      };
+      let k = 0;
+      for (let r = 0; r < n; r++) {
+        const pos = () => { const x = k * 1.2, y = k % 2 ? 0.45 : -0.45; k++; return [x, y]; };
+        const [nx, ny] = pos(), [ax, ay] = pos(), [cx, cy] = pos();
+        const sN = Math.sign(ny), sA = Math.sign(ay), sC = Math.sign(cy);
+        add("N", nx, ny, 0);
+        add("H", nx, ny + sN * 1.0, 0);
+        add("C", ax, ay, 0);
+        add("H", ax, ay + sA * 0.45, -1.0);
+        add("C", cx, cy, 0);
+        add("O", cx, cy + sC * 1.23, 0);
+        const kind = SIDE[(r + offset) % SIDE.length];
+        if (kind === "G") { add("H", ax, ay + sA * 0.45, 1.0); continue; }
+        const cbP = new THREE.Vector3(ax, ay + sA * 0.55, 1.4);
+        add("C", cbP.x, cbP.y, cbP.z);
+        const up = new THREE.Vector3(0, sA * 0.6, 1);
+        const hs = (base, dirs) => dirs.forEach((d) => tet(base, new THREE.Vector3(...d), 1.05, "H"));
+        if (kind === "A") hs(cbP, [[0.9, sA * 0.3, 0.5], [-0.9, sA * 0.3, 0.5], [0, sA * 0.9, 0.6]]);
+        else if (kind === "S" || kind === "T") {
+          const og = tet(cbP, up, 1.42, "O");
+          tet(atoms[og].p, new THREE.Vector3(0.8, sA * 0.2, 0.6), 0.96, "H");
+          hs(cbP, [[-0.9, sA * 0.2, 0.3]]);
+          if (kind === "T") { const cg = tet(cbP, new THREE.Vector3(0.95, -sA * 0.2, 0.35), 1.52, "C"); hs(atoms[cg].p, [[0.6, 0, 0.9], [0.9, sA * 0.5, -0.3], [0.5, -sA * 0.9, 0]]); }
+        } else if (kind === "V" || kind === "L") {
+          let base = cbP;
+          if (kind === "L") { const cg0 = tet(cbP, up, 1.53, "C"); base = atoms[cg0].p; hs(cbP, [[0.9, -sA * 0.2, 0], [-0.9, -sA * 0.2, 0]]); }
+          const g1 = tet(base, new THREE.Vector3(0.9, sA * 0.4, 0.8), 1.53, "C");
+          const g2 = tet(base, new THREE.Vector3(-0.9, sA * 0.4, 0.8), 1.53, "C");
+          hs(atoms[g1].p, [[0.5, 0, 1], [1, sA * 0.6, -0.2]]);
+          hs(atoms[g2].p, [[-0.5, 0, 1], [-1, sA * 0.6, -0.2]]);
+        } else {
+          // K (Lys) y E (Glu): cadenas largas en zigzag que terminan en N u O.
+          let prev = cbP;
+          for (let j = 0; j < 3; j++) {
+            const zz = new THREE.Vector3(j % 2 ? 0.7 : -0.7, sA * 0.5, 1);
+            const c = tet(prev, zz, 1.53, "C");
+            hs(prev, [[j % 2 ? -1 : 1, 0, 0.2]]);
+            prev = atoms[c].p;
+          }
+          if (kind === "K") { const nz = tet(prev, up, 1.47, "N"); hs(atoms[nz].p, [[0.8, 0, 0.6], [-0.8, 0, 0.6]]); }
+          else { tet(prev, new THREE.Vector3(0.8, sA * 0.3, 0.6), 1.25, "O"); tet(prev, new THREE.Vector3(-0.8, sA * 0.3, 0.6), 1.25, "O"); }
+        }
+      }
+      // Enlaces sobre la geometría sin deformar (distancias reales).
+      const bonds = [];
+      for (let i = 0; i < atoms.length; i++)
+        for (let j = i + 1; j < atoms.length; j++) {
+          const hi = atoms[i].el === "H", hj = atoms[j].el === "H";
+          if (hi && hj) continue;
+          if (atoms[i].p.distanceTo(atoms[j].p) < (hi || hj ? 1.16 : 1.62)) bonds.push([i, j]);
+        }
+      // Torsión suave a lo largo de la cadena y centrado.
+      const center = new THREE.Vector3();
+      atoms.forEach((a) => center.add(a.p));
+      center.divideScalar(atoms.length);
+      atoms.forEach((a) => {
+        a.p.sub(center);
+        const ang = a.p.x * 0.09;
+        const y = a.p.y * Math.cos(ang) - a.p.z * Math.sin(ang);
+        const z = a.p.y * Math.sin(ang) + a.p.z * Math.cos(ang);
+        a.p.set(a.p.x, y + Math.sin(a.p.x * 0.16) * 0.9, z);
+      });
+      return { atoms, bonds };
+    }
+
+    // ---- Materiales: superficie pulida con los colores de la marca.
+    const mat = (color, extra = {}) => new THREE.MeshPhysicalMaterial({ color, roughness: 0.28, metalness: 0.05, clearcoat: 1, clearcoatRoughness: 0.12, ...extra });
+    const MATS = {
+      C: mat("#3a5470"),
+      N: mat("#8fb3d1"),
+      O: mat("#c27a4e", { roughness: 0.32 }),
+      H: mat("#e4ecf3", { roughness: 0.22 }),
+      bond: mat("#7f93a8", { roughness: 0.35, clearcoat: 0.6 }),
+    };
+    const RAD = { C: 0.42, N: 0.4, O: 0.4, H: 0.25 };
+    const sphere = new THREE.SphereGeometry(1, 48, 32);
+    const cyl = new THREE.CylinderGeometry(0.12, 0.12, 1, 20, 1);
+
+    function moleculeMesh(n, offset) {
+      const { atoms, bonds } = peptide(n, offset);
+      const g = new THREE.Group();
+      for (const a of atoms) {
+        const m = new THREE.Mesh(sphere, MATS[a.el]);
+        m.position.copy(a.p);
+        m.scale.setScalar(RAD[a.el]);
+        g.add(m);
+      }
+      const yAxis = new THREE.Vector3(0, 1, 0);
+      for (const [i, j] of bonds) {
+        const A = atoms[i].p, B = atoms[j].p;
+        const m = new THREE.Mesh(cyl, MATS.bond);
+        m.position.copy(A).add(B).multiplyScalar(0.5);
+        m.scale.set(1, A.distanceTo(B), 1);
+        m.quaternion.setFromUnitVectors(yAxis, B.clone().sub(A).normalize());
+        g.add(m);
+      }
+      return g;
+    }
+
+    function stage(canvas) {
+      const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, preserveDrawingBuffer: true });
+      renderer.setPixelRatio(1);
+      renderer.setSize(1920, 1080, false);
+      renderer.setClearColor(0x000000, 0);
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.05;
+      renderer.outputColorSpace = THREE.SRGBColorSpace;
+      const scene = new THREE.Scene();
+      const pmrem = new THREE.PMREMGenerator(renderer);
+      scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+      scene.environmentIntensity = 0.55;
+      const key = new THREE.DirectionalLight("#ffe7d2", 2.2);
+      key.position.set(-6, 8, 10);
+      const rim = new THREE.DirectionalLight("#9cc4e6", 3.0);
+      rim.position.set(8, 2, -10);
+      scene.add(key, rim, new THREE.AmbientLight("#1d3a57", 0.6));
+      const camera = new THREE.PerspectiveCamera(28, 1920 / 1080, 0.1, 400);
+      camera.position.set(0, 0, 60);
+      return { renderer, scene, camera };
+    }
+
+    const front = stage(document.getElementById("amb-gl-front"));
+    const back = stage(document.getElementById("amb-gl-back"));
+
+    // Cada molécula da una vuelta completa por bucle, así el final empalma con el inicio.
+    const items = [
+      { s: front, g: moleculeMesh(7, 0), pos: [6.5, 7.8, 0], tilt: [0.35, 0.25, -0.12], spin: 1, bob: 0.5, scale: 1.05 },
+      { s: back, g: moleculeMesh(6, 4), pos: [-4, -9, -20], tilt: [0.9, 0.3, 0.25], spin: -1, bob: 0.8, scale: 1 },
+      { s: back, g: moleculeMesh(5, 8), pos: [20, -11, -30], tilt: [-0.4, 0.6, 0.7], spin: 1, bob: 1, scale: 1 },
+      { s: back, g: moleculeMesh(7, 2), pos: [-14, 12, -36], tilt: [0.2, -0.5, 0.15], spin: -1, bob: 0.7, scale: 1 },
+    ];
+    for (const it of items) {
+      it.pivot = new THREE.Group();
+      it.pivot.rotation.set(...it.tilt);
+      it.pivot.add(it.g);
+      it.g.scale.setScalar(it.scale);
+      it.s.scene.add(it.pivot);
+    }
+
+    function renderAt(t) {
+      const u = (((t % D) + D) % D) / D;
+      for (const it of items) {
+        it.g.rotation.x = it.spin * u * TAU;
+        it.g.rotation.y = Math.sin(u * TAU) * 0.18;
+        it.pivot.position.set(it.pos[0], it.pos[1] + Math.sin(u * TAU) * it.bob, it.pos[2]);
+      }
+      front.renderer.render(front.scene, front.camera);
+      back.renderer.render(back.scene, back.camera);
+    }
+    window.addEventListener("hf-seek", (e) => renderAt(e.detail.time));
+    renderAt(0);
   </script>
 </template>

@@ -96,7 +96,7 @@ Están en `frontend/static/brand/`. Las ilustraciones de los viales se dibujaron
 - `vials-trio.webp`: la banda editorial.
 - `vial-hero.webp`: libre para otros usos.
 
-El fondo de la portada (`hero.webm`, `hero.mp4` y `hero-poster.webp`) es un bucle de 12 s, sin sonido, con cadenas de aminoácidos en movimiento. Se hizo con HyperFrames y su fuente está en `design/hero-video/`. Para cambiarlo: editar `compositions/ambient.html`, renderizar con `npx hyperframes render --output renders/hero.mp4` y volver a codificarlo a 1280 px con ffmpeg (H.264 y VP9, sin audio). Con `prefers-reduced-motion` se muestra solo el póster.
+El fondo de la portada (`hero.webm`, `hero.mp4` y `hero-poster.webp`) es un bucle de 12 s, sin sonido, con moléculas de péptido en 3D (esferas y enlaces con iluminación física, Three.js) que giran una vuelta completa por bucle; las del fondo van desenfocadas para dar profundidad. Se hizo con HyperFrames y su fuente está en `design/hero-video/` (Three.js r170 copiado en `assets/lib/`). Para cambiarlo: editar `compositions/ambient.html`, renderizar con `npx hyperframes render --quality delivery --output renders/hero-master.mp4` y codificarlo a 1920×1080 con ffmpeg (H.264 CRF 20 y VP9 CRF 30, sin audio; unos 3 MB y 1,7 MB). En móvil una capa oscura más fuerte mantiene legible el título. Con `prefers-reduced-motion` se muestra solo el póster.
 
 ## Fuentes alojadas en el sitio
 
