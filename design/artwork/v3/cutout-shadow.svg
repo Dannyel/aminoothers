@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="2000" height="2000" viewBox="0 0 2000 2000"><defs>
+<linearGradient id="glass" x1="0" x2="1">
+ <stop offset="0" stop-color="#0a1622" stop-opacity=".85"/><stop offset=".035" stop-color="#5d7891" stop-opacity=".55"/>
+ <stop offset=".09" stop-color="#c8d8e6" stop-opacity=".28"/><stop offset=".2" stop-color="#ffffff" stop-opacity=".07"/>
+ <stop offset=".8" stop-color="#ffffff" stop-opacity=".05"/><stop offset=".92" stop-color="#b6c9da" stop-opacity=".25"/>
+ <stop offset=".965" stop-color="#4f6a83" stop-opacity=".55"/><stop offset="1" stop-color="#081320" stop-opacity=".9"/>
+</linearGradient>
+<linearGradient id="glassTop" x1="0" y1="0" x2="0" y2="1">
+ <stop offset="0" stop-color="#ffffff" stop-opacity=".0"/><stop offset="1" stop-color="#ffffff" stop-opacity=".12"/>
+</linearGradient>
+<linearGradient id="amber" x1="0" x2="1">
+ <stop offset="0" stop-color="#170700"/><stop offset=".06" stop-color="#4a1d05"/><stop offset=".2" stop-color="#8c4512"/>
+ <stop offset=".42" stop-color="#a9561a"/><stop offset=".7" stop-color="#7a3a0e"/><stop offset=".92" stop-color="#3d1704"/><stop offset="1" stop-color="#120500"/>
+</linearGradient>
+<linearGradient id="amberLiquid" x1="0" y1="0" x2="0" y2="1">
+ <stop offset="0" stop-color="#e08a3c" stop-opacity=".55"/><stop offset=".15" stop-color="#7a3509" stop-opacity=".25"/><stop offset="1" stop-color="#2a0e02" stop-opacity=".55"/>
+</linearGradient>
+<linearGradient id="metal" x1="0" x2="1">
+ <stop offset="0" stop-color="#4f5963"/><stop offset=".08" stop-color="#9aa5b0"/><stop offset=".2" stop-color="#eef2f6"/>
+ <stop offset=".3" stop-color="#b7c1cb"/><stop offset=".48" stop-color="#7d8894"/><stop offset=".66" stop-color="#d9e0e7"/>
+ <stop offset=".86" stop-color="#7a8591"/><stop offset="1" stop-color="#3f4851"/>
+</linearGradient>
+<linearGradient id="metalV" x1="0" y1="0" x2="0" y2="1">
+ <stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".15" stop-color="#fff" stop-opacity="0"/>
+ <stop offset=".8" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".35"/>
+</linearGradient>
+<linearGradient id="rubber" x1="0" x2="1">
+ <stop offset="0" stop-color="#1b1f23"/><stop offset=".3" stop-color="#4b525a"/><stop offset=".65" stop-color="#30363c"/><stop offset="1" stop-color="#15181b"/>
+</linearGradient>
+<linearGradient id="cake" x1="0" x2="1">
+ <stop offset="0" stop-color="#9aa6b2"/><stop offset=".08" stop-color="#dfe4ea"/><stop offset=".35" stop-color="#fbfcfd"/>
+ <stop offset=".7" stop-color="#eef1f4"/><stop offset=".93" stop-color="#c9d1d9"/><stop offset="1" stop-color="#8e9aa6"/>
+</linearGradient>
+<linearGradient id="cakeV" x1="0" y1="0" x2="0" y2="1">
+ <stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset=".7" stop-color="#000" stop-opacity=".0"/><stop offset="1" stop-color="#2b3a48" stop-opacity=".25"/>
+</linearGradient>
+<linearGradient id="shade" x1="0" x2="1">
+ <stop offset="0" stop-color="#020812" stop-opacity=".62"/><stop offset=".1" stop-color="#020812" stop-opacity=".18"/>
+ <stop offset=".3" stop-color="#020812" stop-opacity="0"/>
+ <stop offset=".75" stop-color="#020812" stop-opacity=".05"/><stop offset=".9" stop-color="#020812" stop-opacity=".25"/><stop offset="1" stop-color="#020812" stop-opacity=".66"/>
+</linearGradient>
+<linearGradient id="plastic" x1="0" x2="1">
+ <stop offset="0" stop-color="#8c96a0"/><stop offset=".12" stop-color="#d9dfe5"/><stop offset=".3" stop-color="#ffffff"/>
+ <stop offset=".6" stop-color="#eef1f4"/><stop offset=".88" stop-color="#bcc5ce"/><stop offset="1" stop-color="#7c8792"/>
+</linearGradient>
+<linearGradient id="specV" x1="0" y1="0" x2="0" y2="1">
+ <stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".08" stop-color="#fff" stop-opacity=".95"/>
+ <stop offset=".85" stop-color="#fff" stop-opacity=".8"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+</linearGradient>
+<radialGradient id="contact" cx=".5" cy=".5" r=".5">
+ <stop offset="0" stop-color="#000" stop-opacity=".9"/><stop offset=".5" stop-color="#000" stop-opacity=".45"/><stop offset="1" stop-color="#000" stop-opacity="0"/>
+</radialGradient>
+<linearGradient id="reflFade" x1="0" y1="0" x2="0" y2="1">
+ <stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity=".9"/>
+</linearGradient>
+<radialGradient id="studio" cx=".5" cy=".38" r=".8">
+ <stop offset="0" stop-color="#24476a"/><stop offset=".45" stop-color="#11263b"/><stop offset="1" stop-color="#050c15"/>
+</radialGradient>
+<linearGradient id="floor" x1="0" y1="0" x2="0" y2="1">
+ <stop offset="0" stop-color="#0c1a29" stop-opacity="0"/><stop offset=".25" stop-color="#0a1724" stop-opacity=".85"/><stop offset="1" stop-color="#03070c"/>
+</linearGradient>
+<linearGradient id="horizon" x1="0" y1="0" x2="1" y2="0">
+ <stop offset="0" stop-color="#8fb3d1" stop-opacity="0"/><stop offset=".5" stop-color="#8fb3d1" stop-opacity=".22"/><stop offset="1" stop-color="#8fb3d1" stop-opacity="0"/>
+</linearGradient>
+</defs><g transform="translate(470 240) scale(3.7)">
+  <ellipse cx="100" cy="400" rx="98" ry="9" fill="url(#contact)"/>
+  <ellipse cx="100" cy="401" rx="70" ry="4" fill="#000" opacity=".9"/>
+  </g><g transform="translate(1225 904) scale(2.4)">
+  <ellipse cx="65" cy="340" rx="64" ry="7" fill="url(#contact)"/>
+  <ellipse cx="65" cy="341" rx="46" ry="3" fill="#000" opacity=".9"/>
+  </g></svg>

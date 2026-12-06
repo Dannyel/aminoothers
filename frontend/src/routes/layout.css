@@ -288,3 +288,42 @@
 		@apply font-mono text-[0.6875rem] tracking-[0.08em] text-stone-500 uppercase;
 	}
 }
+
+@layer components {
+	/*
+	 * Destello de luz que cruza el vidrio cada pocos segundos. Se recorta a la silueta de la
+	 * imagen (--sheen-mask, un recorte con transparencia), así no pinta el fondo.
+	 * Con «reducir movimiento» la animación termina al instante, fuera de la imagen.
+	 */
+	.glass-sheen {
+		position: relative;
+	}
+
+	.glass-sheen::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+		pointer-events: none;
+		background: linear-gradient(
+				105deg,
+				transparent 42%,
+				rgb(255 255 255 / 0.32) 50%,
+				transparent 58%
+			)
+			no-repeat;
+		background-size: 300% 100%;
+		mask: var(--sheen-mask) center / contain no-repeat;
+		mix-blend-mode: screen;
+		animation: glass-sheen 9s ease-in-out infinite;
+	}
+
+	@keyframes glass-sheen {
+		0%,
+		55% {
+			background-position: 100% 0;
+		}
+		100% {
+			background-position: 0% 0;
+		}
+	}
+}

@@ -92,11 +92,34 @@ La escala `stone` de Tailwind se redefine en `src/routes/layout.css` como neutro
 
 ## Imágenes y video de la marca
 
-Están en `frontend/static/brand/`. Las ilustraciones de los viales se dibujaron como vectores y se exportaron con VectorCraft; sus textos están en inglés:
+Están en `frontend/static/brand/`. Se dibujaron en VectorCraft y se terminaron en PhotoCraft; sus textos están en inglés.
 
-- `vial-cutout.webp`: el vial de la portada.
-- `vials-trio.webp`: la banda editorial.
+- **Viales:** vidrio con refracción en los bordes y brillos suaves, tapón de goma visible por el cuello, sello de aluminio y tapa flip-off. Dentro, la pastilla liofilizada.
+- **Atomizadores nasales:** vidrio ámbar con la solución y el tubo sumergido a la vista, y bomba blanca. Son más pequeños que los viales.
+- **Etiquetas:** llevan el producto que contienen y se curvan con el frasco. A la derecha llevan una franja con el logotipo girado en vertical.
+- **Papel mate:** los brillos del vidrio no pasan sobre las etiquetas. En `build.py` se recortan a la zona de vidrio, y en PhotoCraft se borran sobre los rectángulos de las etiquetas después de desenfocarlos.
+
+Archivos:
+
+- `vial-cutout.webp`: vial de BPC-157 y atomizador de Semax, con fondo transparente, para la portada.
+- `vials-trio.webp`: banda editorial. Selank, TB-500, BPC-157, GHK-Cu y Semax con su reflejo en el piso.
 - `vial-hero.webp`: libre para otros usos.
+
+**Cómo se regeneran.** La fuente es `design/artwork/v3/build.py`, que escribe cada escena (`cutout`, `hero` y `lineup`) en cuatro capas SVG: `base`, `label`, `spec` y `shadow`. `scenes.json` guarda la posición de cada etiqueta.
+
+1. Abrir cada SVG en VectorCraft y exportarlo a PNG con fondo transparente, en `~/Imágenes/amino-otter-viales/`. PhotoCraft solo lee y escribe ahí.
+2. En PhotoCraft, abrir `base` y colocar encima, en este orden:
+   - `shadow`, con desenfoque gaussiano de 7–11 px;
+   - `label`, con `Spherize` solo horizontal (42 %) sobre el rectángulo de cada etiqueta;
+   - `spec`, con desenfoque de 2–3,5 px y modo Screen al 85 %. Después del desenfoque, borrar (`edit.clear`) los rectángulos de las etiquetas para que el papel quede sin reflejo.
+3. Aplanar y aplicar el filtro de revelado RAW: claridad 12, viñeta −22, grano 14. El recorte transparente no lleva este paso.
+4. Exportar a WebP con calidad 88. El recorte se reduce de 2000 a 1000 px con ImageMagick.
+
+Los WebP son imágenes fijas, no video. El movimiento de la portada se hace con CSS:
+
+- El recorte flota (`animate-float`).
+- Cada 9 s lo cruza un destello de luz (`.glass-sheen` en `layout.css`). El destello se recorta a la silueta de los frascos con la misma imagen como máscara, así que no pinta el fondo.
+- Con `prefers-reduced-motion` las dos animaciones se detienen.
 
 El fondo de la portada (`hero.webm`, `hero.mp4` y `hero-poster.webp`) es un bucle de 12 s, sin sonido, con moléculas de péptido en 3D (esferas y enlaces con iluminación física, Three.js) que giran una vuelta completa por bucle; las del fondo van desenfocadas para dar profundidad. Se hizo con HyperFrames y su fuente está en `design/hero-video/` (Three.js r170 copiado en `assets/lib/`). Para cambiarlo: editar `compositions/ambient.html`, renderizar con `npx hyperframes render --quality delivery --output renders/hero-master.mp4` y codificarlo a 1920×1080 con ffmpeg (H.264 CRF 20 y VP9 CRF 30, sin audio; unos 3 MB y 1,7 MB). En móvil una capa oscura más fuerte mantiene legible el título. Con `prefers-reduced-motion` se muestra solo el póster.
 

@@ -142,14 +142,17 @@
 
 		<div class="relative mx-auto w-full max-w-xs sm:max-w-sm lg:max-w-md" aria-hidden="true">
 			<div class="absolute inset-x-6 top-1/4 bottom-6 rounded-full bg-ice-400/25 blur-3xl"></div>
-			<img
-				src="/brand/vial-cutout.webp"
-				alt=""
-				width="1000"
-				height="1000"
-				class="relative w-full animate-float drop-shadow-[0_40px_40px_rgb(0_0_0/0.45)]"
-				fetchpriority="high"
-			/>
+			<!-- Vial y atomizador nasal (VectorCraft: design/artwork/v3); el destello recorre el vidrio. -->
+			<div class="glass-sheen animate-float" style="--sheen-mask: url('/brand/vial-cutout.webp')">
+				<img
+					src="/brand/vial-cutout.webp"
+					alt=""
+					width="1000"
+					height="1000"
+					class="relative w-full drop-shadow-[0_40px_40px_rgb(0_0_0/0.45)]"
+					fetchpriority="high"
+				/>
+			</div>
 		</div>
 	</div>
 </section>
@@ -256,7 +259,7 @@
 		{/if}
 	</section>
 
-	<!-- Banda editorial: ilustración de viales (VectorCraft) y lo que ofrece la tienda. -->
+	<!-- Banda editorial: viales y atomizadores nasales (VectorCraft) y lo que ofrece la tienda. -->
 	<section
 		aria-labelledby="home-story"
 		class="grid overflow-hidden rounded-panel bg-night text-white lg:grid-cols-2"
@@ -264,8 +267,8 @@
 		<img
 			src="/brand/vials-trio.webp"
 			alt={t(
-				'Tres viales de péptidos liofilizados sobre fondo azul tinta',
-				'Three vials of lyophilized peptides on an ink-blue background'
+				'Tres viales de péptidos liofilizados y dos atomizadores nasales sobre fondo azul tinta',
+				'Three vials of lyophilized peptides and two nasal sprays on an ink-blue background'
 			)}
 			loading="lazy"
 			width="2400"
