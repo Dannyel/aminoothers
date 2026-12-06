@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t } from '#lib/i18n.ts';
 	import { resolve } from '$app/paths';
 	import PageHeading from '#lib/components/PageHeading.svelte';
 	import Badge from '#lib/components/ui/Badge.svelte';
@@ -19,13 +20,13 @@
 		'rounded-lg border-stone-300 text-sm shadow-sm focus:border-brand-600 focus:ring-brand-600';
 </script>
 
-<PageHeading title="Órdenes de compra">
+<PageHeading title={t('Órdenes de compra', 'Purchase orders')}>
 	{#snippet actions()}
 		{#if can(data.staff, 'purchases.manage')}
 			<a
 				href={resolve('admin/compras/nueva')}
 				class="rounded-lg bg-brand-700 px-4 py-2 text-sm font-medium text-white hover:bg-brand-800"
-				>Nueva orden</a
+				>{t('Nueva orden', 'New order')}</a
 			>
 		{/if}
 	{/snippet}
@@ -34,13 +35,15 @@
 <form method="get" class="mb-4 flex flex-wrap items-end gap-3" role="search">
 	<input type="hidden" name="supplierId" value={data.filters.supplierId} />
 	<label class="flex min-w-60 flex-1 flex-col gap-1 text-sm">
-		<span class="font-medium text-stone-700">Buscar (número o proveedor)</span>
+		<span class="font-medium text-stone-700"
+			>{t('Buscar (número o proveedor)', 'Search (number or supplier)')}</span
+		>
 		<input type="search" name="search" value={data.filters.search} maxlength={100} class={field} />
 	</label>
 	<label class="flex flex-col gap-1 text-sm">
-		<span class="font-medium text-stone-700">Estado</span>
+		<span class="font-medium text-stone-700">{t('Estado', 'Status')}</span>
 		<select name="status" value={data.filters.status} class={field}>
-			<option value="">Todos</option>
+			<option value="">{t('Todos', 'All')}</option>
 			{#each Object.entries(PURCHASE_ORDER_STATUS_LABELS) as [value, label] (value)}<option {value}
 					>{label}</option
 				>{/each}
@@ -49,12 +52,12 @@
 	<button
 		class="rounded-lg border border-stone-300 bg-white px-4 py-2 text-sm font-medium hover:bg-stone-50"
 	>
-		Filtrar
+		{t('Filtrar', 'Filter')}
 	</button>
 </form>
 
 {#if data.orders.items.length === 0}
-	<EmptyState title="No hay órdenes de compra" />
+	<EmptyState title={t('No hay órdenes de compra', 'No purchase orders')} />
 {:else}
 	<div class="card overflow-x-auto">
 		<table class="min-w-full divide-y divide-stone-200 text-sm">
@@ -62,11 +65,11 @@
 				class="bg-stone-50 text-left text-xs font-medium tracking-wide text-stone-500 uppercase"
 			>
 				<tr>
-					<th class="px-4 py-3">Orden</th>
-					<th class="px-4 py-3">Proveedor</th>
-					<th class="px-4 py-3">Fecha</th>
-					<th class="px-4 py-3">Estado</th>
-					<th class="px-4 py-3 text-right">Total</th>
+					<th class="px-4 py-3">{t('Orden', 'Order')}</th>
+					<th class="px-4 py-3">{t('Proveedor', 'Supplier')}</th>
+					<th class="px-4 py-3">{t('Fecha', 'Date')}</th>
+					<th class="px-4 py-3">{t('Estado', 'Status')}</th>
+					<th class="px-4 py-3 text-right">{t('Total', 'Total')}</th>
 				</tr>
 			</thead>
 			<tbody class="divide-y divide-stone-100">

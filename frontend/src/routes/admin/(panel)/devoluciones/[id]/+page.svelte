@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t } from '#lib/i18n.ts';
 	import { enhance } from '$app/forms';
 	import { resolve } from '$app/paths';
 	import PageHeading from '#lib/components/PageHeading.svelte';
@@ -26,17 +27,22 @@
 </script>
 
 <PageHeading
-	title="Devolución DEV-{ret.number}"
-	description="Pedido {formatOrderNumber('PED', ret.orderNumber)} · {ret.customerName}"
+	title={t(`Devolución DEV-${ret.number}`, `Return DEV-${ret.number}`)}
+	description="{t('Pedido', 'Order')} {formatOrderNumber(
+		'PED',
+		ret.orderNumber
+	)} · {ret.customerName}"
 >
 	{#snippet actions()}
 		<a
 			href={resolve(`admin/pedidos/${ret.orderId}`)}
-			class="rounded-lg px-3 py-2 text-sm text-stone-700 hover:bg-stone-200">Ver pedido</a
+			class="rounded-lg px-3 py-2 text-sm text-stone-700 hover:bg-stone-200"
+			>{t('Ver pedido', 'View order')}</a
 		>
 		<a
 			href={resolve('admin/devoluciones')}
-			class="rounded-lg px-3 py-2 text-sm text-stone-700 hover:bg-stone-200">← Devoluciones</a
+			class="rounded-lg px-3 py-2 text-sm text-stone-700 hover:bg-stone-200"
+			>{t('← Devoluciones', '← Returns')}</a
 		>
 	{/snippet}
 </PageHeading>
@@ -51,22 +57,27 @@
 			<span>{ret.reason} · {formatMoney(ret.amount)}</span>
 		</div>
 		{#if ret.notes}<p class="text-stone-600">{ret.notes}</p>{/if}
-		{#if ret.rejectedReason}<p class="text-red-700">Rechazada: {ret.rejectedReason}</p>{/if}
+		{#if ret.rejectedReason}<p class="text-red-700">
+				{t('Rechazada', 'Rejected')}: {ret.rejectedReason}
+			</p>{/if}
 		<p class="text-xs text-stone-500">
-			Registrada {formatDateTime(ret.createdAt)}{ret.createdBy
-				? ` por ${ret.createdBy.name}`
-				: ''}{ret.receivedAt ? ` · recibida ${formatDateTime(ret.receivedAt)}` : ''}{ret.closedAt
-				? ` · cerrada ${formatDateTime(ret.closedAt)}`
-				: ''}
+			{t('Registrada', 'Recorded')}
+			{formatDateTime(ret.createdAt)}{ret.createdBy
+				? ` ${t('por', 'by')} ${ret.createdBy.name}`
+				: ''}{ret.receivedAt
+				? ` · ${t('recibida', 'received')} ${formatDateTime(ret.receivedAt)}`
+				: ''}{ret.closedAt ? ` · ${t('cerrada', 'closed')} ${formatDateTime(ret.closedAt)}` : ''}
 		</p>
 		{#if canManage && ret.status === 'REQUESTED'}
 			<form method="post" action="?/approve" use:enhance>
-				<Button type="submit">Aprobar</Button>
+				<Button type="submit">{t('Aprobar', 'Approve')}</Button>
 			</form>
 		{/if}
 		{#if canManage && ret.status === 'APPROVED'}
 			<form method="post" action="?/receive" use:enhance>
-				<Button type="submit">Registrar recepción de las unidades</Button>
+				<Button type="submit"
+					>{t('Registrar recepción de las unidades', 'Record receipt of the units')}</Button
+				>
 			</form>
 		{/if}
 		{#if canManage && (ret.status === 'REQUESTED' || ret.status === 'APPROVED')}
@@ -75,22 +86,22 @@
 					name="reason"
 					required
 					maxlength={500}
-					placeholder="Motivo del rechazo"
+					placeholder={t('Motivo del rechazo', 'Reason for rejection')}
 					class="{field} flex-1"
 				/>
-				<Button type="submit" variant="danger">Rechazar</Button>
+				<Button type="submit" variant="danger">{t('Rechazar', 'Reject')}</Button>
 			</form>
 		{/if}
 	</section>
 
 	<section class="card flex flex-col gap-3 p-5">
-		<h2 class="font-semibold text-stone-900">Unidades</h2>
+		<h2 class="font-semibold text-stone-900">{t('Unidades', 'Units')}</h2>
 		{#each ret.items as item (item.id)}
 			<div class="flex flex-col gap-2 rounded-lg border border-stone-200 p-3">
 				<p>
 					<span class="font-medium">{item.quantity} × {item.productName}</span>
 					<span class="text-stone-500"
-						>· {item.sku} · lote {item.lotNumber} · {formatMoney(item.amount)}</span
+						>· {item.sku} · {t('lote', 'lot')} {item.lotNumber} · {formatMoney(item.amount)}</span
 					>
 				</p>
 				<p>
@@ -102,35 +113,39 @@
 					<form method="post" action="?/inspect" class="flex flex-wrap items-end gap-2" use:enhance>
 						<input type="hidden" name="itemId" value={item.id} />
 						<select name="disposition" class={field}>
-							<option value="RESTOCK">Reincorporar a su lote</option>
-							<option value="DESTROY">Destruir</option>
-							<option value="RETURN_TO_SUPPLIER">Devolver al proveedor</option>
+							<option value="RESTOCK">{t('Reincorporar a su lote', 'Restock to its lot')}</option>
+							<option value="DESTROY">{t('Destruir', 'Destroy')}</option>
+							<option value="RETURN_TO_SUPPLIER"
+								>{t('Devolver al proveedor', 'Return to supplier')}</option
+							>
 						</select>
 						<input
 							name="conditionNotes"
 							maxlength={500}
-							placeholder="Estado del producto"
+							placeholder={t('Estado del producto', 'Product status')}
 							class="{field} flex-1"
 						/>
-						<Button type="submit">Registrar inspección</Button>
+						<Button type="submit">{t('Registrar inspección', 'Record inspection')}</Button>
 					</form>
 				{/if}
 			</div>
 		{/each}
 		<p class="text-xs text-stone-500">
-			Solo se reincorpora si el lote sigue disponible y vigente; en otro caso, destruya o devuelva
-			al proveedor.
+			{t(
+				'Solo se reincorpora si el lote sigue disponible y vigente; en otro caso, destruya o devuelva al proveedor.',
+				'It is only restocked if the lot is still available and in date; otherwise, destroy it or return it to the supplier.'
+			)}
 		</p>
 	</section>
 
 	{#if ret.refunds.length > 0}
 		<section class="card p-5">
-			<h2 class="mb-2 font-semibold text-stone-900">Reembolsos</h2>
+			<h2 class="mb-2 font-semibold text-stone-900">{t('Reembolsos', 'Refunds')}</h2>
 			<ul>
 				{#each ret.refunds as r (r.id)}
 					<li>
 						{formatMoney(r.amount)} · {REFUND_STATUS_LABELS[r.status]}{r.reference
-							? ` · ref. ${r.reference}`
+							? ` · ${t('ref.', 'ref.')} ${r.reference}`
 							: ''}
 					</li>
 				{/each}

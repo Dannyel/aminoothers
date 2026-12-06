@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t } from '#lib/i18n.ts';
 	import { enhance } from '$app/forms';
 	import type { UserStatus } from '#lib/api/types.ts';
 	import ConfirmButton from '#lib/components/ui/ConfirmButton.svelte';
@@ -13,16 +14,19 @@
 			variant="primary"
 			name="status"
 			value="ACTIVE"
-			message="¿Activar la cuenta de {name}?"
-			confirmLabel="Activar">Activar</ConfirmButton
+			message={t(`¿Activar la cuenta de ${name}?`, `Activate ${name}'s account?`)}
+			confirmLabel={t('Activar', 'Activate')}>{t('Activar', 'Activate')}</ConfirmButton
 		>
 	{/if}
 	{#if status !== 'BLOCKED'}
 		<ConfirmButton
 			name="status"
 			value="BLOCKED"
-			message="{name} no podrá ingresar y se cerrarán sus sesiones. ¿Bloquear la cuenta?"
-			confirmLabel="Bloquear">Bloquear</ConfirmButton
+			message={t(
+				`${name} no podrá ingresar y se cerrarán sus sesiones. ¿Bloquear la cuenta?`,
+				`${name} will not be able to sign in and their sessions will be closed. Block the account?`
+			)}
+			confirmLabel={t('Bloquear', 'Block')}>{t('Bloquear', 'Block')}</ConfirmButton
 		>
 	{/if}
 	{#if status !== 'INACTIVE'}
@@ -30,8 +34,11 @@
 			variant="secondary"
 			name="status"
 			value="INACTIVE"
-			message="{name} no podrá ingresar y se cerrarán sus sesiones. ¿Desactivar la cuenta?"
-			confirmLabel="Desactivar">Desactivar</ConfirmButton
+			message={t(
+				`${name} no podrá ingresar y se cerrarán sus sesiones. ¿Desactivar la cuenta?`,
+				`${name} will not be able to sign in and their sessions will be closed. Deactivate the account?`
+			)}
+			confirmLabel={t('Desactivar', 'Deactivate')}>{t('Desactivar', 'Deactivate')}</ConfirmButton
 		>
 	{/if}
 </form>

@@ -4,6 +4,7 @@ import { ADMIN_LOGIN, requirePermission } from '#lib/server/admin.ts';
 import { failFromApi, loadError } from '#lib/server/forms.ts';
 import { promotionFromForm } from '#lib/server/promotions.ts';
 import type { Actions, PageServerLoad } from './$types';
+import { t } from '#lib/i18n.ts';
 
 export const load: PageServerLoad = async ({ locals, params }) => {
 	requirePermission(locals, 'promotions.read');
@@ -28,7 +29,7 @@ export const actions: Actions = {
 				method: 'PATCH',
 				body
 			});
-			return { success: 'Promoción actualizada.' };
+			return { success: t('Promoción actualizada.', 'Promotion updated.') };
 		} catch (err) {
 			return failFromApi(err, undefined, opts);
 		}

@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t } from '#lib/i18n.ts';
 	import { resolve } from '$app/paths';
 	import PageHeading from '#lib/components/PageHeading.svelte';
 	import Badge from '#lib/components/ui/Badge.svelte';
@@ -19,28 +20,33 @@
 </script>
 
 <PageHeading
-	title="Correos enviados"
-	description="Bandeja de salida: cada aviso se guarda junto con la operación que lo origina y se envía en segundo plano, con hasta 5 intentos."
+	title={t('Correos enviados', 'Sent emails')}
+	description={t(
+		'Bandeja de salida: cada aviso se guarda junto con la operación que lo origina y se envía en segundo plano, con hasta 5 intentos.',
+		'Outbox: each notice is saved together with the operation that triggers it and sent in the background, with up to 5 attempts.'
+	)}
 />
 
 <form method="get" class="mb-4 grid gap-3 sm:grid-cols-4 sm:items-end" role="search">
 	<label class="flex flex-col gap-1 text-sm">
-		<span class="font-medium text-stone-700">Destinatario o asunto</span>
+		<span class="font-medium text-stone-700"
+			>{t('Destinatario o asunto', 'Recipient or subject')}</span
+		>
 		<input type="search" name="search" value={data.filters.search} maxlength={100} class={field} />
 	</label>
 	<label class="flex flex-col gap-1 text-sm">
-		<span class="font-medium text-stone-700">Estado</span>
+		<span class="font-medium text-stone-700">{t('Estado', 'Status')}</span>
 		<select name="status" value={data.filters.status} class={field}>
-			<option value="">Todos</option>
+			<option value="">{t('Todos', 'All')}</option>
 			{#each Object.entries(NOTIFICATION_STATUS_LABELS) as [value, label] (value)}
 				<option {value}>{label}</option>
 			{/each}
 		</select>
 	</label>
 	<label class="flex flex-col gap-1 text-sm">
-		<span class="font-medium text-stone-700">Tipo</span>
+		<span class="font-medium text-stone-700">{t('Tipo', 'Type')}</span>
 		<select name="type" value={data.filters.type} class={field}>
-			<option value="">Todos</option>
+			<option value="">{t('Todos', 'All')}</option>
 			{#each Object.entries(NOTIFICATION_TYPE_LABELS) as [value, label] (value)}
 				<option {value}>{label}</option>
 			{/each}
@@ -49,13 +55,13 @@
 	<div>
 		<button
 			class="rounded-lg border border-stone-300 bg-white px-4 py-2 text-sm font-medium hover:bg-stone-50"
-			>Filtrar</button
+			>{t('Filtrar', 'Filter')}</button
 		>
 	</div>
 </form>
 
 {#if data.notifications.items.length === 0}
-	<EmptyState title="No hay correos que coincidan" />
+	<EmptyState title={t('No hay correos que coincidan', 'No matching emails')} />
 {:else}
 	<div class="card overflow-x-auto">
 		<table class="min-w-full divide-y divide-stone-200 text-sm">
@@ -63,10 +69,10 @@
 				class="bg-stone-50 text-left text-xs font-medium tracking-wide text-stone-500 uppercase"
 			>
 				<tr>
-					<th class="px-4 py-3">Correo</th>
-					<th class="px-4 py-3">Destinatario</th>
-					<th class="px-4 py-3">Estado</th>
-					<th class="px-4 py-3">Fecha</th>
+					<th class="px-4 py-3">{t('Correo', 'Email')}</th>
+					<th class="px-4 py-3">{t('Destinatario', 'Recipient')}</th>
+					<th class="px-4 py-3">{t('Estado', 'Status')}</th>
+					<th class="px-4 py-3">{t('Fecha', 'Date')}</th>
 				</tr>
 			</thead>
 			<tbody class="divide-y divide-stone-100">
@@ -90,7 +96,7 @@
 								>{NOTIFICATION_STATUS_LABELS[n.status]}</Badge
 							>
 							{#if n.status !== 'SENT' && n.attempts > 0}
-								<p class="text-xs text-stone-500">{n.attempts} intento(s)</p>
+								<p class="text-xs text-stone-500">{n.attempts} {t('intento(s)', 'attempt(s)')}</p>
 							{/if}
 						</td>
 						<td class="px-4 py-3 text-xs text-stone-600">

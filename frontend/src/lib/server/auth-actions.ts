@@ -11,6 +11,7 @@ import type {
 import { ApiError } from './api.ts';
 import { failFromApi, secret, text } from './forms.ts';
 import { ACCESS_COOKIE, safeRedirectPath, saveSession } from './session.ts';
+import { t } from '#lib/i18n.ts';
 
 export type Portal = 'store' | 'admin';
 
@@ -51,7 +52,10 @@ export async function loginAction(event: RequestEvent, portal: Portal) {
 	const email = text(data, 'email');
 	const password = secret(data, 'password');
 	if (!email || !password) {
-		return fail(400, { messages: ['Ingrese su correo y contraseña.'], values: { email } });
+		return fail(400, {
+			messages: [t('Ingrese su correo y contraseña.', 'Enter your email and password.')],
+			values: { email }
+		});
 	}
 
 	let challenge: MfaChallenge;

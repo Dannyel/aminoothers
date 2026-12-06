@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t } from '#lib/i18n.ts';
 	import { enhance } from '$app/forms';
 	import { resolve } from '$app/paths';
 	import ShippingMethodForm from '#lib/components/admin/ShippingMethodForm.svelte';
@@ -14,7 +15,8 @@
 	{#snippet actions()}
 		<a
 			href={resolve('admin/metodos-envio')}
-			class="rounded-lg px-3 py-2 text-sm text-stone-700 hover:bg-stone-200">← Volver</a
+			class="rounded-lg px-3 py-2 text-sm text-stone-700 hover:bg-stone-200"
+			>{t('← Volver', '← Back')}</a
 		>
 	{/snippet}
 </PageHeading>
@@ -26,14 +28,17 @@
 		method={data.method}
 		couriers={data.couriers}
 		action="?/update"
-		submitLabel="Guardar"
+		submitLabel={t('Guardar', 'Save')}
 	/>
 	<form method="post" action="?/remove" use:enhance>
 		<ConfirmButton
-			message="¿Dar de baja el método «{data.method.name}»? Los pedidos existentes lo conservan."
-			confirmLabel="Dar de baja"
+			message={t(
+				`¿Dar de baja el método «${data.method.name}»? Los pedidos existentes lo conservan.`,
+				`Deactivate the method “${data.method.name}”? Existing orders keep it.`
+			)}
+			confirmLabel={t('Dar de baja', 'Deactivate')}
 		>
-			Dar de baja
+			{t('Dar de baja', 'Deactivate')}
 		</ConfirmButton>
 	</form>
 </div>

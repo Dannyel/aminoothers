@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t } from '#lib/i18n.ts';
 	import { resolve } from '$app/paths';
 	import { enhance } from '$app/forms';
 	import PermissionPicker from '#lib/components/admin/PermissionPicker.svelte';
@@ -19,7 +20,8 @@
 	{#snippet actions()}
 		<a
 			href={resolve('admin/roles')}
-			class="rounded-lg px-3 py-2 text-sm text-stone-700 hover:bg-stone-200">← Volver</a
+			class="rounded-lg px-3 py-2 text-sm text-stone-700 hover:bg-stone-200"
+			>{t('← Volver', '← Back')}</a
 		>
 	{/snippet}
 </PageHeading>
@@ -31,7 +33,10 @@
 	{#if role.isSuperAdmin}
 		<Alert
 			variant="info"
-			messages="El superadministrador tiene todos los permisos y no se puede modificar."
+			messages={t(
+				'El superadministrador tiene todos los permisos y no se puede modificar.',
+				'The super administrator has every permission and cannot be modified.'
+			)}
 		/>
 	{/if}
 
@@ -44,7 +49,7 @@
 				update({ reset: false })}
 	>
 		<TextField
-			label="Nombre"
+			label={t('Nombre', 'Name')}
 			name="name"
 			required
 			maxlength={100}
@@ -52,7 +57,7 @@
 			disabled={!editable}
 		/>
 		<TextField
-			label="Descripción"
+			label={t('Descripción', 'Description')}
 			name="description"
 			maxlength={500}
 			value={role.description ?? ''}
@@ -63,17 +68,25 @@
 			selected={role.permissions}
 			disabled={!editable}
 		/>
-		{#if editable}<div><Button type="submit">Guardar cambios</Button></div>{/if}
+		{#if editable}<div>
+				<Button type="submit">{t('Guardar cambios', 'Save changes')}</Button>
+			</div>{/if}
 	</form>
 
 	{#if editable && !role.isSystem}
 		<form method="post" action="?/remove" use:enhance>
-			<ConfirmButton message="¿Eliminar el rol «{role.name}»?" confirmLabel="Eliminar">
-				Eliminar rol
+			<ConfirmButton
+				message={t(`¿Eliminar el rol «${role.name}»?`, `Delete the role “${role.name}”?`)}
+				confirmLabel={t('Eliminar', 'Delete')}
+			>
+				{t('Eliminar rol', 'Delete role')}
 			</ConfirmButton>
 			{#if role.userCount > 0}
 				<p class="mt-2 text-sm text-stone-600">
-					Tiene {role.userCount} usuario(s) asignado(s); quíteselo antes de eliminarlo.
+					{t(
+						`Tiene ${role.userCount} usuario(s) asignado(s); quíteselo antes de eliminarlo.`,
+						`It has ${role.userCount} user(s) assigned; remove it from them before deleting it.`
+					)}
 				</p>
 			{/if}
 		</form>

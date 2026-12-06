@@ -1,3 +1,4 @@
+import { t } from '#lib/i18n.ts';
 import { error, fail, redirect } from '@sveltejs/kit';
 import { ApiError } from './api.ts';
 
@@ -39,7 +40,15 @@ export function failFromApi<T extends Record<string, unknown>>(
 	if (!(err instanceof ApiError)) throw err;
 	if (err.status === 401 && loginPath) redirect(303, loginPath);
 	if (err.status >= 500) {
-		return fail(502, { messages: ['El servicio no está disponible. Intente de nuevo.'], values });
+		return fail(502, {
+			messages: [
+				t(
+					'El servicio no está disponible. Intente de nuevo.',
+					'The service is unavailable. Please try again.'
+				)
+			],
+			values
+		});
 	}
 	return fail(err.status, { messages: apiMessages(err), values });
 }
@@ -48,8 +57,18 @@ export function failFromApi<T extends Record<string, unknown>>(
 export function loadError(err: unknown, loginPath = '/login'): never {
 	if (!(err instanceof ApiError)) throw err;
 	if (err.status === 401) redirect(303, loginPath);
-	if (err.status === 403) error(403, 'No tiene permiso para ver esta página');
-	if (err.status === 404) error(404, 'No encontrado');
+	if (err.status === 403)
+		error(
+			403,
+			t('No tiene permiso para ver esta página', "You don't have permission to view this page")
+		);
+	if (err.status === 404) error(404, t('No encontrado', 'Not found'));
 	if (err.status === 400) error(400, apiMessages(err).join('; '));
-	error(502, 'El servicio no está disponible. Intente de nuevo.');
+	error(
+		502,
+		t(
+			'El servicio no está disponible. Intente de nuevo.',
+			'The service is unavailable. Please try again.'
+		)
+	);
 }

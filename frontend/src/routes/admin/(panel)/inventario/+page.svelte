@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t } from '#lib/i18n.ts';
 	import { enhance } from '$app/forms';
 	import { resolve } from '$app/paths';
 	import PageHeading from '#lib/components/PageHeading.svelte';
@@ -14,20 +15,38 @@
 	let { data, form }: PageProps = $props();
 
 	const tabs = $derived([
-		{ value: 'all', label: 'Todos', count: null },
-		{ value: 'low', label: 'Existencias bajas', count: data.alerts.lowStockProducts },
-		{ value: 'expired', label: 'Con vencidos', count: data.alerts.expiredLots },
-		{ value: 'near', label: 'Próximos a vencer', count: data.alerts.nearExpiryLots },
-		{ value: 'quarantine', label: 'En cuarentena', count: data.alerts.quarantineLots }
+		{ value: 'all', label: t('Todos', 'All'), count: null },
+		{
+			value: 'low',
+			label: t('Existencias bajas', 'Low stock'),
+			count: data.alerts.lowStockProducts
+		},
+		{
+			value: 'expired',
+			label: t('Con vencidos', 'With expired lots'),
+			count: data.alerts.expiredLots
+		},
+		{
+			value: 'near',
+			label: t('Próximos a vencer', 'Expiring soon'),
+			count: data.alerts.nearExpiryLots
+		},
+		{
+			value: 'quarantine',
+			label: t('En cuarentena', 'Quarantined'),
+			count: data.alerts.quarantineLots
+		}
 	]);
 	const tabHref = (value: string) =>
 		value === 'all' ? resolve('admin/inventario') : resolve(`admin/inventario?alerta=${value}`);
 </script>
 
 <PageHeading
-	title="Existencias"
-	description="Disponible = en lotes habilitados, sin reservar y con al menos {data.settings
-		.minShelfLifeDaysForSale} días de vida útil."
+	title={t('Existencias', 'Stock')}
+	description={t(
+		`Disponible = en lotes habilitados, sin reservar y con al menos ${data.settings.minShelfLifeDaysForSale} días de vida útil.`,
+		`Available = in enabled lots, unreserved and with at least ${data.settings.minShelfLifeDaysForSale} days of shelf life.`
+	)}
 />
 
 <div class="flex flex-col gap-4">
@@ -36,12 +55,14 @@
 	{#if data.alerts.recalledLots > 0}
 		<Alert
 			variant="warning"
-			messages="Hay {data.alerts
-				.recalledLots} lote(s) retirado(s) del mercado con existencia: deles de baja o devuélvalos al proveedor."
+			messages={t(
+				`Hay ${data.alerts.recalledLots} lote(s) retirado(s) del mercado con existencia: deles de baja o devuélvalos al proveedor.`,
+				`There are ${data.alerts.recalledLots} recalled lot(s) with stock: write them off or return them to the supplier.`
+			)}
 		/>
 	{/if}
 
-	<nav class="flex flex-wrap gap-2" aria-label="Alertas">
+	<nav class="flex flex-wrap gap-2" aria-label={t('Alertas', 'Alerts')}>
 		{#each tabs as tab (tab.value)}
 			<a
 				href={tabHref(tab.value)}
@@ -59,7 +80,7 @@
 	<form method="get" class="flex flex-wrap items-end gap-3" role="search">
 		<input type="hidden" name="alerta" value={data.alert === 'all' ? '' : data.alert} />
 		<label class="flex min-w-60 flex-1 flex-col gap-1 text-sm">
-			<span class="font-medium text-stone-700">Buscar producto</span>
+			<span class="font-medium text-stone-700">{t('Buscar producto', 'Search product')}</span>
 			<input
 				type="search"
 				name="search"
@@ -70,12 +91,12 @@
 		</label>
 		<button
 			class="rounded-lg border border-stone-300 bg-white px-4 py-2 text-sm font-medium hover:bg-stone-50"
-			>Buscar</button
+			>{t('Buscar', 'Search')}</button
 		>
 	</form>
 
 	{#if data.stock.items.length === 0}
-		<EmptyState title="No hay productos que coincidan" />
+		<EmptyState title={t('No hay productos que coincidan', 'No matching products')} />
 	{:else}
 		<div class="card overflow-x-auto">
 			<table class="min-w-full divide-y divide-stone-200 text-sm">
@@ -83,13 +104,13 @@
 					class="bg-stone-50 text-left text-xs font-medium tracking-wide text-stone-500 uppercase"
 				>
 					<tr>
-						<th class="px-4 py-3">Producto</th>
-						<th class="px-4 py-3 text-right">Física</th>
-						<th class="px-4 py-3 text-right">Reservada</th>
-						<th class="px-4 py-3 text-right">Disponible</th>
-						<th class="px-4 py-3 text-right">Vencida</th>
-						<th class="px-4 py-3 text-right">Cuarentena</th>
-						<th class="px-4 py-3">Próx. vencimiento</th>
+						<th class="px-4 py-3">{t('Producto', 'Product')}</th>
+						<th class="px-4 py-3 text-right">{t('Física', 'Physical')}</th>
+						<th class="px-4 py-3 text-right">{t('Reservada', 'Reserved')}</th>
+						<th class="px-4 py-3 text-right">{t('Disponible', 'Available')}</th>
+						<th class="px-4 py-3 text-right">{t('Vencida', 'Expired')}</th>
+						<th class="px-4 py-3 text-right">{t('Cuarentena', 'Quarantine')}</th>
+						<th class="px-4 py-3">{t('Próx. vencimiento', 'Next expiry')}</th>
 					</tr>
 				</thead>
 				<tbody class="divide-y divide-stone-100">
@@ -102,9 +123,9 @@
 								>
 								<p class="text-stone-500">
 									{row.sku}
-									{#if !row.isActive}<Badge>Inactivo</Badge>{/if}
+									{#if !row.isActive}<Badge>{t('Inactivo', 'Inactive')}</Badge>{/if}
 									{#if row.isLowStock}<Badge tone="warning"
-											>Bajo (mín. {row.lowStockThreshold})</Badge
+											>{t('Bajo', 'Low')} ({t('mín.', 'min.')} {row.lowStockThreshold})</Badge
 										>{/if}
 								</p>
 							</td>
@@ -133,7 +154,7 @@
 	{#if can(data.staff, 'inventory.settings')}
 		<details class="card p-4">
 			<summary class="cursor-pointer text-sm font-medium text-stone-800"
-				>Parámetros de vencimiento</summary
+				>{t('Parámetros de vencimiento', 'Expiry parameters')}</summary
 			>
 			<form
 				method="post"
@@ -144,17 +165,17 @@
 						update({ reset: false })}
 			>
 				<TextField
-					label="Vida útil mínima para vender (días)"
+					label={t('Vida útil mínima para vender (días)', 'Minimum shelf life to sell (days)')}
 					name="minShelfLifeDaysForSale"
 					type="number"
 					min={0}
 					max={365}
 					required
 					value={String(data.settings.minShelfLifeDaysForSale)}
-					hint="Los lotes que vencen antes no se venden."
+					hint={t('Los lotes que vencen antes no se venden.', 'Lots expiring sooner are not sold.')}
 				/>
 				<TextField
-					label="Alerta de próximo a vencer (días)"
+					label={t('Alerta de próximo a vencer (días)', 'Expiring soon alert (days)')}
 					name="nearExpiryDays"
 					type="number"
 					min={1}
@@ -162,7 +183,7 @@
 					required
 					value={String(data.settings.nearExpiryDays)}
 				/>
-				<div><Button type="submit">Guardar</Button></div>
+				<div><Button type="submit">{t('Guardar', 'Save')}</Button></div>
 			</form>
 		</details>
 	{/if}

@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t } from '#lib/i18n.ts';
 	import { enhance } from '$app/forms';
 	import { resolve } from '$app/paths';
 	import PageHeading from '#lib/components/PageHeading.svelte';
@@ -48,11 +49,15 @@
 <!-- Los enlaces de rastreo apuntan al sitio externo de la mensajería. -->
 <!-- eslint-disable svelte/no-navigation-without-resolve -->
 
-<PageHeading title="Pedido {label}" description="Realizado el {formatDateTime(order.placedAt)}">
+<PageHeading
+	title="{t('Pedido', 'Order')} {label}"
+	description="{t('Realizado el', 'Placed on')} {formatDateTime(order.placedAt)}"
+>
 	{#snippet actions()}
 		<a
 			href={resolve('admin/pedidos')}
-			class="rounded-lg px-3 py-2 text-sm text-stone-700 hover:bg-stone-200">← Pedidos</a
+			class="rounded-lg px-3 py-2 text-sm text-stone-700 hover:bg-stone-200"
+			>{t('← Pedidos', '← Orders')}</a
 		>
 	{/snippet}
 </PageHeading>
@@ -65,11 +70,15 @@
 		<Badge tone={ORDER_STATUS_TONES[order.status]}>{ORDER_STATUS_LABELS[order.status]}</Badge>
 		<span>{PAYMENT_METHOD_LABELS[order.paymentMethod]} · {formatMoney(order.total)}</span>
 		{#if order.reservationExpiresAt && ['PENDING_PAYMENT', 'PENDING_CONFIRMATION'].includes(order.status)}
-			<span class="text-stone-600">Reserva hasta {formatDateTime(order.reservationExpiresAt)}</span>
+			<span class="text-stone-600"
+				>{t('Reserva hasta', 'Reserved until')} {formatDateTime(order.reservationExpiresAt)}</span
+			>
 		{/if}
 		{#if order.cancelReason}
 			<span class="text-stone-600">
-				Cancelado: {order.cancelReason}{order.cancelledBy ? ` (${order.cancelledBy.name})` : ''}
+				{t('Cancelado', 'Cancelled')}: {order.cancelReason}{order.cancelledBy
+					? ` (${order.cancelledBy.name})`
+					: ''}
 			</span>
 		{/if}
 	</section>
@@ -77,16 +86,18 @@
 	<!-- Acciones del flujo según el estado y los permisos. -->
 	{#if order.actions.length > 0}
 		<section class="{box} gap-4">
-			<h2 class="font-semibold text-stone-900">Acciones</h2>
+			<h2 class="font-semibold text-stone-900">{t('Acciones', 'Actions')}</h2>
 			<div class="flex flex-wrap gap-3">
 				{#if has('confirm') && allowed('orders.manage')}
 					<form method="post" action="?/confirm" use:enhance>
-						<Button type="submit">Confirmar pedido contra entrega</Button>
+						<Button type="submit"
+							>{t('Confirmar pedido contra entrega', 'Confirm cash-on-delivery order')}</Button
+						>
 					</form>
 				{/if}
 				{#if has('prepare') && allowed('orders.manage')}
 					<form method="post" action="?/prepare" use:enhance>
-						<Button type="submit">Pasar a preparación</Button>
+						<Button type="submit">{t('Pasar a preparación', 'Move to preparation')}</Button>
 					</form>
 				{/if}
 			</div>
@@ -99,17 +110,19 @@
 					use:enhance={keep}
 				>
 					<label class="flex flex-col gap-1">
-						<span class="font-medium text-stone-700">Mensajería</span>
+						<span class="font-medium text-stone-700">{t('Mensajería', 'Courier')}</span>
 						<select name="courierId" required class={field}>
 							{#each data.couriers as c (c.id)}<option value={c.id}>{c.name}</option>{/each}
 						</select>
 					</label>
 					<label class="flex flex-col gap-1">
-						<span class="font-medium text-stone-700">Número de guía</span>
+						<span class="font-medium text-stone-700">{t('Número de guía', 'Tracking number')}</span>
 						<input name="trackingNumber" maxlength={100} class={field} />
 					</label>
 					<label class="flex flex-col gap-1">
-						<span class="font-medium text-stone-700">Costo de la mensajería (Q)</span>
+						<span class="font-medium text-stone-700"
+							>{t('Costo de la mensajería (Q)', 'Courier cost (Q)')}</span
+						>
 						<input
 							name="courierCost"
 							inputmode="decimal"
@@ -117,14 +130,22 @@
 							class={field}
 						/>
 					</label>
-					<Button type="submit" disabled={data.couriers.length === 0}>Despachar</Button>
+					<Button type="submit" disabled={data.couriers.length === 0}
+						>{t('Despachar', 'Dispatch')}</Button
+					>
 					{#if data.couriers.length === 0}
 						<p class="text-amber-800 sm:col-span-4">
-							Registre una mensajería activa para despachar.
+							{t(
+								'Registre una mensajería activa para despachar.',
+								'Add an active courier to dispatch.'
+							)}
 						</p>
 					{/if}
 					<p class="text-xs text-stone-500 sm:col-span-4">
-						Al despachar se descuentan del inventario los lotes reservados.
+						{t(
+							'Al despachar se descuentan del inventario los lotes reservados.',
+							'On dispatch, the reserved lots are deducted from inventory.'
+						)}
 					</p>
 				</form>
 			{/if}
@@ -137,21 +158,21 @@
 					use:enhance={keep}
 				>
 					<label class="flex flex-col gap-1">
-						<span class="font-medium text-stone-700">Seguimiento</span>
+						<span class="font-medium text-stone-700">{t('Seguimiento', 'Tracking')}</span>
 						<select name="status" class={field}>
-							<option value="IN_TRANSIT">En tránsito</option>
-							<option value="DISPATCHED">Despachado</option>
+							<option value="IN_TRANSIT">{t('En tránsito', 'In transit')}</option>
+							<option value="DISPATCHED">{t('Despachado', 'Dispatched')}</option>
 						</select>
 					</label>
 					<label class="flex flex-col gap-1">
-						<span class="font-medium text-stone-700">Descripción</span>
+						<span class="font-medium text-stone-700">{t('Descripción', 'Description')}</span>
 						<input name="description" required maxlength={300} class={field} />
 					</label>
 					<label class="flex flex-col gap-1">
-						<span class="font-medium text-stone-700">Ubicación</span>
+						<span class="font-medium text-stone-700">{t('Ubicación', 'Location')}</span>
 						<input name="location" maxlength={150} class={field} />
 					</label>
-					<Button type="submit" variant="secondary">Agregar evento</Button>
+					<Button type="submit" variant="secondary">{t('Agregar evento', 'Add event')}</Button>
 				</form>
 			{/if}
 
@@ -163,12 +184,14 @@
 					use:enhance={keep}
 				>
 					<label class="flex flex-col gap-1">
-						<span class="font-medium text-stone-700">Recibió</span>
+						<span class="font-medium text-stone-700">{t('Recibió', 'Received by')}</span>
 						<input name="receivedByName" maxlength={150} class={field} />
 					</label>
 					{#if isCod}
 						<label class="flex flex-col gap-1">
-							<span class="font-medium text-stone-700">Monto cobrado (Q)</span>
+							<span class="font-medium text-stone-700"
+								>{t('Monto cobrado (Q)', 'Amount collected (Q)')}</span
+							>
 							<input
 								name="collectedAmount"
 								required
@@ -181,11 +204,16 @@
 					{/if}
 					<label class="flex flex-col gap-1">
 						<span class="font-medium text-stone-700"
-							>Nota{isCod ? ' (obligatoria si el cobro difiere)' : ''}</span
+							>{t('Nota', 'Note')}{isCod
+								? t(
+										' (obligatoria si el cobro difiere)',
+										' (required if the amount collected differs)'
+									)
+								: ''}</span
 						>
 						<input name="note" maxlength={500} class={field} />
 					</label>
-					<Button type="submit">Registrar entrega</Button>
+					<Button type="submit">{t('Registrar entrega', 'Record delivery')}</Button>
 				</form>
 			{/if}
 
@@ -197,10 +225,14 @@
 					use:enhance={keep}
 				>
 					<label class="flex flex-1 flex-col gap-1">
-						<span class="font-medium text-stone-700">Motivo de la entrega fallida</span>
+						<span class="font-medium text-stone-700"
+							>{t('Motivo de la entrega fallida', 'Reason for failed delivery')}</span
+						>
 						<input name="note" required maxlength={500} class={field} />
 					</label>
-					<Button type="submit" variant="secondary">Entrega fallida</Button>
+					<Button type="submit" variant="secondary"
+						>{t('Entrega fallida', 'Delivery failed')}</Button
+					>
 				</form>
 			{/if}
 
@@ -212,14 +244,16 @@
 					use:enhance={keep}
 				>
 					<label class="flex flex-col gap-1">
-						<span class="font-medium text-stone-700">Nueva guía (opcional)</span>
+						<span class="font-medium text-stone-700"
+							>{t('Nueva guía (opcional)', 'New tracking number (optional)')}</span
+						>
 						<input name="trackingNumber" maxlength={100} class={field} />
 					</label>
 					<label class="flex flex-1 flex-col gap-1">
-						<span class="font-medium text-stone-700">Nota</span>
+						<span class="font-medium text-stone-700">{t('Nota', 'Note')}</span>
 						<input name="note" maxlength={500} class={field} />
 					</label>
-					<Button type="submit">Reintentar entrega</Button>
+					<Button type="submit">{t('Reintentar entrega', 'Retry delivery')}</Button>
 				</form>
 			{/if}
 
@@ -231,10 +265,14 @@
 					use:enhance={keep}
 				>
 					<label class="flex flex-1 flex-col gap-1">
-						<span class="font-medium text-stone-700">El paquete volvió a la tienda</span>
+						<span class="font-medium text-stone-700"
+							>{t('El paquete volvió a la tienda', 'The package came back to the store')}</span
+						>
 						<input name="note" required maxlength={500} class={field} />
 					</label>
-					<Button type="submit" variant="secondary">Registrar devolución del paquete</Button>
+					<Button type="submit" variant="secondary"
+						>{t('Registrar devolución del paquete', 'Record package return')}</Button
+					>
 				</form>
 			{/if}
 
@@ -246,14 +284,19 @@
 					use:enhance={keep}
 				>
 					<label class="flex flex-1 flex-col gap-1">
-						<span class="font-medium text-stone-700">Motivo de la cancelación</span>
+						<span class="font-medium text-stone-700"
+							>{t('Motivo de la cancelación', 'Cancellation reason')}</span
+						>
 						<input name="reason" required maxlength={500} class={field} />
 					</label>
 					<ConfirmButton
-						message="¿Cancelar el pedido {label}? Se liberan las reservas."
-						confirmLabel="Cancelar pedido"
+						message={t(
+							`¿Cancelar el pedido ${label}? Se liberan las reservas.`,
+							`Cancel order ${label}? The reservations will be released.`
+						)}
+						confirmLabel={t('Cancelar pedido', 'Cancel order')}
 					>
-						Cancelar pedido
+						{t('Cancelar pedido', 'Cancel order')}
 					</ConfirmButton>
 				</form>
 			{/if}
@@ -262,48 +305,52 @@
 
 	<div class="grid gap-4 md:grid-cols-2">
 		<section class={box}>
-			<h2 class="font-semibold text-stone-900">Cliente y entrega</h2>
+			<h2 class="font-semibold text-stone-900">
+				{t('Cliente y entrega', 'Customer and delivery')}
+			</h2>
 			<p>
 				{order.customerName} · {order.customerEmail}{order.customerPhone
 					? ` · ${order.customerPhone}`
 					: ''}
 			</p>
-			<p>NIT {order.billingTaxId} · {order.billingName}</p>
+			<p>{t('NIT', 'Tax ID')} {order.billingTaxId} · {order.billingName}</p>
 			{#if order.receipt}
 				<p>
 					<a
 						href={resolve(`admin/facturacion/${order.receipt.id}`)}
 						class="text-brand-800 hover:underline"
-						>Comprobante {formatOrderNumber('CI', order.receipt.number)}</a
+						>{t('Comprobante', 'Receipt')} {formatOrderNumber('CI', order.receipt.number)}</a
 					>
 					· {order.receipt.status === 'VOIDED'
-						? 'anulado'
+						? t('anulado', 'voided')
 						: order.receipt.felStatus === 'CERTIFIED'
 							? `FEL ${order.receipt.felSeries}-${order.receipt.felNumber}`
-							: 'FEL pendiente'}
+							: t('FEL pendiente', 'FEL pending')}
 				</p>
 			{/if}
 			<p class="text-stone-600">
 				{s.recipientName} · {s.phone}<br />
 				{s.addressLine1}{s.addressLine2 ? `, ${s.addressLine2}` : ''}{s.zone
-					? `, zona ${s.zone}`
+					? `, ${t('zona', 'zone')} ${s.zone}`
 					: ''},
 				{s.municipality}, {s.department}
 			</p>
-			{#if s.reference}<p class="text-stone-500">Referencia: {s.reference}</p>{/if}
-			{#if order.customerNotes}<p class="text-stone-500">
-					Indicaciones: {order.customerNotes}
+			{#if s.reference}<p class="text-stone-500">
+					{t('Referencia', 'Reference')}: {s.reference}
 				</p>{/if}
-			<p>Envío: {s.methodName} ({formatMoney(s.cost)})</p>
+			{#if order.customerNotes}<p class="text-stone-500">
+					{t('Indicaciones', 'Instructions')}: {order.customerNotes}
+				</p>{/if}
+			<p>{t('Envío', 'Shipping')}: {s.methodName} ({formatMoney(s.cost)})</p>
 		</section>
 
 		<section class={box}>
-			<h2 class="font-semibold text-stone-900">Envío</h2>
+			<h2 class="font-semibold text-stone-900">{t('Envío', 'Shipping')}</h2>
 			{#if order.adminShipment}
 				{@const sh = order.adminShipment}
 				<p>
 					{sh.courierName} · {SHIPMENT_STATUS_LABELS[sh.status]}{sh.trackingNumber
-						? ` · Guía ${sh.trackingNumber}`
+						? ` · ${t('Guía', 'Tracking')} ${sh.trackingNumber}`
 						: ''}
 				</p>
 				{#if sh.trackingUrl}
@@ -311,11 +358,11 @@
 						href={sh.trackingUrl}
 						target="_blank"
 						rel="noopener noreferrer"
-						class="text-brand-800 hover:underline">Rastrear ↗</a
+						class="text-brand-800 hover:underline">{t('Rastrear ↗', 'Track ↗')}</a
 					>
 				{/if}
 				{#if sh.courierCost}<p class="text-stone-500">
-						Costo de la mensajería: {formatMoney(sh.courierCost)}
+						{t('Costo de la mensajería', 'Courier cost')}: {formatMoney(sh.courierCost)}
 					</p>{/if}
 				<ol class="flex flex-col gap-1 border-l border-stone-200 pl-3">
 					{#each sh.events as e, i (i)}
@@ -328,21 +375,21 @@
 					{/each}
 				</ol>
 			{:else}
-				<p class="text-stone-500">Aún no se despacha.</p>
+				<p class="text-stone-500">{t('Aún no se despacha.', 'Not dispatched yet.')}</p>
 			{/if}
 		</section>
 	</div>
 
 	<section class={box}>
-		<h2 class="font-semibold text-stone-900">Productos y lotes</h2>
+		<h2 class="font-semibold text-stone-900">{t('Productos y lotes', 'Products and lots')}</h2>
 		<table class="min-w-full text-sm">
 			<thead class="text-left text-xs text-stone-500 uppercase">
 				<tr>
-					<th class="py-2">Producto</th>
-					<th class="py-2 text-right">Precio</th>
-					<th class="py-2 text-right">Cant.</th>
-					<th class="py-2 text-right">Devueltas</th>
-					<th class="py-2 text-right">Total</th>
+					<th class="py-2">{t('Producto', 'Product')}</th>
+					<th class="py-2 text-right">{t('Precio', 'Price')}</th>
+					<th class="py-2 text-right">{t('Cant.', 'Qty')}</th>
+					<th class="py-2 text-right">{t('Devueltas', 'Returned')}</th>
+					<th class="py-2 text-right">{t('Total', 'Total')}</th>
 				</tr>
 			</thead>
 			<tbody class="divide-y divide-stone-100">
@@ -353,7 +400,10 @@
 							<ul class="text-xs text-stone-500">
 								{#each order.reservations.filter((r) => r.orderItemId === item.id) as r (r.lotId)}
 									<li>
-										Lote {r.lotNumber} (vence {formatDate(r.expirationDate)}): {r.quantity} · {r.status}
+										{t('Lote', 'Lot')}
+										{r.lotNumber} ({t('vence', 'expires')}
+										{formatDate(r.expirationDate)}): {r.quantity}
+										· {r.status}
 									</li>
 								{/each}
 							</ul>
@@ -378,7 +428,7 @@
 	</section>
 
 	<section class={box}>
-		<h2 class="font-semibold text-stone-900">Pagos</h2>
+		<h2 class="font-semibold text-stone-900">{t('Pagos', 'Payments')}</h2>
 		{#each order.payments as p (p.id)}
 			<div class="flex flex-col gap-2 rounded-lg border border-stone-200 p-3">
 				<div class="flex flex-wrap items-center gap-2">
@@ -389,9 +439,8 @@
 				{#if p.bankAccount}
 					<p>
 						{p.bankAccount.bankName}
-						{p.bankAccount.accountNumber} · referencia {p.bankReference} · {formatDate(
-							p.transferDate
-						)}
+						{p.bankAccount.accountNumber} · {t('referencia', 'reference')}
+						{p.bankReference} · {formatDate(p.transferDate)}
 					</p>
 				{/if}
 				{#if p.hasProof && allowed('payments.verify')}
@@ -400,18 +449,24 @@
 						target="_blank"
 						rel="noopener"
 						class="text-brand-800 hover:underline"
-						>Ver comprobante ({p.proofMimeType === 'application/pdf' ? 'PDF' : 'imagen'}) ↗</a
+						>{t('Ver comprobante', 'View receipt')} ({p.proofMimeType === 'application/pdf'
+							? 'PDF'
+							: t('imagen', 'image')}) ↗</a
 					>
 				{/if}
-				{#if p.rejectionReason}<p class="text-red-700">Rechazado: {p.rejectionReason}</p>{/if}
+				{#if p.rejectionReason}<p class="text-red-700">
+						{t('Rechazado', 'Rejected')}: {p.rejectionReason}
+					</p>{/if}
 				{#if p.verifiedBy}<p class="text-stone-500">
-						Verificó {p.verifiedBy.name} · {formatDateTime(p.verifiedAt)}
+						{t('Verificó', 'Verified by')}
+						{p.verifiedBy.name} · {formatDateTime(p.verifiedAt)}
 					</p>{/if}
 				{#if p.collectedAmount}
 					<p>
-						Cobrado {formatMoney(p.collectedAmount)} por {p.collectedBy?.name} · {formatDateTime(
-							p.collectedAt
-						)}
+						{t('Cobrado', 'Collected')}
+						{formatMoney(p.collectedAmount)}
+						{t('por', 'by')}
+						{p.collectedBy?.name} · {formatDateTime(p.collectedAt)}
 						{#if p.collectionNote}<span class="text-stone-500">· {p.collectionNote}</span>{/if}
 					</p>
 				{/if}
@@ -420,7 +475,7 @@
 					<div class="flex flex-wrap items-end gap-3">
 						<form method="post" action="?/approvePayment" use:enhance>
 							<input type="hidden" name="paymentId" value={p.id} />
-							<Button type="submit">Aprobar transferencia</Button>
+							<Button type="submit">{t('Aprobar transferencia', 'Approve transfer')}</Button>
 						</form>
 						<form
 							method="post"
@@ -430,10 +485,12 @@
 						>
 							<input type="hidden" name="paymentId" value={p.id} />
 							<label class="flex flex-1 flex-col gap-1">
-								<span class="font-medium text-stone-700">Motivo del rechazo</span>
+								<span class="font-medium text-stone-700"
+									>{t('Motivo del rechazo', 'Reason for rejection')}</span
+								>
 								<input name="reason" required maxlength={500} class={field} />
 							</label>
-							<Button type="submit" variant="danger">Rechazar</Button>
+							<Button type="submit" variant="danger">{t('Rechazar', 'Reject')}</Button>
 						</form>
 					</div>
 				{/if}
@@ -444,9 +501,12 @@
 							<li class="flex flex-wrap items-center gap-2">
 								<Badge tone={REFUND_STATUS_TONES[r.status]}>{REFUND_STATUS_LABELS[r.status]}</Badge>
 								<span
-									>Reembolso {formatMoney(r.amount)} · {REFUND_METHOD_LABELS[r.method]} · {r.reason}</span
+									>{t('Reembolso', 'Refund')}
+									{formatMoney(r.amount)} · {REFUND_METHOD_LABELS[r.method]} · {r.reason}</span
 								>
-								{#if r.reference}<span class="text-stone-500">Ref. {r.reference}</span>{/if}
+								{#if r.reference}<span class="text-stone-500"
+										>{t('Ref.', 'Ref.')} {r.reference}</span
+									>{/if}
 								{#if r.status === 'PENDING' && allowed('refunds.manage')}
 									<form
 										method="post"
@@ -459,14 +519,14 @@
 											name="reference"
 											required
 											maxlength={100}
-											placeholder="Referencia"
+											placeholder={t('Referencia', 'Reference')}
 											class={field}
 										/>
-										<Button type="submit" variant="secondary">Completar</Button>
+										<Button type="submit" variant="secondary">{t('Completar', 'Complete')}</Button>
 									</form>
 									<form method="post" action="?/cancelRefund" use:enhance>
 										<input type="hidden" name="refundId" value={r.id} />
-										<Button type="submit" variant="ghost">Anular</Button>
+										<Button type="submit" variant="ghost">{t('Anular', 'Void')}</Button>
 									</form>
 								{/if}
 							</li>
@@ -484,7 +544,8 @@
 						<input type="hidden" name="paymentId" value={p.id} />
 						<label class="flex flex-col gap-1">
 							<span class="font-medium text-stone-700"
-								>Reembolsar (máx. {formatMoney(p.refundableAmount)})</span
+								>{t('Reembolsar', 'Refund')} ({t('máx.', 'max.')}
+								{formatMoney(p.refundableAmount)})</span
 							>
 							<input
 								name="amount"
@@ -495,26 +556,28 @@
 							/>
 						</label>
 						<label class="flex flex-col gap-1">
-							<span class="font-medium text-stone-700">Medio</span>
+							<span class="font-medium text-stone-700">{t('Medio', 'Method')}</span>
 							<select name="method" class={field}>
-								<option value="BANK_TRANSFER">Transferencia</option>
-								<option value="CASH">Efectivo</option>
+								<option value="BANK_TRANSFER">{t('Transferencia', 'Transfer')}</option>
+								<option value="CASH">{t('Efectivo', 'Cash')}</option>
 							</select>
 						</label>
 						<label class="flex flex-col gap-1">
-							<span class="font-medium text-stone-700">Devolución</span>
+							<span class="font-medium text-stone-700">{t('Devolución', 'Return')}</span>
 							<select name="returnId" class={field}>
-								<option value="">Ninguna</option>
+								<option value="">{t('Ninguna', 'None')}</option>
 								{#each order.returns as ret (ret.id)}
 									<option value={ret.id}>DEV-{ret.number} ({formatMoney(ret.amount)})</option>
 								{/each}
 							</select>
 						</label>
 						<label class="flex flex-col gap-1">
-							<span class="font-medium text-stone-700">Motivo</span>
+							<span class="font-medium text-stone-700">{t('Motivo', 'Reason')}</span>
 							<input name="reason" required maxlength={500} class={field} />
 						</label>
-						<Button type="submit" variant="secondary">Registrar reembolso</Button>
+						<Button type="submit" variant="secondary"
+							>{t('Registrar reembolso', 'Record refund')}</Button
+						>
 					</form>
 				{/if}
 			</div>
@@ -522,10 +585,11 @@
 	</section>
 
 	<section class={box}>
-		<h2 class="font-semibold text-stone-900">Devoluciones</h2>
+		<h2 class="font-semibold text-stone-900">{t('Devoluciones', 'Returns')}</h2>
 		{#if order.returnDeadline}
 			<p class="text-stone-500">
-				Plazo para registrar devoluciones: hasta el {formatDate(order.returnDeadline)}.
+				{t('Plazo para registrar devoluciones: hasta el', 'Returns can be recorded until')}
+				{formatDate(order.returnDeadline)}.
 			</p>
 		{/if}
 		{#each order.returns as ret (ret.id)}
@@ -543,7 +607,7 @@
 				</span>
 			</div>
 		{:else}
-			<p class="text-stone-500">Sin devoluciones.</p>
+			<p class="text-stone-500">{t('Sin devoluciones.', 'No returns.')}</p>
 		{/each}
 		{#if has('createReturn') && allowed('returns.manage')}
 			<form
@@ -552,7 +616,7 @@
 				class="flex flex-col gap-3 border-t border-stone-100 pt-3"
 				use:enhance={keep}
 			>
-				<h3 class="font-medium text-stone-800">Registrar devolución</h3>
+				<h3 class="font-medium text-stone-800">{t('Registrar devolución', 'Record return')}</h3>
 				{#each order.items.filter((i) => i.quantityReturned < i.quantity) as item (item.id)}
 					<label class="flex items-center gap-3">
 						<input type="hidden" name="orderItemId" value={item.id} />
@@ -564,22 +628,42 @@
 							value={0}
 							class="{field} w-20"
 						/>
-						<span>{item.productName} (hasta {item.quantity - item.quantityReturned})</span>
+						<span
+							>{item.productName} ({t('hasta', 'up to')}
+							{item.quantity - item.quantityReturned})</span
+						>
 					</label>
 				{/each}
-				<input name="reason" required maxlength={500} placeholder="Motivo" class={field} />
-				<input name="notes" maxlength={1000} placeholder="Notas (opcional)" class={field} />
+				<input
+					name="reason"
+					required
+					maxlength={500}
+					placeholder={t('Motivo', 'Reason')}
+					class={field}
+				/>
+				<input
+					name="notes"
+					maxlength={1000}
+					placeholder={t('Notas (opcional)', 'Notes (optional)')}
+					class={field}
+				/>
 				<p class="text-xs text-stone-500">
-					Las unidades devueltas no vuelven al inventario hasta que el responsable técnico las
-					inspeccione.
+					{t(
+						'Las unidades devueltas no vuelven al inventario hasta que el responsable técnico las inspeccione.',
+						'Returned units do not go back into inventory until the technical lead inspects them.'
+					)}
 				</p>
-				<div><Button type="submit" variant="secondary">Registrar devolución</Button></div>
+				<div>
+					<Button type="submit" variant="secondary"
+						>{t('Registrar devolución', 'Record return')}</Button
+					>
+				</div>
 			</form>
 		{/if}
 	</section>
 
 	<section class={box}>
-		<h2 class="font-semibold text-stone-900">Historial</h2>
+		<h2 class="font-semibold text-stone-900">{t('Historial', 'History')}</h2>
 		<ol class="flex flex-col gap-1">
 			{#each order.history as h, i (i)}
 				<li class="flex flex-wrap justify-between gap-2">

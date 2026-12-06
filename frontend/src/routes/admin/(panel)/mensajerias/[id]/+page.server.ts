@@ -4,6 +4,7 @@ import { ADMIN_LOGIN, requirePermission } from '#lib/server/admin.ts';
 import { failFromApi, loadError } from '#lib/server/forms.ts';
 import { courierFromForm } from '#lib/server/settings-forms.ts';
 import type { Actions, PageServerLoad } from './$types';
+import { t } from '#lib/i18n.ts';
 
 export const load: PageServerLoad = async ({ locals, params }) => {
 	requirePermission(locals, 'settings.manage');
@@ -14,7 +15,7 @@ export const load: PageServerLoad = async ({ locals, params }) => {
 		loadError(err, ADMIN_LOGIN);
 	}
 	const row = rows.find((r) => r.id === params.id);
-	if (!row) error(404, 'No encontrado');
+	if (!row) error(404, t('No encontrado', 'Not found'));
 	return { row };
 };
 
@@ -28,7 +29,7 @@ export const actions: Actions = {
 				method: 'PATCH',
 				body
 			});
-			return { success: 'Cambios guardados.' };
+			return { success: t('Cambios guardados.', 'Changes saved.') };
 		} catch (err) {
 			return failFromApi(err, undefined, opts);
 		}

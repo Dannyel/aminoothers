@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t } from '#lib/i18n.ts';
 	import { resolve } from '$app/paths';
 	import LotActions from '#lib/components/admin/LotActions.svelte';
 	import LotStatusBadges from '#lib/components/admin/LotStatusBadges.svelte';
@@ -17,8 +18,11 @@
 </script>
 
 <PageHeading
-	title="Lotes y vencimientos"
-	description="Lotes con existencia, del más próximo a vencer al más lejano."
+	title={t('Lotes y vencimientos', 'Lots and expiry')}
+	description={t(
+		'Lotes con existencia, del más próximo a vencer al más lejano.',
+		'Lots with stock, from soonest to latest expiry.'
+	)}
 />
 
 <div class="flex flex-col gap-4">
@@ -27,7 +31,9 @@
 
 	<form method="get" class="grid gap-3 sm:grid-cols-4 sm:items-end" role="search">
 		<label class="flex flex-col gap-1 text-sm sm:col-span-2">
-			<span class="font-medium text-stone-700">Buscar (lote, producto o SKU)</span>
+			<span class="font-medium text-stone-700"
+				>{t('Buscar (lote, producto o SKU)', 'Search (lot, product or SKU)')}</span
+			>
 			<input
 				type="search"
 				name="search"
@@ -37,18 +43,18 @@
 			/>
 		</label>
 		<label class="flex flex-col gap-1 text-sm">
-			<span class="font-medium text-stone-700">Vencimiento</span>
+			<span class="font-medium text-stone-700">{t('Vencimiento', 'Expiry')}</span>
 			<select name="expiry" value={data.filters.expiry} class={field}>
-				<option value="all">Todos</option>
-				<option value="near">Próximos a vencer</option>
-				<option value="expired">Vencidos</option>
+				<option value="all">{t('Todos', 'All')}</option>
+				<option value="near">{t('Próximos a vencer', 'Expiring soon')}</option>
+				<option value="expired">{t('Vencidos', 'Expired')}</option>
 			</select>
 		</label>
 		<div class="flex items-end gap-2">
 			<label class="flex flex-1 flex-col gap-1 text-sm">
-				<span class="font-medium text-stone-700">Estado</span>
+				<span class="font-medium text-stone-700">{t('Estado', 'Status')}</span>
 				<select name="status" value={data.filters.status} class={field}>
-					<option value="">Todos</option>
+					<option value="">{t('Todos', 'All')}</option>
 					{#each Object.entries(LOT_STATUS_LABELS) as [value, label] (value)}<option {value}
 							>{label}</option
 						>{/each}
@@ -57,13 +63,13 @@
 			<button
 				class="rounded-lg border border-stone-300 bg-white px-4 py-2 text-sm font-medium hover:bg-stone-50"
 			>
-				Filtrar
+				{t('Filtrar', 'Filter')}
 			</button>
 		</div>
 	</form>
 
 	{#if data.lots.items.length === 0}
-		<EmptyState title="No hay lotes que coincidan" />
+		<EmptyState title={t('No hay lotes que coincidan', 'No matching lots')} />
 	{:else}
 		<ul class="flex flex-col gap-3">
 			{#each data.lots.items as lot (lot.id)}
@@ -75,12 +81,15 @@
 								class="font-medium text-brand-800 hover:underline">{lot.product.name}</a
 							>
 							<p class="text-sm text-stone-600">
-								{lot.product.sku} · Lote {lot.lotNumber} · Vence {formatDate(lot.expirationDate)}
+								{lot.product.sku} · {t('Lote', 'Lot')}
+								{lot.lotNumber} · {t('Vence', 'Expires')}
+								{formatDate(lot.expirationDate)}
 							</p>
 							<div class="mt-1"><LotStatusBadges {lot} /></div>
 						</div>
 						<p class="text-sm text-stone-700">
-							Física <strong>{lot.qtyOnHand}</strong> · Disponible
+							{t('Física', 'Physical')} <strong>{lot.qtyOnHand}</strong>
+							{t('· Disponible', '· Available')}
 							<strong>{lot.qtyAvailable}</strong>
 						</p>
 					</div>

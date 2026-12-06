@@ -2,6 +2,7 @@ import type { TaxRateAdmin } from '#lib/api/types.ts';
 import { ADMIN_LOGIN, requirePermission } from '#lib/server/admin.ts';
 import { failFromApi, loadError, text } from '#lib/server/forms.ts';
 import type { Actions, PageServerLoad } from './$types';
+import { t } from '#lib/i18n.ts';
 
 export const load: PageServerLoad = async ({ locals }) => {
 	requirePermission(locals, 'billing.read');
@@ -27,7 +28,7 @@ export const actions: Actions = {
 					isDefault: data.get('isDefault') === 'on'
 				}
 			});
-			return { success: 'Tasa agregada.' };
+			return { success: t('Tasa agregada.', 'Rate added.') };
 		} catch (err) {
 			return failFromApi(err, undefined, opts);
 		}
@@ -44,7 +45,12 @@ export const actions: Actions = {
 					...(data.get('isDefault') === 'on' ? { isDefault: true } : {})
 				}
 			});
-			return { success: 'Tasa actualizada. El cambio aplica a las ventas siguientes.' };
+			return {
+				success: t(
+					'Tasa actualizada. El cambio aplica a las ventas siguientes.',
+					'Rate updated. The change applies to later sales.'
+				)
+			};
 		} catch (err) {
 			return failFromApi(err, undefined, opts);
 		}

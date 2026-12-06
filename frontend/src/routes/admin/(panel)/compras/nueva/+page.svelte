@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t } from '#lib/i18n.ts';
 	import { resolve } from '$app/paths';
 	import PurchaseOrderForm from '#lib/components/admin/PurchaseOrderForm.svelte';
 	import PageHeading from '#lib/components/PageHeading.svelte';
@@ -8,13 +9,17 @@
 </script>
 
 <PageHeading
-	title="Nueva orden de compra"
-	description="Se guarda como borrador hasta su aprobación."
+	title={t('Nueva orden de compra', 'New purchase order')}
+	description={t(
+		'Se guarda como borrador hasta su aprobación.',
+		'Saved as a draft until approved.'
+	)}
 >
 	{#snippet actions()}
 		<a
 			href={resolve('admin/compras')}
-			class="rounded-lg px-3 py-2 text-sm text-stone-700 hover:bg-stone-200">← Volver</a
+			class="rounded-lg px-3 py-2 text-sm text-stone-700 hover:bg-stone-200"
+			>{t('← Volver', '← Back')}</a
 		>
 	{/snippet}
 </PageHeading>
@@ -24,6 +29,6 @@
 		suppliers={data.suppliers}
 		products={data.products}
 		messages={form?.messages}
-		submitLabel="Guardar borrador"
+		submitLabel={t('Guardar borrador', 'Save draft')}
 	/>
 </div>

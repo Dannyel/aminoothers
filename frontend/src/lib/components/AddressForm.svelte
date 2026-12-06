@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t } from '#lib/i18n.ts';
 	import { resolve } from '$app/paths';
 	import { enhance } from '$app/forms';
 	import type { Address, AddressInput } from '#lib/api/types.ts';
@@ -39,15 +40,15 @@
 	<Alert variant="error" {messages} />
 	<div class="grid gap-4 sm:grid-cols-2">
 		<TextField
-			label="Nombre de la dirección"
+			label={t('Nombre de la dirección', 'Address name')}
 			name="label"
 			required
 			maxlength={50}
-			placeholder="Casa, Trabajo…"
+			placeholder={t('Casa, Trabajo…', 'Home, Work…')}
 			value={address?.label ?? ''}
 		/>
 		<TextField
-			label="Quién recibe"
+			label={t('Quién recibe', 'Recipient')}
 			name="recipientName"
 			required
 			maxlength={150}
@@ -55,7 +56,7 @@
 			value={address?.recipientName ?? ''}
 		/>
 		<TextField
-			label="Teléfono de contacto"
+			label={t('Teléfono de contacto', 'Contact phone')}
 			name="phone"
 			type="tel"
 			required
@@ -63,41 +64,41 @@
 			value={address?.phone ?? ''}
 		/>
 		<SelectField
-			label="Departamento"
+			label={t('Departamento', 'Department')}
 			name="department"
 			required
-			placeholder="Seleccione…"
+			placeholder={t('Seleccione…', 'Select…')}
 			options={departmentOptions}
 			value={address?.department ?? ''}
 		/>
 		<TextField
-			label="Municipio"
+			label={t('Municipio', 'Municipality')}
 			name="municipality"
 			required
 			maxlength={100}
 			value={address?.municipality ?? ''}
 		/>
-		<TextField label="Zona" name="zone" maxlength={20} value={address?.zone ?? ''} />
+		<TextField label={t('Zona', 'Zone')} name="zone" maxlength={20} value={address?.zone ?? ''} />
 	</div>
 	<TextField
-		label="Dirección"
+		label={t('Dirección', 'Address')}
 		name="addressLine1"
 		required
 		maxlength={200}
 		autocomplete="address-line1"
-		placeholder="Calle, avenida, número de casa"
+		placeholder={t('Calle, avenida, número de casa', 'Street, avenue, house number')}
 		value={address?.addressLine1 ?? ''}
 	/>
 	<TextField
-		label="Complemento"
+		label={t('Complemento', 'Address line 2')}
 		name="addressLine2"
 		maxlength={200}
 		autocomplete="address-line2"
-		placeholder="Colonia, edificio, apartamento"
+		placeholder={t('Colonia, edificio, apartamento', 'Neighborhood, building, apartment')}
 		value={address?.addressLine2 ?? ''}
 	/>
 	<TextField
-		label="Referencias para el mensajero"
+		label={t('Referencias para el mensajero', 'Directions for the courier')}
 		name="reference"
 		maxlength={300}
 		value={address?.reference ?? ''}
@@ -109,14 +110,15 @@
 				name="isDefault"
 				class="rounded border-stone-300 text-brand-700 focus:ring-brand-600"
 			/>
-			Usar como dirección predeterminada
+			{t('Usar como dirección predeterminada', 'Use as default address')}
 		</label>
 	{/if}
 	<div class="flex gap-2">
 		<Button type="submit" loading={submitting}>{submitLabel}</Button>
 		<a
 			href={resolve('cuenta/direcciones')}
-			class="rounded-lg px-4 py-2 text-sm text-stone-700 hover:bg-stone-100">Cancelar</a
+			class="rounded-lg px-4 py-2 text-sm text-stone-700 hover:bg-stone-100"
+			>{t('Cancelar', 'Cancel')}</a
 		>
 	</div>
 </form>

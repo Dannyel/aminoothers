@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t } from '#lib/i18n.ts';
 	import { resolve } from '$app/paths';
 	import { enhance } from '$app/forms';
 	import PageHeading from '#lib/components/PageHeading.svelte';
@@ -13,13 +14,13 @@
 	const MAX_ADDRESSES = 10;
 </script>
 
-<PageHeading title="Direcciones de entrega">
+<PageHeading title={t('Direcciones de entrega', 'Delivery addresses')}>
 	{#snippet actions()}
 		{#if data.addresses.length < MAX_ADDRESSES}
 			<a
 				href={resolve('cuenta/direcciones/nueva')}
 				class="rounded-lg bg-brand-700 px-4 py-2 text-sm font-medium text-white hover:bg-brand-800"
-				>Agregar dirección</a
+				>{t('Agregar dirección', 'Add address')}</a
 			>
 		{/if}
 	{/snippet}
@@ -30,8 +31,13 @@
 	<Alert variant="error" messages={form && 'messages' in form ? form.messages : undefined} />
 
 	{#if data.addresses.length === 0}
-		<EmptyState title="Aún no tiene direcciones registradas">
-			Agregue una dirección para recibir sus pedidos.
+		<EmptyState
+			title={t('Aún no tiene direcciones registradas', "You don't have any saved addresses yet")}
+		>
+			{t(
+				'Agregue una dirección para recibir sus pedidos.',
+				'Add an address to receive your orders.'
+			)}
 		</EmptyState>
 	{:else}
 		<ul class="grid gap-4 sm:grid-cols-2">
@@ -39,12 +45,12 @@
 				<li class="card flex flex-col gap-3 p-4">
 					<div class="flex items-center justify-between gap-2">
 						<p class="font-medium text-stone-900">{address.label}</p>
-						{#if address.isDefault}<Badge tone="info">Predeterminada</Badge>{/if}
+						{#if address.isDefault}<Badge tone="info">{t('Predeterminada', 'Default')}</Badge>{/if}
 					</div>
 					<address class="text-sm text-stone-600 not-italic">
 						{address.recipientName} · {address.phone}<br />
 						{address.addressLine1}{address.addressLine2 ? `, ${address.addressLine2}` : ''}<br />
-						{address.zone ? `Zona ${address.zone}, ` : ''}{address.municipality}, {address.department}
+						{address.zone ? `${t('Zona', 'Zone')} ${address.zone}, ` : ''}{address.municipality}, {address.department}
 						{#if address.reference}<br /><span class="text-stone-500">{address.reference}</span
 							>{/if}
 					</address>
@@ -52,21 +58,26 @@
 						<a
 							href={resolve(`cuenta/direcciones/${address.id}`)}
 							class="rounded-lg border border-stone-300 px-3 py-1.5 text-sm hover:bg-stone-50"
-							>Editar</a
+							>{t('Editar', 'Edit')}</a
 						>
 						{#if !address.isDefault}
 							<form method="post" action="?/setDefault" use:enhance>
 								<input type="hidden" name="id" value={address.id} />
-								<Button type="submit" variant="ghost">Usar como predeterminada</Button>
+								<Button type="submit" variant="ghost"
+									>{t('Usar como predeterminada', 'Set as default')}</Button
+								>
 							</form>
 						{/if}
 						<form method="post" action="?/remove" use:enhance>
 							<input type="hidden" name="id" value={address.id} />
 							<ConfirmButton
-								message="¿Eliminar la dirección «{address.label}»?"
-								confirmLabel="Eliminar"
+								message={t(
+									`¿Eliminar la dirección «${address.label}»?`,
+									`Delete the address “${address.label}”?`
+								)}
+								confirmLabel={t('Eliminar', 'Delete')}
 							>
-								Eliminar
+								{t('Eliminar', 'Delete')}
 							</ConfirmButton>
 						</form>
 					</div>

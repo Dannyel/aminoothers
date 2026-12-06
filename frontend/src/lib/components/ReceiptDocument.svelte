@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t } from '#lib/i18n.ts';
 	import type { Invoice } from '#lib/api/types.ts';
 	import {
 		formatDateTime,
@@ -22,12 +23,13 @@
 	<header class="flex flex-wrap justify-between gap-3">
 		<div>
 			<h1 class="text-lg font-semibold text-stone-900">
-				Comprobante interno {formatOrderNumber('CI', invoice.number)}
+				{t('Comprobante interno', 'Internal receipt')}
+				{formatOrderNumber('CI', invoice.number)}
 			</h1>
 			<p class="text-stone-600">{issuer}</p>
 		</div>
 		<div class="text-right">
-			<p>Pedido {formatOrderNumber('PED', invoice.orderNumber)}</p>
+			<p>{t('Pedido', 'Order')} {formatOrderNumber('PED', invoice.orderNumber)}</p>
 			<p>{formatDateTime(invoice.issuedAt)}</p>
 			{#if invoice.status === 'VOIDED'}
 				<p class="font-semibold text-red-700">
@@ -37,16 +39,19 @@
 		</div>
 	</header>
 	<section>
-		<p>Cliente: {invoice.customerName} · NIT {invoice.customerTaxId}</p>
+		<p>
+			{t('Cliente', 'Customer')}: {invoice.customerName} · {t('NIT', 'Tax ID')}
+			{invoice.customerTaxId}
+		</p>
 		{#if invoice.customerAddress}<p class="text-stone-600">{invoice.customerAddress}</p>{/if}
 	</section>
 	<table class="min-w-full text-sm">
 		<thead class="border-b border-stone-200 text-left text-xs text-stone-500 uppercase">
 			<tr>
-				<th class="py-2">Descripción</th>
-				<th class="py-2 text-right">Cant.</th>
-				<th class="py-2 text-right">Precio</th>
-				<th class="py-2 text-right">Descuento</th>
+				<th class="py-2">{t('Descripción', 'Description')}</th>
+				<th class="py-2 text-right">{t('Cant.', 'Qty')}</th>
+				<th class="py-2 text-right">{t('Precio', 'Price')}</th>
+				<th class="py-2 text-right">{t('Descuento', 'Discount')}</th>
 				<th class="py-2 text-right">Total</th>
 			</tr>
 		</thead>
@@ -68,21 +73,26 @@
 		<dt class="text-stone-600">Subtotal</dt>
 		<dd class="text-right">{formatMoney(invoice.subtotal)}</dd>
 		{#if Number(invoice.discountTotal) > 0}
-			<dt class="text-stone-600">Descuentos</dt>
+			<dt class="text-stone-600">{t('Descuentos', 'Discounts')}</dt>
 			<dd class="text-right">−{formatMoney(invoice.discountTotal)}</dd>
 		{/if}
 		<dt class="font-semibold">Total</dt>
 		<dd class="text-right font-semibold">{formatMoney(invoice.total)}</dd>
-		<dt class="text-xs text-stone-500">IVA incluido</dt>
+		<dt class="text-xs text-stone-500">{t('IVA incluido', 'VAT included')}</dt>
 		<dd class="text-right text-xs text-stone-500">{formatMoney(invoice.taxTotal)}</dd>
 	</dl>
 	{#if invoice.fel.status === 'CERTIFIED'}
 		<p class="text-stone-700">
-			Factura electrónica emitida: serie {invoice.fel.series}, número {invoice.fel.number},
-			autorización
+			{t('Factura electrónica emitida: serie', 'Electronic invoice issued: series')}
+			{invoice.fel.series}, {t('número', 'number')}
+			{invoice.fel.number}, {t('autorización', 'authorization')}
 			{invoice.fel.authorizationUuid} ({invoice.fel.certifier}, {formatDateTime(
 				invoice.fel.certifiedAt
-			)}). Consulte la factura en el portal de la SAT o con el certificador.
+			)}).
+			{t(
+				'Consulte la factura en el portal de la SAT o con el certificador.',
+				'Look up the invoice on the SAT portal or with the certifier.'
+			)}
 		</p>
 	{/if}
 </article>

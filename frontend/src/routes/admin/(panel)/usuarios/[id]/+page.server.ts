@@ -3,6 +3,7 @@ import { ADMIN_LOGIN, mfaResetAction, requirePermission } from '#lib/server/admi
 import { failFromApi, loadError, optionalText, text } from '#lib/server/forms.ts';
 import { can } from '#lib/utils/labels.ts';
 import type { Actions, PageServerLoad } from './$types';
+import { t } from '#lib/i18n.ts';
 
 export const load: PageServerLoad = async ({ locals, params, url }) => {
 	requirePermission(locals, 'users.read');
@@ -35,7 +36,7 @@ export const actions: Actions = {
 				method: 'PATCH',
 				body
 			});
-			return { success: 'Datos actualizados.' };
+			return { success: t('Datos actualizados.', 'Details updated.') };
 		} catch (err) {
 			return failFromApi(err, undefined, opts);
 		}
@@ -48,7 +49,7 @@ export const actions: Actions = {
 				method: 'PUT',
 				body: { roleIds }
 			});
-			return { success: 'Roles actualizados.' };
+			return { success: t('Roles actualizados.', 'Roles updated.') };
 		} catch (err) {
 			return failFromApi(err, undefined, opts);
 		}
@@ -61,7 +62,7 @@ export const actions: Actions = {
 				method: 'PATCH',
 				body: { status }
 			});
-			return { success: 'Estado actualizado.' };
+			return { success: t('Estado actualizado.', 'Status updated.') };
 		} catch (err) {
 			return failFromApi(err, undefined, opts);
 		}
@@ -75,7 +76,12 @@ export const actions: Actions = {
 			await locals.api.request(`/admin/users/${encodeURIComponent(params.id)}/password-reset`, {
 				method: 'POST'
 			});
-			return { success: 'Se envió al usuario un enlace para definir su contraseña.' };
+			return {
+				success: t(
+					'Se envió al usuario un enlace para definir su contraseña.',
+					'A link to set the password was sent to the user.'
+				)
+			};
 		} catch (err) {
 			return failFromApi(err, undefined, opts);
 		}

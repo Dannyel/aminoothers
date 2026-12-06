@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t } from '#lib/i18n.ts';
 	import { enhance } from '$app/forms';
 	import type { Courier, ShippingMethod } from '#lib/api/types.ts';
 	import Button from '#lib/components/ui/Button.svelte';
@@ -25,26 +26,32 @@
 		async ({ update }) =>
 			update({ reset: !method?.id })}
 >
-	<TextField label="Nombre" name="name" required maxlength={100} value={method?.name ?? ''} />
 	<TextField
-		label="Costo para el cliente (Q, IVA incluido)"
+		label={t('Nombre', 'Name')}
+		name="name"
+		required
+		maxlength={100}
+		value={method?.name ?? ''}
+	/>
+	<TextField
+		label={t('Costo para el cliente (Q, IVA incluido)', 'Cost to customer (Q, VAT included)')}
 		name="cost"
 		required
 		inputmode="decimal"
 		pattern={'\\d{1,10}(\\.\\d{1,2})?'}
-		hint="0 para envío gratis."
+		hint={t('0 para envío gratis.', '0 for free shipping.')}
 		value={method?.cost ?? ''}
 	/>
 	<div class="sm:col-span-2">
 		<TextField
-			label="Descripción"
+			label={t('Descripción', 'Description')}
 			name="description"
 			maxlength={300}
 			value={method?.description ?? ''}
 		/>
 	</div>
 	<TextField
-		label="Entrega mínima (días hábiles)"
+		label={t('Entrega mínima (días hábiles)', 'Minimum delivery (business days)')}
 		name="estimatedDaysMin"
 		type="number"
 		min={0}
@@ -52,7 +59,7 @@
 		value={method?.estimatedDaysMin ?? ''}
 	/>
 	<TextField
-		label="Entrega máxima (días hábiles)"
+		label={t('Entrega máxima (días hábiles)', 'Maximum delivery (business days)')}
 		name="estimatedDaysMax"
 		type="number"
 		min={0}
@@ -61,26 +68,29 @@
 	/>
 	<div class="sm:col-span-2">
 		<TextField
-			label="Cobertura"
+			label={t('Cobertura', 'Coverage')}
 			name="coverageNote"
 			maxlength={300}
-			hint="Por ejemplo: «Ciudad de Guatemala, Mixco y Villa Nueva»."
+			hint={t(
+				'Por ejemplo: «Ciudad de Guatemala, Mixco y Villa Nueva».',
+				'For example: “Guatemala City, Mixco and Villa Nueva”.'
+			)}
 			value={method?.coverageNote ?? ''}
 		/>
 	</div>
 	<label class="flex flex-col gap-1 text-sm">
-		<span class="font-medium text-stone-700">Mensajería habitual</span>
+		<span class="font-medium text-stone-700">{t('Mensajería habitual', 'Usual courier')}</span>
 		<select
 			name="courierId"
 			value={method?.courierId ?? ''}
 			class="rounded-lg border-stone-300 text-sm shadow-sm focus:border-brand-600 focus:ring-brand-600"
 		>
-			<option value="">Sin asignar</option>
+			<option value="">{t('Sin asignar', 'Unassigned')}</option>
 			{#each couriers as c (c.id)}<option value={c.id}>{c.name}</option>{/each}
 		</select>
 	</label>
 	<TextField
-		label="Orden"
+		label={t('Orden', 'Sort order')}
 		name="sortOrder"
 		type="number"
 		min={0}
@@ -95,7 +105,7 @@
 				checked={method?.allowsCashOnDelivery ?? true}
 				class="rounded border-stone-300 text-brand-700 focus:ring-brand-600"
 			/>
-			Admite pago contra entrega
+			{t('Admite pago contra entrega', 'Allows cash on delivery')}
 		</label>
 		<label class="flex items-center gap-2">
 			<input
@@ -104,7 +114,7 @@
 				checked={method?.isActive ?? true}
 				class="rounded border-stone-300 text-brand-700 focus:ring-brand-600"
 			/>
-			Disponible en la tienda
+			{t('Disponible en la tienda', 'Available in the store')}
 		</label>
 	</div>
 	<div class="sm:col-span-2">

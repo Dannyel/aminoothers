@@ -1,3 +1,4 @@
+import { t } from '#lib/i18n.ts';
 import { redirect } from '@sveltejs/kit';
 import type { Cart } from '#lib/api/types.ts';
 import { setFlash, takeFlash } from '#lib/server/flash.ts';
@@ -30,7 +31,10 @@ export const actions: Actions = {
 				method: 'POST',
 				body: { productId: text(data, 'productId'), quantity: quantityOf(data) }
 			});
-			setFlash(cookies, { type: 'success', message: 'Producto agregado al carrito.' });
+			setFlash(cookies, {
+				type: 'success',
+				message: t('Producto agregado al carrito.', 'Product added to cart.')
+			});
 		} catch (err) {
 			if (!(err instanceof ApiError)) throw err;
 			if (err.status === 401) redirect(303, loginFor(back));
@@ -38,7 +42,10 @@ export const actions: Actions = {
 				type: 'error',
 				message:
 					err.status >= 500
-						? 'No se pudo agregar el producto. Intente de nuevo.'
+						? t(
+								'No se pudo agregar el producto. Intente de nuevo.',
+								'The product could not be added. Please try again.'
+							)
 						: apiMessages(err).join(' ')
 			});
 		}

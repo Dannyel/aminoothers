@@ -1,6 +1,8 @@
 // Cliente HTTP del backend. Solo se ejecuta en el servidor de SvelteKit (BFF):
 // el navegador nunca habla directamente con la API ni ve sus tokens.
 
+import { t } from '#lib/i18n.ts';
+
 export const API_PREFIX = '/api/v1';
 const DEFAULT_TIMEOUT_MS = 10_000;
 
@@ -87,5 +89,5 @@ function errorMessage(data: unknown, status: number): string {
 		if (Array.isArray(message)) return message.join('; ');
 		if (typeof message === 'string') return message;
 	}
-	return `La API respondió con estado ${status}`;
+	return t(`La API respondió con estado ${status}`, `The API responded with status ${status}`);
 }

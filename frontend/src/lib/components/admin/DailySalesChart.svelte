@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t } from '#lib/i18n.ts';
 	import { formatDate, formatMoney } from '#lib/utils/labels.ts';
 
 	/** Ventas por día: una sola serie (la tarjeta la nombra; no lleva leyenda). */
@@ -28,9 +29,13 @@
 	<p class="mb-2 h-5 text-sm text-stone-600" aria-live="polite">
 		{#if current}
 			<span class="font-medium text-stone-900">{formatDate(current.date)}</span>:
-			{formatMoney(current.total)} · {current.orders} pedido(s)
+			{formatMoney(current.total)} · {current.orders}
+			{t('pedido(s)', 'order(s)')}
 		{:else}
-			Pase el cursor sobre una barra para ver el detalle del día.
+			{t(
+				'Pase el cursor sobre una barra para ver el detalle del día.',
+				"Hover over a bar to see that day's details."
+			)}
 		{/if}
 	</p>
 	<svg
@@ -38,7 +43,10 @@
 		class="h-40 w-full"
 		preserveAspectRatio="none"
 		role="img"
-		aria-label="Ventas por día de los últimos {days.length} días"
+		aria-label={t(
+			`Ventas por día de los últimos ${days.length} días`,
+			`Sales by day for the last ${days.length} days`
+		)}
 	>
 		<line x1="0" x2={W} y1={H + 0.5} y2={H + 0.5} class="stroke-stone-300" stroke-width="1" />
 		{#each days as day, i (day.date)}
@@ -64,8 +72,13 @@
 		<span>{formatDate(days.at(-1)?.date)}</span>
 	</div>
 	<table class="sr-only">
-		<caption>Ventas por día</caption>
-		<thead><tr><th>Fecha</th><th>Pedidos</th><th>Total</th></tr></thead>
+		<caption>{t('Ventas por día', 'Sales by day')}</caption>
+		<thead
+			><tr
+				><th>{t('Fecha', 'Date')}</th><th>{t('Pedidos', 'Orders')}</th><th>{t('Total', 'Total')}</th
+				></tr
+			></thead
+		>
 		<tbody>
 			{#each days as day (day.date)}
 				<tr

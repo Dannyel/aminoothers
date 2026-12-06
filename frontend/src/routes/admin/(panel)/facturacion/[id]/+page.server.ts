@@ -3,6 +3,7 @@ import { ADMIN_LOGIN, requirePermission } from '#lib/server/admin.ts';
 import { failFromApi, loadError, text } from '#lib/server/forms.ts';
 import { guatemalaDateTime } from '#lib/server/promotions.ts';
 import type { Actions, PageServerLoad } from './$types';
+import { t } from '#lib/i18n.ts';
 
 export const load: PageServerLoad = async ({ locals, params }) => {
 	requirePermission(locals, 'billing.read');
@@ -34,7 +35,7 @@ export const actions: Actions = {
 				method: 'PUT',
 				body: values
 			});
-			return { success: 'Datos de la FEL registrados.' };
+			return { success: t('Datos de la FEL registrados.', 'FEL details recorded.') };
 		} catch (err) {
 			return failFromApi(err, values, opts);
 		}
@@ -46,7 +47,7 @@ export const actions: Actions = {
 				method: 'POST',
 				body: { reason }
 			});
-			return { success: 'Comprobante anulado.' };
+			return { success: t('Comprobante anulado.', 'Receipt voided.') };
 		} catch (err) {
 			return failFromApi(err, undefined, opts);
 		}

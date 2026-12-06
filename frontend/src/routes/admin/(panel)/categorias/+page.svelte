@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t } from '#lib/i18n.ts';
 	import { enhance } from '$app/forms';
 	import { resolve } from '$app/paths';
 	import PageHeading from '#lib/components/PageHeading.svelte';
@@ -13,7 +14,10 @@
 	let { data, form }: PageProps = $props();
 </script>
 
-<PageHeading title="Categorías" description="Organizan el catálogo de la tienda." />
+<PageHeading
+	title={t('Categorías', 'Categories')}
+	description={t('Organizan el catálogo de la tienda.', 'They organize the store catalog.')}
+/>
 
 <div class="flex flex-col gap-4">
 	{#if can(data.staff, 'catalog.manage')}
@@ -26,25 +30,25 @@
 					update({ reset: false })}
 		>
 			<TextField
-				label="Nueva categoría"
+				label={t('Nueva categoría', 'New category')}
 				name="name"
 				required
 				maxlength={100}
 				value={form?.values?.name ?? ''}
 			/>
 			<TextField
-				label="Descripción"
+				label={t('Descripción', 'Description')}
 				name="description"
 				maxlength={500}
 				value={form?.values?.description ?? ''}
 			/>
-			<Button type="submit">Agregar</Button>
+			<Button type="submit">{t('Agregar', 'Add')}</Button>
 			<div class="sm:col-span-3"><Alert variant="error" messages={form?.messages} /></div>
 		</form>
 	{/if}
 
 	{#if data.categories.length === 0}
-		<EmptyState title="Aún no hay categorías" />
+		<EmptyState title={t('Aún no hay categorías', 'No categories yet')} />
 	{:else}
 		<ul class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
 			{#each data.categories as category (category.id)}
@@ -55,10 +59,12 @@
 					>
 						<span class="font-medium text-stone-900">
 							{category.name}
-							{#if !category.isActive}<Badge>Inactiva</Badge>{/if}
+							{#if !category.isActive}<Badge>{t('Inactiva', 'Inactive')}</Badge>{/if}
 						</span>
 						<span class="text-sm text-stone-500">
-							{category.subcategories.length} subcategoría(s) · {category.productCount} producto(s)
+							{category.subcategories.length}
+							{t('subcategoría(s)', 'subcategory(ies)')} · {category.productCount}
+							{t('producto(s)', 'product(s)')}
 						</span>
 					</a>
 				</li>

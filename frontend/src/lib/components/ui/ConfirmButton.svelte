@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t } from '#lib/i18n.ts';
 	import type { Snippet } from 'svelte';
 	import Button from './Button.svelte';
 
@@ -8,7 +9,7 @@
 	 */
 	let {
 		message,
-		confirmLabel = 'Confirmar',
+		confirmLabel = t('Confirmar', 'Confirm'),
 		variant = 'danger',
 		formaction,
 		name,
@@ -37,7 +38,9 @@
 >
 	<p class="text-stone-800">{message}</p>
 	<div class="mt-8 flex flex-wrap justify-end gap-2">
-		<Button type="button" variant="secondary" onclick={() => dialog.close()}>Cancelar</Button>
+		<Button type="button" variant="secondary" onclick={() => dialog.close()}
+			>{t('Cancelar', 'Cancel')}</Button
+		>
 		<Button type="submit" {variant} {formaction} {name} {value} onclick={() => dialog.close()}>
 			{confirmLabel}
 		</Button>

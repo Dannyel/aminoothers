@@ -1,3 +1,4 @@
+import { t } from '#lib/i18n.ts';
 import { error, redirect } from '@sveltejs/kit';
 import type { Address } from '#lib/api/types.ts';
 import { addressFromForm } from '#lib/server/addresses.ts';
@@ -11,7 +12,7 @@ export const load: PageServerLoad = async ({ locals, params }) => {
 			locals.api.request<string[]>('/store/departments')
 		]);
 		const address = addresses.find((a) => a.id === params.id);
-		if (!address) error(404, 'Dirección no encontrada');
+		if (!address) error(404, t('Dirección no encontrada', 'Address not found'));
 		return { address, departments };
 	} catch (err) {
 		loadError(err);

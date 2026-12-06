@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t } from '#lib/i18n.ts';
 	import { enhance } from '$app/forms';
 	import type { Supplier } from '#lib/api/types.ts';
 	import Button from '#lib/components/ui/Button.svelte';
@@ -28,7 +29,7 @@
 	<fieldset class="contents" {disabled}>
 		<div class="sm:col-span-2">
 			<TextField
-				label="Nombre o razón social"
+				label={t('Nombre o razón social', 'Name or company name')}
 				name="name"
 				required
 				maxlength={200}
@@ -37,18 +38,38 @@
 		</div>
 		<TextField label="NIT" name="taxId" value={supplier?.taxId ?? ''} />
 		<TextField
-			label="Contacto"
+			label={t('Contacto', 'Contact')}
 			name="contactName"
 			maxlength={150}
 			value={supplier?.contactName ?? ''}
 		/>
-		<TextField label="Teléfono" name="phone" type="tel" value={supplier?.phone ?? ''} />
-		<TextField label="Correo" name="email" type="email" value={supplier?.email ?? ''} />
+		<TextField
+			label={t('Teléfono', 'Phone')}
+			name="phone"
+			type="tel"
+			value={supplier?.phone ?? ''}
+		/>
+		<TextField
+			label={t('Correo', 'Email')}
+			name="email"
+			type="email"
+			value={supplier?.email ?? ''}
+		/>
 		<div class="sm:col-span-2">
-			<TextField label="Dirección" name="address" maxlength={300} value={supplier?.address ?? ''} />
+			<TextField
+				label={t('Dirección', 'Address')}
+				name="address"
+				maxlength={300}
+				value={supplier?.address ?? ''}
+			/>
 		</div>
 		<div class="sm:col-span-2">
-			<TextField label="Notas" name="notes" maxlength={1000} value={supplier?.notes ?? ''} />
+			<TextField
+				label={t('Notas', 'Notes')}
+				name="notes"
+				maxlength={1000}
+				value={supplier?.notes ?? ''}
+			/>
 		</div>
 		{#if supplier?.id}
 			<label class="flex items-center gap-2 text-sm text-stone-700">
@@ -58,7 +79,7 @@
 					checked={supplier.isActive}
 					class="rounded border-stone-300 text-brand-700 focus:ring-brand-600"
 				/>
-				Activo
+				{t('Activo', 'Active')}
 			</label>
 		{/if}
 	</fieldset>

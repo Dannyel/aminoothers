@@ -1,9 +1,11 @@
 <script lang="ts">
+	import { t } from '#lib/i18n.ts';
 	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
 	import { ADMIN_MENU } from '#lib/admin-menu.ts';
 	import { can } from '#lib/utils/labels.ts';
 	import Icon from '#lib/components/ui/Icon.svelte';
+	import LanguageSwitcher from '#lib/components/ui/LanguageSwitcher.svelte';
 	import type { LayoutProps } from './$types';
 
 	let { data, children }: LayoutProps = $props();
@@ -36,7 +38,7 @@
 <a
 	href="#contenido"
 	class="sr-only z-50 rounded-lg bg-brand-700 px-4 py-2 font-semibold text-white focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
-	>Saltar al contenido</a
+	>{t('Saltar al contenido', 'Skip to content')}</a
 >
 
 <div class="min-h-screen bg-canvas md:flex">
@@ -56,8 +58,10 @@
 					class="h-9 w-auto shrink-0"
 				/>
 				<span class="leading-tight">
-					Administración
-					<span class="block text-xs font-normal text-stone-400">Panel de la tienda</span>
+					{t('Administración', 'Administration')}
+					<span class="block text-xs font-normal text-stone-400"
+						>{t('Panel de la tienda', 'Store dashboard')}</span
+					>
 				</span>
 			</a>
 			<button
@@ -66,7 +70,7 @@
 				aria-controls="admin-menu"
 				onclick={() => (menuOpen = !menuOpen)}
 			>
-				<span class="sr-only">Menú</span>
+				<span class="sr-only">{t('Menú', 'Menu')}</span>
 				<Icon name={menuOpen ? 'close' : 'menu'} class="size-6" />
 			</button>
 		</div>
@@ -118,9 +122,11 @@
 				<button
 					class="flex min-h-11 items-center gap-2 rounded-lg px-3 text-sm text-stone-500 transition-colors duration-200 hover:bg-stone-100 hover:text-stone-800"
 				>
-					<Icon name="logout" class="size-4" /> Salir
+					<Icon name="logout" class="size-4" />
+					{t('Salir', 'Sign out')}
 				</button>
 			</form>
+			<LanguageSwitcher />
 		</header>
 		<main id="contenido" class="mx-auto w-full max-w-7xl flex-1 p-4 sm:p-8">
 			{@render children()}

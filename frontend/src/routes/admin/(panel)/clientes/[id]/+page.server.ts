@@ -2,6 +2,7 @@ import type { CustomerDetail } from '#lib/api/types.ts';
 import { ADMIN_LOGIN, mfaResetAction, requirePermission } from '#lib/server/admin.ts';
 import { failFromApi, loadError, text } from '#lib/server/forms.ts';
 import type { Actions, PageServerLoad } from './$types';
+import { t } from '#lib/i18n.ts';
 
 export const load: PageServerLoad = async ({ locals, params }) => {
 	requirePermission(locals, 'customers.read');
@@ -27,7 +28,7 @@ export const actions: Actions = {
 				method: 'PATCH',
 				body: { status }
 			});
-			return { success: 'Estado actualizado.' };
+			return { success: t('Estado actualizado.', 'Status updated.') };
 		} catch (err) {
 			return failFromApi(err, undefined, { loginPath: ADMIN_LOGIN });
 		}

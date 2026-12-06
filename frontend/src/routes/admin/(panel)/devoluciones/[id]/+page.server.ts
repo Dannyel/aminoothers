@@ -2,6 +2,7 @@ import type { ReturnRecord } from '#lib/api/types.ts';
 import { ADMIN_LOGIN, requirePermission } from '#lib/server/admin.ts';
 import { failFromApi, loadError, optionalText, text } from '#lib/server/forms.ts';
 import type { Actions, PageServerLoad } from './$types';
+import { t } from '#lib/i18n.ts';
 
 export const load: PageServerLoad = async ({ locals, params }) => {
 	requirePermission(locals, 'orders.read');
@@ -28,20 +29,23 @@ async function post(locals: App.Locals, url: string, body: object, success: stri
 
 export const actions: Actions = {
 	approve: ({ locals, params }) =>
-		post(locals, path(params.id, 'approve'), {}, 'Devolución aprobada.'),
+		post(locals, path(params.id, 'approve'), {}, t('Devolución aprobada.', 'Return approved.')),
 	reject: async ({ request, locals, params }) =>
 		post(
 			locals,
 			path(params.id, 'reject'),
 			{ reason: text(await request.formData(), 'reason') },
-			'Devolución rechazada.'
+			t('Devolución rechazada.', 'Return rejected.')
 		),
 	receive: ({ locals, params }) =>
 		post(
 			locals,
 			path(params.id, 'receive'),
 			{},
-			'Unidades recibidas: quedan pendientes de inspección.'
+			t(
+				'Unidades recibidas: quedan pendientes de inspección.',
+				'Units received: pending inspection.'
+			)
 		),
 	inspect: async ({ request, locals, params }) => {
 		const data = await request.formData();
@@ -52,7 +56,7 @@ export const actions: Actions = {
 				disposition: text(data, 'disposition'),
 				conditionNotes: optionalText(data, 'conditionNotes')
 			},
-			'Inspección registrada.'
+			t('Inspección registrada.', 'Inspection recorded.')
 		);
 	}
 };

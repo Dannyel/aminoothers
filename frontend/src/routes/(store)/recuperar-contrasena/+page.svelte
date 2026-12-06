@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t } from '#lib/i18n.ts';
 	import { resolve } from '$app/paths';
 	import { enhance } from '$app/forms';
 	import AuthCard from '#lib/components/AuthCard.svelte';
@@ -12,8 +13,11 @@
 </script>
 
 <AuthCard
-	title="Recuperar contraseña"
-	subtitle="Le enviaremos un enlace para definir una nueva contraseña."
+	title={t('Recuperar contraseña', 'Reset password')}
+	subtitle={t(
+		'Le enviaremos un enlace para definir una nueva contraseña.',
+		"We'll send you a link to set a new password."
+	)}
 >
 	{#if form && 'success' in form}
 		<Alert variant="success" messages={form.success} />
@@ -31,17 +35,19 @@
 		>
 			<Alert variant="error" messages={form && 'messages' in form ? form.messages : undefined} />
 			<TextField
-				label="Correo electrónico"
+				label={t('Correo electrónico', 'Email')}
 				name="email"
 				type="email"
 				autocomplete="email"
 				required
 				value={form && 'values' in form ? form.values?.email : ''}
 			/>
-			<Button type="submit" loading={submitting}>Enviar enlace</Button>
+			<Button type="submit" loading={submitting}>{t('Enviar enlace', 'Send link')}</Button>
 		</form>
 	{/if}
 	{#snippet footer()}
-		<a href={resolve('login')} class="text-brand-700 hover:underline">Volver a iniciar sesión</a>
+		<a href={resolve('login')} class="text-brand-700 hover:underline"
+			>{t('Volver a iniciar sesión', 'Back to sign in')}</a
+		>
 	{/snippet}
 </AuthCard>

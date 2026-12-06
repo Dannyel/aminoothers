@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t } from '#lib/i18n.ts';
 	import { enhance } from '$app/forms';
 	import { resolve } from '$app/paths';
 	import PageHeading from '#lib/components/PageHeading.svelte';
@@ -24,14 +25,16 @@
 		'rounded-lg border-stone-300 text-sm shadow-sm focus:border-brand-600 focus:ring-brand-600';
 </script>
 
-<PageHeading title="Comprobante {formatOrderNumber('CI', inv.number)}">
+<PageHeading title="{t('Comprobante', 'Receipt')} {formatOrderNumber('CI', inv.number)}">
 	{#snippet actions()}
 		<a
 			href={resolve(`admin/pedidos/${inv.orderId}`)}
 			class="rounded-lg px-3 py-2 text-sm text-stone-700 hover:bg-stone-200 print:hidden"
-			>Ver pedido</a
+			>{t('Ver pedido', 'View order')}</a
 		>
-		<Button type="button" variant="secondary" onclick={() => window.print()}>Imprimir</Button>
+		<Button type="button" variant="secondary" onclick={() => window.print()}
+			>{t('Imprimir', 'Print')}</Button
+		>
 	{/snippet}
 </PageHeading>
 
@@ -47,35 +50,39 @@
 	{#if canManage && inv.status === 'ISSUED'}
 		<section class="card flex flex-col gap-3 p-5 text-sm print:hidden">
 			<h2 class="font-semibold text-stone-900">
-				{inv.fel.status === 'CERTIFIED' ? 'Corregir datos de la FEL' : 'Registrar la FEL emitida'}
+				{inv.fel.status === 'CERTIFIED'
+					? t('Corregir datos de la FEL', 'Correct FEL details')
+					: t('Registrar la FEL emitida', 'Record the issued FEL')}
 			</h2>
 			<p class="text-stone-600">
-				Emita la factura electrónica en el portal de su certificador con los datos de este
-				comprobante y registre aquí lo que le devuelve.
+				{t(
+					'Emita la factura electrónica en el portal de su certificador con los datos de este comprobante y registre aquí lo que le devuelve.',
+					"Issue the electronic invoice on your certifier's portal with this receipt's details and record here what it returns."
+				)}
 			</p>
 			<form method="post" action="?/fel" class="grid gap-3 sm:grid-cols-2" use:enhance>
 				<TextField
-					label="Número de autorización (UUID)"
+					label={t('Número de autorización (UUID)', 'Authorization number (UUID)')}
 					name="authorizationUuid"
 					required
 					value={values?.authorizationUuid ?? inv.fel.authorizationUuid ?? ''}
 				/>
 				<TextField
-					label="Certificador"
+					label={t('Certificador', 'Certifier')}
 					name="certifier"
 					required
 					maxlength={100}
 					value={values?.certifier ?? inv.fel.certifier ?? ''}
 				/>
 				<TextField
-					label="Serie"
+					label={t('Serie', 'Series')}
 					name="series"
 					required
 					maxlength={50}
 					value={values?.series ?? inv.fel.series ?? ''}
 				/>
 				<TextField
-					label="Número de DTE"
+					label={t('Número de DTE', 'DTE number')}
 					name="number"
 					required
 					maxlength={50}
@@ -83,19 +90,27 @@
 					value={values?.number ?? inv.fel.number ?? ''}
 				/>
 				<TextField
-					label="Fecha de certificación (hora de Guatemala)"
+					label={t(
+						'Fecha de certificación (hora de Guatemala)',
+						'Certification date (Guatemala time)'
+					)}
 					name="certifiedAt"
 					type="datetime-local"
 					required
 				/>
-				<div class="flex items-end"><Button type="submit">Guardar datos FEL</Button></div>
+				<div class="flex items-end">
+					<Button type="submit">{t('Guardar datos FEL', 'Save FEL details')}</Button>
+				</div>
 			</form>
 		</section>
 		<section class="card flex flex-col gap-2 p-5 text-sm print:hidden">
-			<h2 class="font-semibold text-stone-900">Anular comprobante</h2>
+			<h2 class="font-semibold text-stone-900">{t('Anular comprobante', 'Void receipt')}</h2>
 			{#if inv.fel.status === 'CERTIFIED'}
 				<p class="text-amber-800">
-					La FEL registrada debe anularse también en el portal del certificador.
+					{t(
+						'La FEL registrada debe anularse también en el portal del certificador.',
+						"The recorded FEL must also be voided on the certifier's portal."
+					)}
 				</p>
 			{/if}
 			<form method="post" action="?/void" class="flex flex-wrap items-end gap-2" use:enhance>
@@ -103,12 +118,15 @@
 					name="reason"
 					required
 					maxlength={500}
-					placeholder="Motivo de la anulación"
+					placeholder={t('Motivo de la anulación', 'Reason for voiding')}
 					class="{field} flex-1"
 				/>
 				<ConfirmButton
-					message="¿Anular el comprobante {formatOrderNumber('CI', inv.number)}?"
-					confirmLabel="Anular">Anular</ConfirmButton
+					message="{t('¿Anular el comprobante', 'Void receipt')} {formatOrderNumber(
+						'CI',
+						inv.number
+					)}?"
+					confirmLabel={t('Anular', 'Void')}>{t('Anular', 'Void')}</ConfirmButton
 				>
 			</form>
 		</section>

@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t } from '#lib/i18n.ts';
 	import { resolve } from '$app/paths';
 	import PageHeading from '#lib/components/PageHeading.svelte';
 	import EmptyState from '#lib/components/ui/EmptyState.svelte';
@@ -9,10 +10,10 @@
 	const p = $derived(data.params);
 	const base = resolve('admin/reportes');
 	const tabs = [
-		{ view: 'ventas', label: 'Ventas por día' },
-		{ view: 'productos', label: 'Productos más vendidos' },
-		{ view: 'categorias', label: 'Ventas por categoría' },
-		{ view: 'inventario', label: 'Inventario valorizado' }
+		{ view: 'ventas', label: t('Ventas por día', 'Sales by day') },
+		{ view: 'productos', label: t('Productos más vendidos', 'Best-selling products') },
+		{ view: 'categorias', label: t('Ventas por categoría', 'Sales by category') },
+		{ view: 'inventario', label: t('Inventario valorizado', 'Inventory valuation') }
 	] as const;
 	const range = $derived(`from=${p.from}&to=${p.to}`);
 	const field =
@@ -26,11 +27,14 @@
 <!-- eslint-disable svelte/no-navigation-without-resolve -->
 
 <PageHeading
-	title="Reportes"
-	description="Ventas de pedidos confirmados (sin cancelados ni pendientes de pago), por la fecha en que se hicieron, en hora de Guatemala. Montos con IVA incluido."
+	title={t('Reportes', 'Reports')}
+	description={t(
+		'Ventas de pedidos confirmados (sin cancelados ni pendientes de pago), por la fecha en que se hicieron, en hora de Guatemala. Montos con IVA incluido.',
+		'Sales from confirmed orders (excluding cancelled and awaiting payment), by the date they were placed, in Guatemala time. Amounts include VAT.'
+	)}
 />
 
-<nav class="mb-4 flex flex-wrap gap-2" aria-label="Reportes">
+<nav class="mb-4 flex flex-wrap gap-2" aria-label={t('Reportes', 'Reports')}>
 	{#each tabs as tab (tab.view)}
 		<a
 			href="{base}?vista={tab.view}&{range}"
@@ -47,35 +51,36 @@
 		<form method="get" class="flex flex-wrap items-end gap-3">
 			<input type="hidden" name="vista" value={p.view} />
 			<label class="flex flex-col gap-1 text-sm">
-				<span class="font-medium text-stone-700">Desde</span>
+				<span class="font-medium text-stone-700">{t('Desde', 'From')}</span>
 				<input type="date" name="from" value={p.from} class={field} />
 			</label>
 			<label class="flex flex-col gap-1 text-sm">
-				<span class="font-medium text-stone-700">Hasta</span>
+				<span class="font-medium text-stone-700">{t('Hasta', 'To')}</span>
 				<input type="date" name="to" value={p.to} class={field} />
 			</label>
 			<button
 				class="rounded-lg border border-stone-300 bg-white px-4 py-2 text-sm font-medium hover:bg-stone-50"
-				>Consultar</button
+				>{t('Consultar', 'View')}</button
 			>
 		</form>
 	{:else}
 		<p class="text-sm text-stone-600">
-			Existencias al {formatDate(data.data.view === 'inventario' ? data.data.report.date : p.to)},
-			al costo promedio de cada lote.
+			{t('Existencias al', 'Stock as of')}
+			{formatDate(data.data.view === 'inventario' ? data.data.report.date : p.to)},
+			{t('al costo promedio de cada lote.', 'at the average cost of each lot.')}
 		</p>
 	{/if}
 	<a
 		href="{resolve('admin/reportes/csv')}?vista={p.view}&{range}"
 		class="rounded-lg bg-brand-700 px-4 py-2 text-sm font-medium text-white hover:bg-brand-800"
-		>Descargar CSV</a
+		>{t('Descargar CSV', 'Download CSV')}</a
 	>
 </div>
 
 {#if data.data.view === 'ventas'}
 	{@const r = data.data.report}
 	<div class="mb-6 grid gap-4 sm:grid-cols-4">
-		{#each [{ label: 'Total vendido', value: formatMoney(r.totals.total) }, { label: 'Pedidos', value: String(r.totals.orders) }, { label: 'Ticket promedio', value: formatMoney(r.totals.averageTicket) }, { label: 'IVA incluido', value: formatMoney(r.totals.tax) }] as item (item.label)}
+		{#each [{ label: t('Total vendido', 'Total sold'), value: formatMoney(r.totals.total) }, { label: t('Pedidos', 'Orders'), value: String(r.totals.orders) }, { label: t('Ticket promedio', 'Average order'), value: formatMoney(r.totals.averageTicket) }, { label: t('IVA incluido', 'VAT included'), value: formatMoney(r.totals.tax) }] as item (item.label)}
 			<div class="card p-5">
 				<p class="text-sm text-stone-500">{item.label}</p>
 				<p class="text-2xl font-semibold text-stone-900">{item.value}</p>
@@ -86,7 +91,8 @@
 		<p class="mb-4 text-sm text-stone-600">
 			{#each r.byPaymentMethod as m, i (m.method)}{i > 0 ? ' · ' : ''}{PAYMENT_METHOD_LABELS[
 					m.method
-				]}: {formatMoney(m.total)} ({m.orders} pedido(s)){/each}
+				]}: {formatMoney(m.total)} ({m.orders}
+				{t('pedido(s)', 'order(s)')}){/each}
 		</p>
 	{/if}
 	<div class="card overflow-x-auto">
@@ -95,13 +101,13 @@
 				class="bg-stone-50 text-left text-xs font-medium tracking-wide text-stone-500 uppercase"
 			>
 				<tr>
-					<th class={th}>Fecha</th>
-					<th class="{th} text-right">Pedidos</th>
-					<th class="{th} text-right">Unidades</th>
-					<th class="{th} text-right">Subtotal</th>
-					<th class="{th} text-right">Descuentos</th>
-					<th class="{th} text-right">Envío</th>
-					<th class="{th} text-right">Total</th>
+					<th class={th}>{t('Fecha', 'Date')}</th>
+					<th class="{th} text-right">{t('Pedidos', 'Orders')}</th>
+					<th class="{th} text-right">{t('Unidades', 'Units')}</th>
+					<th class="{th} text-right">{t('Subtotal', 'Subtotal')}</th>
+					<th class="{th} text-right">{t('Descuentos', 'Discounts')}</th>
+					<th class="{th} text-right">{t('Envío', 'Shipping')}</th>
+					<th class="{th} text-right">{t('Total', 'Total')}</th>
 				</tr>
 			</thead>
 			<tbody class="divide-y divide-stone-100">
@@ -119,7 +125,7 @@
 			</tbody>
 			<tfoot class="bg-stone-50 font-semibold">
 				<tr>
-					<td class={td}>Total</td>
+					<td class={td}>{t('Total', 'Total')}</td>
 					<td class={num}>{r.totals.orders}</td>
 					<td class={num}>{r.totals.units}</td>
 					<td class={num}>{formatMoney(r.totals.subtotal)}</td>
@@ -131,15 +137,18 @@
 		</table>
 	</div>
 	<p class="mt-2 text-xs text-stone-500">
-		Montos brutos: las devoluciones y reembolsos se ven en <a
-			href={resolve('admin/ingresos')}
-			class="text-brand-800 hover:underline">Ingresos</a
+		{t(
+			'Montos brutos: las devoluciones y reembolsos se ven en',
+			'Gross amounts: returns and refunds are shown in'
+		)}
+		<a href={resolve('admin/ingresos')} class="text-brand-800 hover:underline"
+			>{t('Ingresos', 'Revenue')}</a
 		>.
 	</p>
 {:else if data.data.view === 'productos'}
 	{@const r = data.data.report}
 	{#if r.rows.length === 0}
-		<EmptyState title="No hay ventas en el período" />
+		<EmptyState title={t('No hay ventas en el período', 'No sales in this period')} />
 	{:else}
 		<div class="card overflow-x-auto">
 			<table class="min-w-full divide-y divide-stone-200 text-sm">
@@ -148,10 +157,10 @@
 				>
 					<tr>
 						<th class={th}>#</th>
-						<th class={th}>Producto</th>
-						<th class="{th} text-right">Unidades</th>
-						<th class="{th} text-right">Descuentos</th>
-						<th class="{th} text-right">Total vendido</th>
+						<th class={th}>{t('Producto', 'Product')}</th>
+						<th class="{th} text-right">{t('Unidades', 'Units')}</th>
+						<th class="{th} text-right">{t('Descuentos', 'Discounts')}</th>
+						<th class="{th} text-right">{t('Total vendido', 'Total sold')}</th>
 					</tr>
 				</thead>
 				<tbody class="divide-y divide-stone-100">
@@ -177,7 +186,7 @@
 {:else if data.data.view === 'categorias'}
 	{@const r = data.data.report}
 	{#if r.rows.length === 0}
-		<EmptyState title="No hay ventas en el período" />
+		<EmptyState title={t('No hay ventas en el período', 'No sales in this period')} />
 	{:else}
 		<div class="card overflow-x-auto">
 			<table class="min-w-full divide-y divide-stone-200 text-sm">
@@ -185,10 +194,10 @@
 					class="bg-stone-50 text-left text-xs font-medium tracking-wide text-stone-500 uppercase"
 				>
 					<tr>
-						<th class={th}>Categoría</th>
-						<th class="{th} text-right">Unidades</th>
-						<th class="{th} text-right">Total vendido</th>
-						<th class="{th} w-1/3">% del total</th>
+						<th class={th}>{t('Categoría', 'Category')}</th>
+						<th class="{th} text-right">{t('Unidades', 'Units')}</th>
+						<th class="{th} text-right">{t('Total vendido', 'Total sold')}</th>
+						<th class="{th} w-1/3">{t('% del total', '% of total')}</th>
 					</tr>
 				</thead>
 				<tbody class="divide-y divide-stone-100">
@@ -210,7 +219,7 @@
 				</tbody>
 				<tfoot class="bg-stone-50 font-semibold">
 					<tr>
-						<td class={td}>Total</td>
+						<td class={td}>{t('Total', 'Total')}</td>
 						<td></td>
 						<td class={num}>{formatMoney(r.total)}</td>
 						<td></td>
@@ -223,22 +232,27 @@
 	{@const r = data.data.report}
 	<div class="mb-6 grid gap-4 sm:grid-cols-3">
 		<div class="card p-5">
-			<p class="text-sm text-stone-500">Valor al costo</p>
+			<p class="text-sm text-stone-500">{t('Valor al costo', 'Value at cost')}</p>
 			<p class="text-2xl font-semibold">{formatMoney(r.totalValue)}</p>
 		</div>
 		<div class="card p-5">
-			<p class="text-sm text-stone-500">Unidades en existencia</p>
+			<p class="text-sm text-stone-500">{t('Unidades en existencia', 'Units in stock')}</p>
 			<p class="text-2xl font-semibold">{r.totalUnits}</p>
 		</div>
 		<div class="card p-5">
-			<p class="text-sm text-stone-500">No vendible (vencido, cuarentena, retirado o bloqueado)</p>
+			<p class="text-sm text-stone-500">
+				{t(
+					'No vendible (vencido, cuarentena, retirado o bloqueado)',
+					'Unsellable (expired, quarantined, recalled or blocked)'
+				)}
+			</p>
 			<p class="text-2xl font-semibold {Number(r.unsellableValue) > 0 ? 'text-amber-700' : ''}">
 				{formatMoney(r.unsellableValue)}
 			</p>
 		</div>
 	</div>
 	{#if r.rows.length === 0}
-		<EmptyState title="No hay existencias" />
+		<EmptyState title={t('No hay existencias', 'No stock')} />
 	{:else}
 		<div class="card overflow-x-auto">
 			<table class="min-w-full divide-y divide-stone-200 text-sm">
@@ -246,10 +260,10 @@
 					class="bg-stone-50 text-left text-xs font-medium tracking-wide text-stone-500 uppercase"
 				>
 					<tr>
-						<th class={th}>Producto</th>
-						<th class="{th} text-right">Unidades</th>
-						<th class="{th} text-right">No vendibles</th>
-						<th class="{th} text-right">Valor al costo</th>
+						<th class={th}>{t('Producto', 'Product')}</th>
+						<th class="{th} text-right">{t('Unidades', 'Units')}</th>
+						<th class="{th} text-right">{t('No vendibles', 'Unsellable')}</th>
+						<th class="{th} text-right">{t('Valor al costo', 'Value at cost')}</th>
 					</tr>
 				</thead>
 				<tbody class="divide-y divide-stone-100">

@@ -21,12 +21,15 @@ import type {
 	ShipmentStatus,
 	UserStatus
 } from '#lib/api/types.ts';
+import { bilingual, intlLocale, t } from '#lib/i18n.ts';
 
-export const USER_STATUS_LABELS: Record<UserStatus, string> = {
-	ACTIVE: 'Activo',
-	BLOCKED: 'Bloqueado',
-	INACTIVE: 'Inactivo'
-};
+// Las tablas *_LABELS son bilingües: LABELS[key] devuelve el texto del idioma activo.
+
+export const USER_STATUS_LABELS = bilingual<UserStatus>({
+	ACTIVE: ['Activo', 'Active'],
+	BLOCKED: ['Bloqueado', 'Blocked'],
+	INACTIVE: ['Inactivo', 'Inactive']
+});
 
 export const USER_STATUS_TONES: Record<UserStatus, 'success' | 'danger' | 'neutral'> = {
 	ACTIVE: 'success',
@@ -34,33 +37,33 @@ export const USER_STATUS_TONES: Record<UserStatus, 'success' | 'danger' | 'neutr
 	INACTIVE: 'neutral'
 };
 
-export const PERMISSION_MODULE_LABELS: Record<string, string> = {
-	users: 'Usuarios',
-	roles: 'Roles y permisos',
-	customers: 'Clientes',
-	catalog: 'Catálogos',
-	products: 'Productos',
-	inventory: 'Inventario',
-	purchases: 'Compras',
-	settings: 'Configuración',
-	orders: 'Pedidos y envíos',
-	payments: 'Pagos y reembolsos',
-	returns: 'Devoluciones',
-	billing: 'Facturación',
-	promotions: 'Promociones',
-	reports: 'Reportes',
-	notifications: 'Notificaciones',
-	audit: 'Auditoría'
-};
+export const PERMISSION_MODULE_LABELS: Record<string, string> = bilingual({
+	users: ['Usuarios', 'Users'],
+	roles: ['Roles y permisos', 'Roles and permissions'],
+	customers: ['Clientes', 'Customers'],
+	catalog: ['Catálogos', 'Catalogs'],
+	products: ['Productos', 'Products'],
+	inventory: ['Inventario', 'Inventory'],
+	purchases: ['Compras', 'Purchasing'],
+	settings: ['Configuración', 'Settings'],
+	orders: ['Pedidos y envíos', 'Orders and shipping'],
+	payments: ['Pagos y reembolsos', 'Payments and refunds'],
+	returns: ['Devoluciones', 'Returns'],
+	billing: ['Facturación', 'Billing'],
+	promotions: ['Promociones', 'Promotions'],
+	reports: ['Reportes', 'Reports'],
+	notifications: ['Notificaciones', 'Notifications'],
+	audit: ['Auditoría', 'Audit log']
+});
 
-export const SALE_CONDITION_LABELS: Record<SaleCondition, string> = {
-	OTC: 'Venta libre',
-	PRESCRIPTION: 'Requiere receta',
-	RETAINED_PRESCRIPTION: 'Receta retenida',
-	CONTROLLED: 'Controlado'
-};
+export const SALE_CONDITION_LABELS = bilingual<SaleCondition>({
+	OTC: ['Venta libre', 'Over the counter'],
+	PRESCRIPTION: ['Requiere receta', 'Prescription required'],
+	RETAINED_PRESCRIPTION: ['Receta retenida', 'Retained prescription'],
+	CONTROLLED: ['Controlado', 'Controlled']
+});
 
-/** Quetzales con dos decimales: "125.5" → "Q125.50". */
+/** Quetzales con dos decimales: "125.5" → "Q125.50" (mismo formato en los dos idiomas). */
 export function formatMoney(amount: string | number): string {
 	return new Intl.NumberFormat('es-GT', { style: 'currency', currency: 'GTQ' }).format(
 		Number(amount)
@@ -74,19 +77,19 @@ export function can(user: Me | null | undefined, permission: string): boolean {
 
 export function formatDateTime(iso: string | null | undefined): string {
 	if (!iso) return '—';
-	return new Intl.DateTimeFormat('es-GT', {
+	return new Intl.DateTimeFormat(intlLocale(), {
 		dateStyle: 'medium',
 		timeStyle: 'short',
 		timeZone: 'America/Guatemala'
 	}).format(new Date(iso));
 }
 
-export const LOT_STATUS_LABELS: Record<LotStatus, string> = {
-	AVAILABLE: 'Disponible',
-	QUARANTINE: 'Cuarentena',
-	RECALLED: 'Retirado del mercado',
-	BLOCKED: 'Bloqueado'
-};
+export const LOT_STATUS_LABELS = bilingual<LotStatus>({
+	AVAILABLE: ['Disponible', 'Available'],
+	QUARANTINE: ['Cuarentena', 'Quarantine'],
+	RECALLED: ['Retirado del mercado', 'Recalled'],
+	BLOCKED: ['Bloqueado', 'Blocked']
+});
 
 export const LOT_STATUS_TONES: Record<LotStatus, 'success' | 'warning' | 'danger' | 'neutral'> = {
 	AVAILABLE: 'success',
@@ -95,37 +98,37 @@ export const LOT_STATUS_TONES: Record<LotStatus, 'success' | 'warning' | 'danger
 	BLOCKED: 'neutral'
 };
 
-export const MOVEMENT_TYPE_LABELS: Record<MovementType, string> = {
-	PURCHASE_RECEIPT: 'Recepción de compra',
-	SALE: 'Venta',
-	ADJUSTMENT_IN: 'Ajuste de entrada',
-	ADJUSTMENT_OUT: 'Ajuste de salida',
-	RETURN_RESTOCK: 'Devolución reintegrada',
-	WRITE_OFF: 'Baja',
-	RETURN_TO_SUPPLIER: 'Devolución a proveedor'
-};
+export const MOVEMENT_TYPE_LABELS = bilingual<MovementType>({
+	PURCHASE_RECEIPT: ['Recepción de compra', 'Purchase receipt'],
+	SALE: ['Venta', 'Sale'],
+	ADJUSTMENT_IN: ['Ajuste de entrada', 'Stock adjustment in'],
+	ADJUSTMENT_OUT: ['Ajuste de salida', 'Stock adjustment out'],
+	RETURN_RESTOCK: ['Devolución reintegrada', 'Return restocked'],
+	WRITE_OFF: ['Baja', 'Write-off'],
+	RETURN_TO_SUPPLIER: ['Devolución a proveedor', 'Return to supplier']
+});
 
-export const REASON_LABELS: Record<string, string> = {
-	INITIAL_STOCK: 'Existencia inicial',
-	COUNT_CORRECTION: 'Corrección por conteo',
-	ENTRY_ERROR: 'Error de registro',
-	FOUND: 'Hallazgo',
-	LOSS: 'Pérdida',
-	EXPIRED: 'Vencido',
-	DAMAGED: 'Dañado',
-	RECALL: 'Retiro del mercado',
-	RETURN_TO_SUPPLIER: 'Devolución al proveedor',
-	OTHER: 'Otro'
-};
+export const REASON_LABELS: Record<string, string> = bilingual({
+	INITIAL_STOCK: ['Existencia inicial', 'Initial stock'],
+	COUNT_CORRECTION: ['Corrección por conteo', 'Count correction'],
+	ENTRY_ERROR: ['Error de registro', 'Entry error'],
+	FOUND: ['Hallazgo', 'Found'],
+	LOSS: ['Pérdida', 'Loss'],
+	EXPIRED: ['Vencido', 'Expired'],
+	DAMAGED: ['Dañado', 'Damaged'],
+	RECALL: ['Retiro del mercado', 'Recall'],
+	RETURN_TO_SUPPLIER: ['Devolución al proveedor', 'Return to supplier'],
+	OTHER: ['Otro', 'Other']
+});
 
-export const PURCHASE_ORDER_STATUS_LABELS: Record<PurchaseOrderStatus, string> = {
-	DRAFT: 'Borrador',
-	APPROVED: 'Aprobada',
-	PARTIALLY_RECEIVED: 'Recibida parcialmente',
-	RECEIVED: 'Recibida',
-	CLOSED: 'Cerrada con faltante',
-	CANCELLED: 'Cancelada'
-};
+export const PURCHASE_ORDER_STATUS_LABELS = bilingual<PurchaseOrderStatus>({
+	DRAFT: ['Borrador', 'Draft'],
+	APPROVED: ['Aprobada', 'Approved'],
+	PARTIALLY_RECEIVED: ['Recibida parcialmente', 'Partially received'],
+	RECEIVED: ['Recibida', 'Received'],
+	CLOSED: ['Cerrada con faltante', 'Closed short'],
+	CANCELLED: ['Cancelada', 'Cancelled']
+});
 
 export const PURCHASE_ORDER_STATUS_TONES: Record<
 	PurchaseOrderStatus,
@@ -139,10 +142,10 @@ export const PURCHASE_ORDER_STATUS_TONES: Record<
 	CANCELLED: 'danger'
 };
 
-/** "2027-03-01" → "1 mar 2027" (fechas sin hora: no se convierten de zona). */
+/** "2027-03-01" → "1 mar 2027" / "Mar 1, 2027" (fechas sin hora: no se convierten de zona). */
 export function formatDate(date: string | null | undefined): string {
 	if (!date) return '—';
-	return new Intl.DateTimeFormat('es-GT', { dateStyle: 'medium', timeZone: 'UTC' }).format(
+	return new Intl.DateTimeFormat(intlLocale(), { dateStyle: 'medium', timeZone: 'UTC' }).format(
 		new Date(`${date}T00:00:00Z`)
 	);
 }
@@ -153,13 +156,13 @@ export function formatOrderNumber(prefix: string, number: number): string {
 
 type Tone = 'neutral' | 'success' | 'warning' | 'danger' | 'info';
 
-export const AVAILABILITY_LABELS: Record<Availability, string> = {
-	AVAILABLE: 'Disponible',
-	LOW_STOCK: 'Últimas unidades',
-	OUT_OF_STOCK: 'Agotado',
-	PHARMACY_ONLY: 'No disponible en línea',
-	NOT_FOR_SALE: 'No disponible en línea'
-};
+export const AVAILABILITY_LABELS = bilingual<Availability>({
+	AVAILABLE: ['Disponible', 'In stock'],
+	LOW_STOCK: ['Últimas unidades', 'Low stock'],
+	OUT_OF_STOCK: ['Agotado', 'Out of stock'],
+	PHARMACY_ONLY: ['No disponible en línea', 'Not available online'],
+	NOT_FOR_SALE: ['No disponible en línea', 'Not available online']
+});
 
 export const AVAILABILITY_TONES: Record<Availability, Tone> = {
 	AVAILABLE: 'success',
@@ -169,19 +172,19 @@ export const AVAILABILITY_TONES: Record<Availability, Tone> = {
 	NOT_FOR_SALE: 'neutral'
 };
 
-export const ORDER_STATUS_LABELS: Record<OrderStatus, string> = {
-	PENDING_PAYMENT: 'Pendiente de pago',
-	PAYMENT_IN_REVIEW: 'Pago en revisión',
-	PENDING_CONFIRMATION: 'Pendiente de confirmación',
-	CONFIRMED: 'Confirmado',
-	PREPARING: 'En preparación',
-	SHIPPED: 'Enviado',
-	DELIVERED: 'Entregado',
-	DELIVERY_FAILED: 'Entrega fallida',
-	RETURNED_TO_STORE: 'Devuelto a la tienda',
-	CANCELLED: 'Cancelado',
-	EXPIRED: 'Vencido'
-};
+export const ORDER_STATUS_LABELS = bilingual<OrderStatus>({
+	PENDING_PAYMENT: ['Pendiente de pago', 'Awaiting payment'],
+	PAYMENT_IN_REVIEW: ['Pago en revisión', 'Payment under review'],
+	PENDING_CONFIRMATION: ['Pendiente de confirmación', 'Awaiting confirmation'],
+	CONFIRMED: ['Confirmado', 'Confirmed'],
+	PREPARING: ['En preparación', 'Preparing'],
+	SHIPPED: ['Enviado', 'Shipped'],
+	DELIVERED: ['Entregado', 'Delivered'],
+	DELIVERY_FAILED: ['Entrega fallida', 'Delivery failed'],
+	RETURNED_TO_STORE: ['Devuelto a la tienda', 'Returned to store'],
+	CANCELLED: ['Cancelado', 'Cancelled'],
+	EXPIRED: ['Vencido', 'Expired']
+});
 
 export const ORDER_STATUS_TONES: Record<OrderStatus, Tone> = {
 	PENDING_PAYMENT: 'warning',
@@ -197,27 +200,29 @@ export const ORDER_STATUS_TONES: Record<OrderStatus, Tone> = {
 	EXPIRED: 'neutral'
 };
 
-export const PAYMENT_METHOD_LABELS: Record<PaymentMethod, string> = {
-	BANK_TRANSFER: 'Transferencia bancaria',
-	CASH_ON_DELIVERY: 'Efectivo contra entrega'
-};
+export const PAYMENT_METHOD_LABELS = bilingual<PaymentMethod>({
+	BANK_TRANSFER: ['Transferencia bancaria', 'Bank transfer'],
+	CASH_ON_DELIVERY: ['Efectivo contra entrega', 'Cash on delivery']
+});
 
-export const PAYMENT_STATUS_LABELS: Record<PaymentStatus, string> = {
-	PENDING: 'Pendiente',
-	IN_REVIEW: 'En verificación',
-	APPROVED: 'Aprobado',
-	REJECTED: 'Rechazado',
-	CANCELLED: 'Cancelado',
-	REFUNDED: 'Reembolsado',
-	PARTIALLY_REFUNDED: 'Reembolsado parcialmente'
-};
+export const PAYMENT_STATUS_LABELS = bilingual<PaymentStatus>({
+	PENDING: ['Pendiente', 'Pending'],
+	IN_REVIEW: ['En verificación', 'Under review'],
+	APPROVED: ['Aprobado', 'Approved'],
+	REJECTED: ['Rechazado', 'Rejected'],
+	CANCELLED: ['Cancelado', 'Cancelled'],
+	REFUNDED: ['Reembolsado', 'Refunded'],
+	PARTIALLY_REFUNDED: ['Reembolsado parcialmente', 'Partially refunded']
+});
 
-/** Plazo de entrega de un método de envío: "1 a 2 días hábiles". */
+/** Plazo de entrega de un método de envío: "1 a 2 días hábiles" / "1 to 2 business days". */
 export function deliveryEstimate(min: number | null, max: number | null): string | null {
 	if (min === null && max === null) return null;
-	if (min !== null && max !== null && min !== max) return `${min} a ${max} días hábiles`;
+	if (min !== null && max !== null && min !== max)
+		return t(`${min} a ${max} días hábiles`, `${min} to ${max} business days`);
 	const days = max ?? min;
-	return days === 0 ? 'El mismo día' : `${days} día(s) hábil(es)`;
+	if (days === 0) return t('El mismo día', 'Same day');
+	return t(`${days} día(s) hábil(es)`, `${days} business day${days === 1 ? '' : 's'}`);
 }
 
 export const PAYMENT_STATUS_TONES: Record<PaymentStatus, Tone> = {
@@ -230,21 +235,21 @@ export const PAYMENT_STATUS_TONES: Record<PaymentStatus, Tone> = {
 	PARTIALLY_REFUNDED: 'warning'
 };
 
-export const SHIPMENT_STATUS_LABELS: Record<ShipmentStatus, string> = {
-	DISPATCHED: 'Despachado',
-	IN_TRANSIT: 'En tránsito',
-	DELIVERED: 'Entregado',
-	FAILED: 'Entrega fallida',
-	RETURNED: 'Devuelto a la tienda'
-};
+export const SHIPMENT_STATUS_LABELS = bilingual<ShipmentStatus>({
+	DISPATCHED: ['Despachado', 'Dispatched'],
+	IN_TRANSIT: ['En tránsito', 'In transit'],
+	DELIVERED: ['Entregado', 'Delivered'],
+	FAILED: ['Entrega fallida', 'Delivery failed'],
+	RETURNED: ['Devuelto a la tienda', 'Returned to store']
+});
 
-export const RETURN_STATUS_LABELS: Record<ReturnStatus, string> = {
-	REQUESTED: 'Registrada',
-	APPROVED: 'Aprobada',
-	REJECTED: 'Rechazada',
-	RECEIVED: 'Recibida, por inspeccionar',
-	CLOSED: 'Cerrada'
-};
+export const RETURN_STATUS_LABELS = bilingual<ReturnStatus>({
+	REQUESTED: ['Registrada', 'Requested'],
+	APPROVED: ['Aprobada', 'Approved'],
+	REJECTED: ['Rechazada', 'Rejected'],
+	RECEIVED: ['Recibida, por inspeccionar', 'Received, awaiting inspection'],
+	CLOSED: ['Cerrada', 'Closed']
+});
 
 export const RETURN_STATUS_TONES: Record<ReturnStatus, Tone> = {
 	REQUESTED: 'warning',
@@ -254,23 +259,23 @@ export const RETURN_STATUS_TONES: Record<ReturnStatus, Tone> = {
 	CLOSED: 'success'
 };
 
-export const DISPOSITION_LABELS: Record<ReturnDisposition, string> = {
-	PENDING_INSPECTION: 'Pendiente de inspección',
-	RESTOCK: 'Reincorporado al inventario',
-	DESTROY: 'Destruido',
-	RETURN_TO_SUPPLIER: 'Devolver al proveedor'
-};
+export const DISPOSITION_LABELS = bilingual<ReturnDisposition>({
+	PENDING_INSPECTION: ['Pendiente de inspección', 'Pending inspection'],
+	RESTOCK: ['Reincorporado al inventario', 'Restocked'],
+	DESTROY: ['Destruido', 'Destroyed'],
+	RETURN_TO_SUPPLIER: ['Devolver al proveedor', 'Return to supplier']
+});
 
-export const REFUND_METHOD_LABELS: Record<RefundMethod, string> = {
-	BANK_TRANSFER: 'Transferencia',
-	CASH: 'Efectivo'
-};
+export const REFUND_METHOD_LABELS = bilingual<RefundMethod>({
+	BANK_TRANSFER: ['Transferencia', 'Bank transfer'],
+	CASH: ['Efectivo', 'Cash']
+});
 
-export const REFUND_STATUS_LABELS: Record<RefundStatus, string> = {
-	PENDING: 'Pendiente',
-	COMPLETED: 'Completado',
-	CANCELLED: 'Anulado'
-};
+export const REFUND_STATUS_LABELS = bilingual<RefundStatus>({
+	PENDING: ['Pendiente', 'Pending'],
+	COMPLETED: ['Completado', 'Completed'],
+	CANCELLED: ['Anulado', 'Voided']
+});
 
 export const REFUND_STATUS_TONES: Record<RefundStatus, Tone> = {
 	PENDING: 'warning',
@@ -278,17 +283,17 @@ export const REFUND_STATUS_TONES: Record<RefundStatus, Tone> = {
 	CANCELLED: 'neutral'
 };
 
-export const PROMOTION_TYPE_LABELS: Record<PromotionType, string> = {
-	PERCENTAGE: 'Porcentaje',
-	FIXED_AMOUNT: 'Monto fijo'
-};
+export const PROMOTION_TYPE_LABELS = bilingual<PromotionType>({
+	PERCENTAGE: ['Porcentaje', 'Percentage'],
+	FIXED_AMOUNT: ['Monto fijo', 'Fixed amount']
+});
 
-export const PROMOTION_STATE_LABELS: Record<PromotionState, string> = {
-	ACTIVE: 'Vigente',
-	SCHEDULED: 'Programada',
-	EXPIRED: 'Finalizada',
-	INACTIVE: 'Inactiva'
-};
+export const PROMOTION_STATE_LABELS = bilingual<PromotionState>({
+	ACTIVE: ['Vigente', 'Active'],
+	SCHEDULED: ['Programada', 'Scheduled'],
+	EXPIRED: ['Finalizada', 'Ended'],
+	INACTIVE: ['Inactiva', 'Inactive']
+});
 
 export const PROMOTION_STATE_TONES: Record<PromotionState, Tone> = {
 	ACTIVE: 'success',
@@ -297,16 +302,16 @@ export const PROMOTION_STATE_TONES: Record<PromotionState, Tone> = {
 	INACTIVE: 'neutral'
 };
 
-export const INVOICE_STATUS_LABELS: Record<InvoiceStatus, string> = {
-	ISSUED: 'Emitido',
-	VOIDED: 'Anulado'
-};
+export const INVOICE_STATUS_LABELS = bilingual<InvoiceStatus>({
+	ISSUED: ['Emitido', 'Issued'],
+	VOIDED: ['Anulado', 'Voided']
+});
 
-export const FEL_STATUS_LABELS: Record<FelStatus, string> = {
-	PENDING: 'FEL pendiente de registrar',
-	CERTIFIED: 'FEL registrada',
-	NOT_APPLICABLE: 'No aplica'
-};
+export const FEL_STATUS_LABELS = bilingual<FelStatus>({
+	PENDING: ['FEL pendiente de registrar', 'FEL pending'],
+	CERTIFIED: ['FEL registrada', 'FEL recorded'],
+	NOT_APPLICABLE: ['No aplica', 'Not applicable']
+});
 
 export const FEL_STATUS_TONES: Record<FelStatus, Tone> = {
 	PENDING: 'warning',
@@ -319,18 +324,21 @@ export function promotionValue(type: PromotionType, value: string): string {
 	return type === 'PERCENTAGE' ? `${Number(value)} %` : formatMoney(value);
 }
 
-export const NOTIFICATION_TYPE_LABELS: Record<NotificationType, string> = {
-	ORDER_PLACED: 'Pedido recibido',
-	ORDER_STATUS_CHANGED: 'Cambio de estado del pedido',
-	STAFF_TRANSFER_TO_VERIFY: 'Comprobante por verificar (personal)',
-	STAFF_INVENTORY_DIGEST: 'Alertas de inventario (personal)'
-};
+export const NOTIFICATION_TYPE_LABELS = bilingual<NotificationType>({
+	ORDER_PLACED: ['Pedido recibido', 'Order received'],
+	ORDER_STATUS_CHANGED: ['Cambio de estado del pedido', 'Order status changed'],
+	STAFF_TRANSFER_TO_VERIFY: [
+		'Comprobante por verificar (personal)',
+		'Transfer proof to verify (staff)'
+	],
+	STAFF_INVENTORY_DIGEST: ['Alertas de inventario (personal)', 'Inventory alerts (staff)']
+});
 
-export const NOTIFICATION_STATUS_LABELS: Record<NotificationStatus, string> = {
-	PENDING: 'Pendiente',
-	SENT: 'Enviado',
-	FAILED: 'Fallido'
-};
+export const NOTIFICATION_STATUS_LABELS = bilingual<NotificationStatus>({
+	PENDING: ['Pendiente', 'Pending'],
+	SENT: ['Enviado', 'Sent'],
+	FAILED: ['Fallido', 'Failed']
+});
 
 export const NOTIFICATION_STATUS_TONES: Record<NotificationStatus, Tone> = {
 	PENDING: 'info',
@@ -339,40 +347,43 @@ export const NOTIFICATION_STATUS_TONES: Record<NotificationStatus, Tone> = {
 };
 
 /** Módulos del registro de auditoría (primer segmento de la ruta del panel). */
-export const AUDIT_MODULE_LABELS: Record<string, string> = {
-	auth: 'Inicio de sesión',
-	users: 'Usuarios',
-	roles: 'Roles y permisos',
-	customers: 'Clientes',
-	catalog: 'Catálogos',
-	categories: 'Categorías',
-	subcategories: 'Subcategorías',
-	products: 'Productos',
-	inventory: 'Inventario',
-	suppliers: 'Proveedores',
-	'purchase-orders': 'Órdenes de compra',
-	settings: 'Configuración',
-	'shipping-methods': 'Métodos de envío',
-	couriers: 'Mensajerías',
-	'bank-accounts': 'Cuentas bancarias',
-	orders: 'Pedidos',
-	payments: 'Pagos',
-	refunds: 'Reembolsos',
-	returns: 'Devoluciones',
-	billing: 'Facturación',
-	promotions: 'Promociones',
-	notifications: 'Notificaciones'
-};
+export const AUDIT_MODULE_LABELS: Record<string, string> = bilingual({
+	auth: ['Inicio de sesión', 'Sign-in'],
+	users: ['Usuarios', 'Users'],
+	roles: ['Roles y permisos', 'Roles and permissions'],
+	customers: ['Clientes', 'Customers'],
+	catalog: ['Catálogos', 'Catalogs'],
+	categories: ['Categorías', 'Categories'],
+	subcategories: ['Subcategorías', 'Subcategories'],
+	products: ['Productos', 'Products'],
+	inventory: ['Inventario', 'Inventory'],
+	suppliers: ['Proveedores', 'Suppliers'],
+	'purchase-orders': ['Órdenes de compra', 'Purchase orders'],
+	settings: ['Configuración', 'Settings'],
+	'shipping-methods': ['Métodos de envío', 'Shipping methods'],
+	couriers: ['Mensajerías', 'Couriers'],
+	'bank-accounts': ['Cuentas bancarias', 'Bank accounts'],
+	orders: ['Pedidos', 'Orders'],
+	payments: ['Pagos', 'Payments'],
+	refunds: ['Reembolsos', 'Refunds'],
+	returns: ['Devoluciones', 'Returns'],
+	billing: ['Facturación', 'Billing'],
+	promotions: ['Promociones', 'Promotions'],
+	notifications: ['Notificaciones', 'Notifications']
+});
 
-export const AUDIT_ACTION_LABELS: Record<string, string> = {
-	LOGIN: 'Inicio de sesión',
-	LOGIN_FAILED: 'Inicio de sesión fallido',
-	ACCOUNT_LOCKED: 'Cuenta bloqueada por intentos fallidos',
-	create: 'Crear',
-	update: 'Editar',
-	remove: 'Eliminar',
-	proof: 'Ver comprobante de pago'
-};
+export const AUDIT_ACTION_LABELS: Record<string, string> = bilingual({
+	LOGIN: ['Inicio de sesión', 'Sign-in'],
+	LOGIN_FAILED: ['Inicio de sesión fallido', 'Failed sign-in'],
+	ACCOUNT_LOCKED: [
+		'Cuenta bloqueada por intentos fallidos',
+		'Account locked after failed attempts'
+	],
+	create: ['Crear', 'Create'],
+	update: ['Editar', 'Edit'],
+	remove: ['Eliminar', 'Delete'],
+	proof: ['Ver comprobante de pago', 'View payment proof']
+});
 
 export const auditModuleLabel = (module: string) => AUDIT_MODULE_LABELS[module] ?? module;
 export const auditActionLabel = (action: string) => AUDIT_ACTION_LABELS[action] ?? action;

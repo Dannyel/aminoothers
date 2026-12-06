@@ -4,6 +4,7 @@ import { ADMIN_LOGIN, requirePermission } from '#lib/server/admin.ts';
 import { failFromApi, loadError } from '#lib/server/forms.ts';
 import { supplierFromForm } from '#lib/server/suppliers.ts';
 import type { Actions, PageServerLoad } from './$types';
+import { t } from '#lib/i18n.ts';
 
 export const load: PageServerLoad = async ({ locals, params }) => {
 	requirePermission(locals, 'purchases.read');
@@ -28,7 +29,7 @@ export const actions: Actions = {
 				method: 'PATCH',
 				body
 			});
-			return { success: 'Proveedor actualizado.' };
+			return { success: t('Proveedor actualizado.', 'Supplier updated.') };
 		} catch (err) {
 			return failFromApi(err, undefined, opts);
 		}

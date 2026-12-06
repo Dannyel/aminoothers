@@ -1,8 +1,9 @@
 /**
- * Menú del panel. Cada fase agrega las secciones que implementa; solo se
+ * Menú del panel (textos en los dos idiomas: se leen con getters al mostrarlo). Cada fase agrega las secciones que implementa; solo se
  * muestran las secciones para las que el usuario tiene permiso.
  */
 import { resolve } from '$app/paths';
+import { t } from '#lib/i18n.ts';
 
 export interface MenuItem {
 	/** Enlace ya resuelto con resolve(). */
@@ -16,233 +17,320 @@ export interface MenuItem {
 
 export const ADMIN_MENU: ReadonlyArray<{ title: string; items: MenuItem[] }> = [
 	{
-		title: 'General',
+		get title() {
+			return t('General', 'General');
+		},
 		items: [
-			{ href: resolve('admin'), match: '/admin', label: 'Dashboard', permission: null },
+			{
+				href: resolve('admin'),
+				match: '/admin',
+				get label() {
+					return t('Dashboard', 'Dashboard');
+				},
+				permission: null
+			},
 			{
 				href: resolve('admin/reportes'),
 				match: '/admin/reportes',
-				label: 'Reportes',
+				get label() {
+					return t('Reportes', 'Reports');
+				},
 				permission: 'reports.read'
 			}
 		]
 	},
 	{
-		title: 'Catálogo',
+		get title() {
+			return t('Catálogo', 'Catalog');
+		},
 		items: [
 			{
 				href: resolve('admin/productos'),
 				match: '/admin/productos',
-				label: 'Productos',
+				get label() {
+					return t('Productos', 'Products');
+				},
 				permission: 'products.read'
 			},
 			{
 				href: resolve('admin/categorias'),
 				match: '/admin/categorias',
-				label: 'Categorías',
+				get label() {
+					return t('Categorías', 'Categories');
+				},
 				permission: 'catalog.read'
 			},
 			{
 				href: resolve('admin/catalogos/marcas'),
 				match: '/admin/catalogos/marcas',
-				label: 'Marcas',
+				get label() {
+					return t('Marcas', 'Brands');
+				},
 				permission: 'catalog.read'
 			},
 			{
 				href: resolve('admin/catalogos/fabricantes'),
 				match: '/admin/catalogos/fabricantes',
-				label: 'Fabricantes',
+				get label() {
+					return t('Fabricantes', 'Manufacturers');
+				},
 				permission: 'catalog.read'
 			},
 			{
 				href: resolve('admin/catalogos/presentaciones'),
 				match: '/admin/catalogos/presentaciones',
-				label: 'Presentaciones',
+				get label() {
+					return t('Presentaciones', 'Presentations');
+				},
 				permission: 'catalog.read'
 			},
 			{
 				href: resolve('admin/catalogos/concentraciones'),
 				match: '/admin/catalogos/concentraciones',
-				label: 'Concentraciones',
+				get label() {
+					return t('Concentraciones', 'Strengths');
+				},
 				permission: 'catalog.read'
 			},
 			{
 				href: resolve('admin/catalogos/principios-activos'),
 				match: '/admin/catalogos/principios-activos',
-				label: 'Principios activos',
+				get label() {
+					return t('Principios activos', 'Active ingredients');
+				},
 				permission: 'catalog.read'
 			},
 			{
 				href: resolve('admin/catalogos/etiquetas'),
 				match: '/admin/catalogos/etiquetas',
-				label: 'Etiquetas',
+				get label() {
+					return t('Etiquetas', 'Tags');
+				},
 				permission: 'catalog.read'
 			}
 		]
 	},
 	{
-		title: 'Ventas',
+		get title() {
+			return t('Ventas', 'Sales');
+		},
 		items: [
 			{
 				href: resolve('admin/pedidos'),
 				match: '/admin/pedidos',
-				label: 'Pedidos',
+				get label() {
+					return t('Pedidos', 'Orders');
+				},
 				permission: 'orders.read'
 			},
 			{
 				href: resolve('admin/pagos'),
 				match: '/admin/pagos',
-				label: 'Pagos por verificar',
+				get label() {
+					return t('Pagos por verificar', 'Payments to verify');
+				},
 				permission: 'orders.read'
 			},
 			{
 				href: resolve('admin/devoluciones'),
 				match: '/admin/devoluciones',
-				label: 'Devoluciones',
+				get label() {
+					return t('Devoluciones', 'Returns');
+				},
 				permission: 'orders.read'
 			},
 			{
 				href: resolve('admin/reembolsos'),
 				match: '/admin/reembolsos',
-				label: 'Reembolsos',
+				get label() {
+					return t('Reembolsos', 'Refunds');
+				},
 				permission: 'orders.read'
 			},
 			{
 				href: resolve('admin/promociones'),
 				match: '/admin/promociones',
-				label: 'Promociones',
+				get label() {
+					return t('Promociones', 'Promotions');
+				},
 				permission: 'promotions.read'
 			}
 		]
 	},
 	{
-		title: 'Facturación',
+		get title() {
+			return t('Facturación', 'Billing');
+		},
 		items: [
 			{
 				href: resolve('admin/facturacion'),
 				match: '/admin/facturacion',
-				label: 'Comprobantes y FEL',
+				get label() {
+					return t('Comprobantes y FEL', 'Receipts and FEL');
+				},
 				permission: 'billing.read'
 			},
 			{
 				href: resolve('admin/ingresos'),
 				match: '/admin/ingresos',
-				label: 'Ingresos',
+				get label() {
+					return t('Ingresos', 'Revenue');
+				},
 				permission: 'billing.read'
 			},
 			{
 				href: resolve('admin/impuestos'),
 				match: '/admin/impuestos',
-				label: 'Impuestos',
+				get label() {
+					return t('Impuestos', 'Taxes');
+				},
 				permission: 'billing.read'
 			}
 		]
 	},
 	{
-		title: 'Inventario',
+		get title() {
+			return t('Inventario', 'Inventory');
+		},
 		items: [
 			{
 				href: resolve('admin/inventario'),
 				match: '/admin/inventario',
-				label: 'Existencias',
+				get label() {
+					return t('Existencias', 'Stock');
+				},
 				permission: 'inventory.read'
 			},
 			{
 				href: resolve('admin/lotes'),
 				match: '/admin/lotes',
-				label: 'Lotes y vencimientos',
+				get label() {
+					return t('Lotes y vencimientos', 'Lots and expiry');
+				},
 				permission: 'inventory.read'
 			},
 			{
 				href: resolve('admin/movimientos'),
 				match: '/admin/movimientos',
-				label: 'Movimientos',
+				get label() {
+					return t('Movimientos', 'Movements');
+				},
 				permission: 'inventory.read'
 			}
 		]
 	},
 	{
-		title: 'Compras',
+		get title() {
+			return t('Compras', 'Purchasing');
+		},
 		items: [
 			{
 				href: resolve('admin/compras'),
 				match: '/admin/compras',
-				label: 'Órdenes de compra',
+				get label() {
+					return t('Órdenes de compra', 'Purchase orders');
+				},
 				permission: 'purchases.read'
 			},
 			{
 				href: resolve('admin/proveedores'),
 				match: '/admin/proveedores',
-				label: 'Proveedores',
+				get label() {
+					return t('Proveedores', 'Suppliers');
+				},
 				permission: 'purchases.read'
 			}
 		]
 	},
 	{
-		title: 'Clientes',
+		get title() {
+			return t('Clientes', 'Customers');
+		},
 		items: [
 			{
 				href: resolve('admin/clientes'),
 				match: '/admin/clientes',
-				label: 'Clientes',
+				get label() {
+					return t('Clientes', 'Customers');
+				},
 				permission: 'customers.read'
 			}
 		]
 	},
 	{
-		title: 'Configuración',
+		get title() {
+			return t('Configuración', 'Settings');
+		},
 		items: [
 			{
 				href: resolve('admin/configuracion'),
 				match: '/admin/configuracion',
-				label: 'Tienda',
+				get label() {
+					return t('Tienda', 'Store');
+				},
 				permission: 'settings.manage'
 			},
 			{
 				href: resolve('admin/metodos-envio'),
 				match: '/admin/metodos-envio',
-				label: 'Métodos de envío',
+				get label() {
+					return t('Métodos de envío', 'Shipping methods');
+				},
 				permission: 'settings.manage'
 			},
 			{
 				href: resolve('admin/mensajerias'),
 				match: '/admin/mensajerias',
-				label: 'Mensajerías',
+				get label() {
+					return t('Mensajerías', 'Couriers');
+				},
 				permission: 'settings.manage'
 			},
 			{
 				href: resolve('admin/cuentas-bancarias'),
 				match: '/admin/cuentas-bancarias',
-				label: 'Cuentas bancarias',
+				get label() {
+					return t('Cuentas bancarias', 'Bank accounts');
+				},
 				permission: 'settings.manage'
 			},
 			{
 				href: resolve('admin/notificaciones'),
 				match: '/admin/notificaciones',
-				label: 'Correos enviados',
+				get label() {
+					return t('Correos enviados', 'Sent emails');
+				},
 				permission: 'notifications.manage'
 			}
 		]
 	},
 	{
-		title: 'Seguridad',
+		get title() {
+			return t('Seguridad', 'Security');
+		},
 		items: [
 			{
 				href: resolve('admin/usuarios'),
 				match: '/admin/usuarios',
-				label: 'Usuarios',
+				get label() {
+					return t('Usuarios', 'Users');
+				},
 				permission: 'users.read'
 			},
 			{
 				href: resolve('admin/roles'),
 				match: '/admin/roles',
-				label: 'Roles y permisos',
+				get label() {
+					return t('Roles y permisos', 'Roles and permissions');
+				},
 				permission: 'roles.read'
 			},
 			{
 				href: resolve('admin/auditoria'),
 				match: '/admin/auditoria',
-				label: 'Auditoría',
+				get label() {
+					return t('Auditoría', 'Audit log');
+				},
 				permission: 'audit.read'
 			}
 		]

@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t } from '#lib/i18n.ts';
 	import { resolve } from '$app/paths';
 	import type { StoreProduct } from '#lib/api/types.ts';
 	import Icon from '#lib/components/ui/Icon.svelte';
@@ -38,7 +39,7 @@
 		{#if product.promotion}
 			<span
 				class="absolute top-3 left-3 rounded-full bg-accent-700 px-2.5 py-1 text-[0.6875rem] font-semibold tracking-wide text-white uppercase"
-				>Oferta</span
+				>{t('Oferta', 'Sale')}</span
 			>
 		{/if}
 	</div>

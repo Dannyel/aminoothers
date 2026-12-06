@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t } from '#lib/i18n.ts';
 	import { enhance } from '$app/forms';
 	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
@@ -22,14 +23,14 @@
 
 	const facts = $derived(
 		[
-			['Marca', product.brand?.name ?? null],
-			['Presentación', product.presentation],
-			['Concentración', product.concentration],
-			['Ingrediente activo', product.activeIngredients.join(', ') || null],
-			['Fabricante', product.manufacturer],
-			['Registro sanitario', product.sanitaryRegistration],
-			['Condición de venta', SALE_CONDITION_LABELS[product.saleCondition]],
-			['Categoría', product.subcategory?.name ?? product.category.name]
+			[t('Marca', 'Brand'), product.brand?.name ?? null],
+			[t('Presentación', 'Presentation'), product.presentation],
+			[t('Concentración', 'Strength'), product.concentration],
+			[t('Ingrediente activo', 'Active ingredient'), product.activeIngredients.join(', ') || null],
+			[t('Fabricante', 'Manufacturer'), product.manufacturer],
+			[t('Registro sanitario', 'Health registration'), product.sanitaryRegistration],
+			[t('Condición de venta', 'Sale condition'), SALE_CONDITION_LABELS[product.saleCondition]],
+			[t('Categoría', 'Category'), product.subcategory?.name ?? product.category.name]
 		].filter((f): f is [string, string] => Boolean(f[1]))
 	);
 
@@ -58,7 +59,12 @@
 	{:else if product.shortDescription}
 		<p class="max-w-prose text-stone-700">{product.shortDescription}</p>
 	{:else}
-		<p class="text-stone-500">Este producto aún no tiene una descripción.</p>
+		<p class="text-stone-500">
+			{t(
+				'Este producto aún no tiene una descripción.',
+				'This product does not have a description yet.'
+			)}
+		</p>
 	{/if}
 {/snippet}
 
@@ -74,17 +80,19 @@
 {#snippet careTab()}
 	<div class="flex max-w-prose flex-col gap-3 text-stone-700">
 		<p>
-			Producto destinado a investigación de laboratorio. Consérvelo según la ficha (los
-			liofilizados, refrigerados y protegidos de la luz) y manipúlelo con el equipo adecuado.
+			{t(
+				'Producto destinado a investigación de laboratorio. Consérvelo según la ficha (los liofilizados, refrigerados y protegidos de la luz) y manipúlelo con el equipo adecuado.',
+				'For laboratory research use only. Store it as stated on the data sheet (lyophilized products refrigerated and protected from light) and handle it with the appropriate equipment.'
+			)}
 		</p>
 		<p class="text-sm text-stone-500">{data.info.regulatoryNotice}</p>
 	</div>
 {/snippet}
 
 <div class="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-10">
-	<nav class="mb-8 text-sm text-stone-500" aria-label="Ruta">
+	<nav class="mb-8 text-sm text-stone-500" aria-label={t('Ruta', 'Breadcrumb')}>
 		<ol class="flex flex-wrap items-center gap-1.5">
-			<li><a href={catalogPath} class="hover:text-stone-950">Productos</a></li>
+			<li><a href={catalogPath} class="hover:text-stone-950">{t('Productos', 'Products')}</a></li>
 			<li aria-hidden="true">/</li>
 			<li>
 				<a href="{catalogPath}?categoria={product.category.slug}" class="hover:text-stone-950"
@@ -110,7 +118,7 @@
 			{#if product.images.length > 1}
 				<div
 					class="flex gap-2.5 overflow-x-auto sm:flex-col sm:overflow-visible"
-					aria-label="Imágenes del producto"
+					aria-label={t('Imágenes del producto', 'Product images')}
 					role="toolbar"
 					tabindex="-1"
 					aria-orientation="vertical"
@@ -121,7 +129,10 @@
 							<button
 								type="button"
 								onclick={() => (selected = i)}
-								aria-label="Ver imagen {i + 1} de {product.images.length}"
+								aria-label={t(
+									`Ver imagen ${i + 1} de ${product.images.length}`,
+									`View image ${i + 1} of ${product.images.length}`
+								)}
 								aria-pressed={i === selected}
 								tabindex={i === selected ? 0 : -1}
 								class="block size-18 overflow-hidden rounded-xl bg-sunken ring-offset-2 ring-offset-canvas transition duration-200 sm:size-20 {i ===
@@ -154,13 +165,13 @@
 				{:else}
 					<span class="flex flex-col items-center gap-2 text-stone-400">
 						<Icon name="image" class="size-10" strokeWidth={1.25} />
-						<span class="text-sm">Sin imagen</span>
+						<span class="text-sm">{t('Sin imagen', 'No image')}</span>
 					</span>
 				{/if}
 				{#if product.promotion}
 					<span
 						class="absolute top-5 left-5 rounded-full bg-accent-700 px-3 py-1 text-xs font-semibold tracking-wide text-white uppercase"
-						>Oferta</span
+						>{t('Oferta', 'Sale')}</span
 					>
 				{/if}
 			</div>
@@ -184,14 +195,15 @@
 
 			<div class="mt-6 flex flex-col gap-2">
 				<Price price={product.price} promotion={product.promotion} size="lg" />
-				<p class="text-xs text-stone-500">IVA incluido</p>
+				<p class="text-xs text-stone-500">{t('IVA incluido', 'VAT included')}</p>
 			</div>
 			{#if product.promotion}
 				<p class="mt-3 flex items-start gap-2 text-sm text-accent-800">
 					<Icon name="tag" class="mt-0.5 size-4" />
 					<span
-						>{product.promotion.name}: ahorre {formatMoney(product.promotion.discount)} · válido hasta
-						el {formatDateTime(product.promotion.endsAt)}</span
+						>{product.promotion.name}: {t('ahorre', 'save')}
+						{formatMoney(product.promotion.discount)} · {t('válido hasta el', 'valid until')}
+						{formatDateTime(product.promotion.endsAt)}</span
 					>
 				</p>
 			{/if}
@@ -212,7 +224,10 @@
 				{#if product.availability === 'PHARMACY_ONLY'}
 					<Alert
 						variant="info"
-						messages="Este producto no está disponible para compra en línea. Comuníquese con la tienda para más información."
+						messages={t(
+							'Este producto no está disponible para compra en línea. Comuníquese con la tienda para más información.',
+							'This product is not available for online purchase. Contact the store for more information.'
+						)}
 					/>
 				{:else if product.maxQuantity > 0}
 					<form
@@ -231,45 +246,62 @@
 						<input type="hidden" name="redirectTo" value={page.url.pathname} />
 						<QuantityStepper name="quantity" max={product.maxQuantity} bind:value={quantity} />
 						<Button type="submit" size="lg" class="flex-1" loading={submitting}>
-							<Icon name="bag" class="size-4.5" /> Agregar al carrito
+							<Icon name="bag" class="size-4.5" />
+							{t('Agregar al carrito', 'Add to cart')}
 						</Button>
 					</form>
 					{#if product.availability === 'LOW_STOCK'}
 						<p class="mt-3 text-sm text-accent-800">
-							Quedan pocas unidades: puede agregar hasta {product.maxQuantity}.
+							{t(
+								'Quedan pocas unidades: puede agregar hasta',
+								'Only a few left: you can add up to'
+							)}
+							{product.maxQuantity}.
 						</p>
 					{/if}
 				{:else if product.availability === 'OUT_OF_STOCK'}
 					<p class="rounded-2xl bg-sunken px-5 py-4 text-sm text-stone-700">
-						Producto agotado por el momento. Vuelva pronto.
+						{t(
+							'Producto agotado por el momento. Vuelva pronto.',
+							'Out of stock for now. Check back soon.'
+						)}
 					</p>
 				{:else}
 					<p class="rounded-2xl bg-sunken px-5 py-4 text-sm text-stone-700">
-						Este producto no está disponible para la venta en línea.
+						{t(
+							'Este producto no está disponible para la venta en línea.',
+							'This product is not available for sale online.'
+						)}
 					</p>
 				{/if}
 
 				<ul class="mt-8 flex flex-col gap-3 text-sm text-stone-600">
 					<li class="flex items-center gap-3">
-						<Icon name="truck" class="size-4.5 text-stone-900" strokeWidth={1.5} /> Entrega a domicilio
-						con número de guía
+						<Icon name="truck" class="size-4.5 text-stone-900" strokeWidth={1.5} />
+						{t('Entrega a domicilio con número de guía', 'Home delivery with tracking number')}
 					</li>
 					<li class="flex items-center gap-3">
-						<Icon name="banknote" class="size-4.5 text-stone-900" strokeWidth={1.5} /> Pague por transferencia
-						o en efectivo al recibir
+						<Icon name="banknote" class="size-4.5 text-stone-900" strokeWidth={1.5} />
+						{t(
+							'Pague por transferencia o en efectivo al recibir',
+							'Pay by bank transfer or cash on delivery'
+						)}
 					</li>
 				</ul>
 			</div>
 		</div>
 	</div>
 
-	<section class="mt-20 max-w-4xl" aria-label="Información del producto">
+	<section
+		class="mt-20 max-w-4xl"
+		aria-label={t('Información del producto', 'Product information')}
+	>
 		<Tabs
 			id="product-info"
 			tabs={[
-				{ key: 'descripcion', label: 'Descripción', content: descriptionTab },
-				{ key: 'detalles', label: 'Detalles', content: detailsTab },
-				{ key: 'uso', label: 'Uso y conservación', content: careTab }
+				{ key: 'descripcion', label: t('Descripción', 'Description'), content: descriptionTab },
+				{ key: 'detalles', label: t('Detalles', 'Details'), content: detailsTab },
+				{ key: 'uso', label: t('Uso y conservación', 'Use and storage'), content: careTab }
 			]}
 		/>
 	</section>

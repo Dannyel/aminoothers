@@ -3,6 +3,7 @@ import type { Category } from '#lib/api/types.ts';
 import { ADMIN_LOGIN, requirePermission } from '#lib/server/admin.ts';
 import { failFromApi, loadError, optionalText, text } from '#lib/server/forms.ts';
 import type { Actions, PageServerLoad } from './$types';
+import { t } from '#lib/i18n.ts';
 
 export const load: PageServerLoad = async ({ locals, params }) => {
 	requirePermission(locals, 'catalog.read');
@@ -33,7 +34,7 @@ export const actions: Actions = {
 					isActive: data.get('isActive') === 'on'
 				}
 			});
-			return { success: 'Categoría actualizada.' };
+			return { success: t('Categoría actualizada.', 'Category updated.') };
 		} catch (err) {
 			return failFromApi(err, undefined, opts);
 		}
@@ -42,7 +43,7 @@ export const actions: Actions = {
 	image: async ({ request, locals, params }) => {
 		const file = (await request.formData()).get('file');
 		if (!(file instanceof File) || file.size === 0) {
-			return fail(400, { messages: ['Seleccione una imagen.'] });
+			return fail(400, { messages: [t('Seleccione una imagen.', 'Select an image.')] });
 		}
 		const body = new FormData();
 		body.append('file', file, file.name);
@@ -51,7 +52,7 @@ export const actions: Actions = {
 				method: 'PUT',
 				body
 			});
-			return { success: 'Imagen actualizada.' };
+			return { success: t('Imagen actualizada.', 'Image updated.') };
 		} catch (err) {
 			return failFromApi(err, undefined, opts);
 		}
@@ -62,7 +63,7 @@ export const actions: Actions = {
 			await locals.api.request(`/admin/categories/${encodeURIComponent(params.id)}/image`, {
 				method: 'DELETE'
 			});
-			return { success: 'Imagen eliminada.' };
+			return { success: t('Imagen eliminada.', 'Image deleted.') };
 		} catch (err) {
 			return failFromApi(err, undefined, opts);
 		}
@@ -86,7 +87,7 @@ export const actions: Actions = {
 				method: 'POST',
 				body: { name }
 			});
-			return { success: `Se agregó «${name}».` };
+			return { success: t(`Se agregó «${name}».`, `“${name}” added.`) };
 		} catch (err) {
 			return failFromApi(err, undefined, opts);
 		}
@@ -102,7 +103,7 @@ export const actions: Actions = {
 				method: 'PATCH',
 				body
 			});
-			return { success: 'Subcategoría actualizada.' };
+			return { success: t('Subcategoría actualizada.', 'Subcategory updated.') };
 		} catch (err) {
 			return failFromApi(err, undefined, opts);
 		}
@@ -114,7 +115,7 @@ export const actions: Actions = {
 			await locals.api.request(`/admin/subcategories/${encodeURIComponent(id)}`, {
 				method: 'DELETE'
 			});
-			return { success: 'Subcategoría eliminada.' };
+			return { success: t('Subcategoría eliminada.', 'Subcategory deleted.') };
 		} catch (err) {
 			return failFromApi(err, undefined, opts);
 		}

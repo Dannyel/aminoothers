@@ -3,6 +3,7 @@ import type { StoreSettings } from '#lib/api/types.ts';
 import { ADMIN_LOGIN, requirePermission } from '#lib/server/admin.ts';
 import { failFromApi, loadError, text } from '#lib/server/forms.ts';
 import type { Actions, PageServerLoad } from './$types';
+import { t } from '#lib/i18n.ts';
 
 export const load: PageServerLoad = async ({ locals }) => {
 	requirePermission(locals, 'settings.manage');
@@ -45,7 +46,7 @@ export const actions: Actions = {
 		if (typeof body.taxId === 'string') body.taxId = body.taxId.replace(/[\s-]/g, '').toUpperCase();
 		try {
 			await locals.api.request('/admin/settings/store', { method: 'PATCH', body });
-			return { success: 'Configuración guardada.' };
+			return { success: t('Configuración guardada.', 'Settings saved.') };
 		} catch (err) {
 			return failFromApi(err, undefined, opts);
 		}
@@ -54,13 +55,13 @@ export const actions: Actions = {
 	logo: async ({ request, locals }) => {
 		const file = (await request.formData()).get('file');
 		if (!(file instanceof File) || file.size === 0) {
-			return fail(400, { messages: ['Seleccione una imagen.'] });
+			return fail(400, { messages: [t('Seleccione una imagen.', 'Select an image.')] });
 		}
 		const body = new FormData();
 		body.append('file', file, file.name);
 		try {
 			await locals.api.request('/admin/settings/store/logo', { method: 'PUT', body });
-			return { success: 'Logotipo actualizado.' };
+			return { success: t('Logotipo actualizado.', 'Logo updated.') };
 		} catch (err) {
 			return failFromApi(err, undefined, opts);
 		}
@@ -69,7 +70,7 @@ export const actions: Actions = {
 	removeLogo: async ({ locals }) => {
 		try {
 			await locals.api.request('/admin/settings/store/logo', { method: 'DELETE' });
-			return { success: 'Logotipo eliminado.' };
+			return { success: t('Logotipo eliminado.', 'Logo removed.') };
 		} catch (err) {
 			return failFromApi(err, undefined, opts);
 		}

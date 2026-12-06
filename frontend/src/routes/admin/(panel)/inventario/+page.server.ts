@@ -2,6 +2,7 @@ import type { InventoryAlerts, InventorySettings, ProductStockPage } from '#lib/
 import { ADMIN_LOGIN, requirePermission } from '#lib/server/admin.ts';
 import { failFromApi, loadError, text } from '#lib/server/forms.ts';
 import type { Actions, PageServerLoad } from './$types';
+import { t } from '#lib/i18n.ts';
 
 const ALERTS = ['low', 'expired', 'near', 'quarantine'];
 
@@ -37,7 +38,7 @@ export const actions: Actions = {
 					nearExpiryDays: Number(text(data, 'nearExpiryDays'))
 				}
 			});
-			return { success: 'Parámetros actualizados.' };
+			return { success: t('Parámetros actualizados.', 'Parameters updated.') };
 		} catch (err) {
 			return failFromApi(err, undefined, { loginPath: ADMIN_LOGIN });
 		}

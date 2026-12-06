@@ -1,12 +1,17 @@
 <script lang="ts">
+	import { t } from '#lib/i18n.ts';
 	import Icon from '#lib/components/ui/Icon.svelte';
 
 	/** Progreso de la compra: 0 = carrito, 1 = entrega y pago, 2 = confirmación. */
 	let { current }: { current: 0 | 1 | 2 } = $props();
-	const STEPS = ['Carrito', 'Entrega y pago', 'Confirmación'] as const;
+	const STEPS = $derived([
+		t('Carrito', 'Cart'),
+		t('Entrega y pago', 'Delivery and payment'),
+		t('Confirmación', 'Confirmation')
+	]);
 </script>
 
-<nav aria-label="Progreso de la compra" class="mb-10">
+<nav aria-label={t('Progreso de la compra', 'Checkout progress')} class="mb-10">
 	<ol class="flex items-center gap-2 text-sm sm:gap-3">
 		{#each STEPS as step, i (step)}
 			<li

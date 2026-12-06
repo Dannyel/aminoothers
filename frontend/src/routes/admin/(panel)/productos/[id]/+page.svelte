@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t } from '#lib/i18n.ts';
 	import { enhance } from '$app/forms';
 	import { resolve } from '$app/paths';
 	import ProductForm from '#lib/components/admin/ProductForm.svelte';
@@ -28,14 +29,18 @@
 	{#snippet actions()}
 		<a
 			href={resolve('admin/productos')}
-			class="rounded-lg px-3 py-2 text-sm text-stone-700 hover:bg-stone-200">← Volver</a
+			class="rounded-lg px-3 py-2 text-sm text-stone-700 hover:bg-stone-200"
+			>{t('← Volver', '← Back')}</a
 		>
 	{/snippet}
 </PageHeading>
 
 <div class="grid gap-6 lg:grid-cols-[1fr_320px]">
 	<div class="flex min-w-0 flex-col gap-4">
-		{#if data.created}<Alert variant="success" messages="Producto creado." />{/if}
+		{#if data.created}<Alert
+				variant="success"
+				messages={t('Producto creado.', 'Product created.')}
+			/>{/if}
 		<Alert variant="success" messages={form && 'success' in form ? form.success : undefined} />
 		<Alert variant="error" messages={form && 'messages' in form ? form.messages : undefined} />
 
@@ -43,17 +48,20 @@
 			options={data.options}
 			{product}
 			action="?/update"
-			submitLabel="Guardar cambios"
+			submitLabel={t('Guardar cambios', 'Save changes')}
 			disabled={!canManage}
 		/>
 
 		{#if canManage}
 			<form method="post" action="?/remove" use:enhance>
 				<ConfirmButton
-					message="¿Dar de baja «{product.name}»? Dejará de mostrarse; los pedidos existentes conservan sus datos."
-					confirmLabel="Dar de baja"
+					message={t(
+						`¿Dar de baja «${product.name}»? Dejará de mostrarse; los pedidos existentes conservan sus datos.`,
+						`Deactivate “${product.name}”? It will no longer be shown; existing orders keep their data.`
+					)}
+					confirmLabel={t('Dar de baja', 'Deactivate')}
 				>
-					Dar de baja el producto
+					{t('Dar de baja el producto', 'Deactivate product')}
 				</ConfirmButton>
 			</form>
 		{/if}
@@ -61,19 +69,23 @@
 
 	<aside class="flex flex-col gap-4">
 		<section class="card flex flex-col gap-3 p-5">
-			<h2 class="font-medium text-stone-900">Venta en línea</h2>
+			<h2 class="font-medium text-stone-900">{t('Venta en línea', 'Online sale')}</h2>
 			<div class="flex flex-wrap gap-1">
 				<Badge tone={product.onlineSale.enabled ? 'success' : 'neutral'}>
-					{product.onlineSale.enabled ? 'Habilitada' : 'No habilitada'}
+					{product.onlineSale.enabled
+						? t('Habilitada', 'Enabled')
+						: t('No habilitada', 'Not enabled')}
 				</Badge>
 				<Badge tone={product.saleCondition === 'OTC' ? 'info' : 'warning'}>
 					{SALE_CONDITION_LABELS[product.saleCondition]}
 				</Badge>
-				{#if !product.isActive}<Badge>Inactivo</Badge>{/if}
+				{#if !product.isActive}<Badge>{t('Inactivo', 'Inactive')}</Badge>{/if}
 			</div>
 			{#if product.onlineSale.enabled}
 				<p class="text-sm text-stone-600">
-					Aprobada por {product.onlineSale.approvedBy?.name ?? '—'} el
+					{t('Aprobada por', 'Approved by')}
+					{product.onlineSale.approvedBy?.name ?? '—'}
+					{t('el', 'on')}
 					{formatDateTime(product.onlineSale.approvedAt)}.
 				</p>
 			{/if}
@@ -81,31 +93,39 @@
 				{#if product.onlineSale.enabled}
 					<form method="post" action="?/onlineSale" use:enhance>
 						<input type="hidden" name="enabled" value="false" />
-						<Button type="submit" variant="secondary">Deshabilitar venta en línea</Button>
+						<Button type="submit" variant="secondary"
+							>{t('Deshabilitar venta en línea', 'Disable online sale')}</Button
+						>
 					</form>
 				{:else if product.saleCondition === 'OTC' && product.isActive}
 					<form method="post" action="?/onlineSale" use:enhance>
 						<input type="hidden" name="enabled" value="true" />
 						<ConfirmButton
 							variant="primary"
-							message="Confirme que verificó que la venta en línea de este producto es legal y cumple los requisitos aplicables (registro sanitario, condición de venta). Quedará registrado a su nombre."
-							confirmLabel="Habilitar"
+							message={t(
+								'Confirme que verificó que la venta en línea de este producto es legal y cumple los requisitos aplicables (registro sanitario, condición de venta). Quedará registrado a su nombre.',
+								'Confirm that you verified that selling this product online is legal and meets the applicable requirements (health registration, sale condition). It will be recorded under your name.'
+							)}
+							confirmLabel={t('Habilitar', 'Enable')}
 						>
-							Habilitar venta en línea
+							{t('Habilitar venta en línea', 'Enable online sale')}
 						</ConfirmButton>
 					</form>
 				{:else}
 					<p class="text-sm text-stone-600">
-						Solo los productos activos de venta libre pueden habilitarse en esta versión.
+						{t(
+							'Solo los productos activos de venta libre pueden habilitarse en esta versión.',
+							'Only active over-the-counter products can be enabled in this version.'
+						)}
 					</p>
 				{/if}
 			{/if}
 		</section>
 
 		<section class="card flex flex-col gap-3 p-5">
-			<h2 class="font-medium text-stone-900">Imágenes</h2>
+			<h2 class="font-medium text-stone-900">{t('Imágenes', 'Images')}</h2>
 			{#if product.images.length === 0}
-				<p class="text-sm text-stone-500">Sin imágenes.</p>
+				<p class="text-sm text-stone-500">{t('Sin imágenes.', 'No images.')}</p>
 			{:else}
 				<ul class="flex flex-col gap-3">
 					{#each product.images as image, index (image.id)}
@@ -116,36 +136,44 @@
 								class="size-20 rounded border border-stone-200 object-cover"
 							/>
 							<div class="flex flex-col gap-1 text-sm">
-								{#if image.isPrimary}<Badge tone="info">Principal</Badge>{/if}
+								{#if image.isPrimary}<Badge tone="info">{t('Principal', 'Primary')}</Badge>{/if}
 								{#if canManage}
 									<div class="flex flex-wrap gap-1">
 										{#if !image.isPrimary}
 											<form method="post" action="?/setPrimary" use:enhance>
 												<input type="hidden" name="imageId" value={image.id} />
-												<button class="text-brand-700 hover:underline">Hacer principal</button>
+												<button class="text-brand-700 hover:underline"
+													>{t('Hacer principal', 'Make primary')}</button
+												>
 											</form>
 										{/if}
 										{#if index > 0}
 											<form method="post" action="?/moveImage" use:enhance>
 												<input type="hidden" name="order" value={moved(index, -1)} />
-												<button class="text-stone-600 hover:underline" aria-label="Subir">↑</button>
+												<button
+													class="text-stone-600 hover:underline"
+													aria-label={t('Subir', 'Move up')}>↑</button
+												>
 											</form>
 										{/if}
 										{#if index < product.images.length - 1}
 											<form method="post" action="?/moveImage" use:enhance>
 												<input type="hidden" name="order" value={moved(index, 1)} />
-												<button class="text-stone-600 hover:underline" aria-label="Bajar">↓</button>
+												<button
+													class="text-stone-600 hover:underline"
+													aria-label={t('Bajar', 'Move down')}>↓</button
+												>
 											</form>
 										{/if}
 									</div>
 									<form method="post" action="?/removeImage" use:enhance>
 										<input type="hidden" name="imageId" value={image.id} />
 										<ConfirmButton
-											message="¿Eliminar esta imagen?"
-											confirmLabel="Eliminar"
+											message={t('¿Eliminar esta imagen?', 'Delete this image?')}
+											confirmLabel={t('Eliminar', 'Delete')}
 											variant="secondary"
 										>
-											Eliminar
+											{t('Eliminar', 'Delete')}
 										</ConfirmButton>
 									</form>
 								{/if}
@@ -172,11 +200,15 @@
 					<input
 						name="altText"
 						maxlength={200}
-						placeholder="Descripción de la imagen (opcional)"
+						placeholder={t('Descripción de la imagen (opcional)', 'Image description (optional)')}
 						class="rounded-lg border-stone-300 text-sm shadow-sm focus:border-brand-600 focus:ring-brand-600"
 					/>
-					<div><Button type="submit" variant="secondary">Subir imagen</Button></div>
-					<p class="text-xs text-stone-500">JPEG, PNG o WebP. Hasta 8 imágenes.</p>
+					<div>
+						<Button type="submit" variant="secondary">{t('Subir imagen', 'Upload image')}</Button>
+					</div>
+					<p class="text-xs text-stone-500">
+						{t('JPEG, PNG o WebP. Hasta 8 imágenes.', 'JPEG, PNG or WebP. Up to 8 images.')}
+					</p>
 				</form>
 			{/if}
 		</section>

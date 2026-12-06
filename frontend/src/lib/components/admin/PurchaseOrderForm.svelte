@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t } from '#lib/i18n.ts';
 	import { untrack } from 'svelte';
 	import { enhance } from '$app/forms';
 	import type { ProductOption, PurchaseOrderDetail, Supplier } from '#lib/api/types.ts';
@@ -55,41 +56,53 @@
 	<Alert variant="error" {messages} />
 	<div class="card grid gap-4 p-6 sm:grid-cols-2">
 		<SelectField
-			label="Proveedor"
+			label={t('Proveedor', 'Supplier')}
 			name="supplierId"
 			required
-			placeholder="Seleccione…"
+			placeholder={t('Seleccione…', 'Select…')}
 			options={suppliers.map((s) => ({ value: s.id, label: s.name }))}
 			value={order?.supplier.id ?? ''}
 		/>
 		<TextField
-			label="Fecha esperada"
+			label={t('Fecha esperada', 'Expected date')}
 			name="expectedDate"
 			type="date"
 			value={order?.expectedDate ?? ''}
 		/>
 		<div class="sm:col-span-2">
-			<TextField label="Notas" name="notes" maxlength={1000} value={order?.notes ?? ''} />
+			<TextField
+				label={t('Notas', 'Notes')}
+				name="notes"
+				maxlength={1000}
+				value={order?.notes ?? ''}
+			/>
 		</div>
 	</div>
 
 	<div class="card p-6">
-		<h2 class="mb-1 font-medium text-stone-900">Productos</h2>
+		<h2 class="mb-1 font-medium text-stone-900">{t('Productos', 'Products')}</h2>
 		<p class="mb-4 text-sm text-stone-600">
-			Costo unitario sin IVA; el impuesto se calcula con la tasa de cada producto.
+			{t(
+				'Costo unitario sin IVA; el impuesto se calcula con la tasa de cada producto.',
+				"Unit cost excluding VAT; tax is calculated with each product's rate."
+			)}
 		</p>
 		<div class="flex flex-col gap-3">
 			{#each rows as row, index (row.key)}
 				<div class="grid gap-2 sm:grid-cols-[1fr_8rem_9rem_auto] sm:items-end">
 					<label class="flex flex-col gap-1 text-sm">
-						<span class="font-medium text-stone-700 {index > 0 ? 'sm:sr-only' : ''}">Producto</span>
+						<span class="font-medium text-stone-700 {index > 0 ? 'sm:sr-only' : ''}"
+							>{t('Producto', 'Product')}</span
+						>
 						<select name="productId" required bind:value={row.productId} class={field}>
-							<option value="">Seleccione…</option>
+							<option value="">{t('Seleccione…', 'Select…')}</option>
 							{#each products as p (p.id)}<option value={p.id}>{p.name} · {p.sku}</option>{/each}
 						</select>
 					</label>
 					<label class="flex flex-col gap-1 text-sm">
-						<span class="font-medium text-stone-700 {index > 0 ? 'sm:sr-only' : ''}">Cantidad</span>
+						<span class="font-medium text-stone-700 {index > 0 ? 'sm:sr-only' : ''}"
+							>{t('Cantidad', 'Quantity')}</span
+						>
 						<input
 							name="quantity"
 							type="number"
@@ -101,7 +114,7 @@
 					</label>
 					<label class="flex flex-col gap-1 text-sm">
 						<span class="font-medium text-stone-700 {index > 0 ? 'sm:sr-only' : ''}"
-							>Costo unit. (Q)</span
+							>{t('Costo unit. (Q)', 'Unit cost (Q)')}</span
 						>
 						<input
 							name="unitCost"
@@ -115,7 +128,8 @@
 						type="button"
 						variant="ghost"
 						disabled={rows.length === 1}
-						onclick={() => (rows = rows.filter((r) => r.key !== row.key))}>Quitar</Button
+						onclick={() => (rows = rows.filter((r) => r.key !== row.key))}
+						>{t('Quitar', 'Remove')}</Button
 					>
 				</div>
 			{/each}
@@ -124,7 +138,7 @@
 			type="button"
 			class="mt-3 text-sm text-brand-700 hover:underline"
 			onclick={() => rows.push({ key: nextKey++, productId: '', quantity: '', unitCost: '' })}
-			>+ Agregar producto</button
+			>{t('+ Agregar producto', '+ Add product')}</button
 		>
 	</div>
 

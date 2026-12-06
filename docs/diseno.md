@@ -67,6 +67,8 @@ La escala `stone` de Tailwind se redefine en `src/routes/layout.css` como neutro
 | Insignias y alertas | `ui/Badge.svelte`, `ui/Alert.svelte`, `store/AvailabilityBadge.svelte` |
 | Tarjeta de producto y su silueta | `store/ProductCard.svelte`, `store/ProductCardSkeleton.svelte` |
 | Progreso de compra | `store/CheckoutSteps.svelte` |
+| Verificación de investigador | `store/ResearcherGate.svelte`: aviso de entrada a la tienda (no al panel) con dos declaraciones obligatorias: 21 años o más e investigador calificado. Se muestra en el servidor mientras falta la cookie `researcher_verified`, y la página queda `inert` detrás. Al confirmar, `POST /verificacion-investigador` guarda la cookie un año, solo si se marcaron las dos declaraciones. «Aviso completo» despliega el aviso regulatorio de Configuración |
+| Selector de idioma | `ui/LanguageSwitcher.svelte`: EN \| ES, arriba a la derecha (tienda, panel y acceso al panel); `inverse` para fondos oscuros. Textos con `t()` de `lib/i18n.ts` ([ADR-011](decisiones/ADR-011-idiomas.md)) |
 | Identidad | `store/BrandMark.svelte` (logotipo subido en Configuración o, si no hay, el de la marca) |
 | Íconos | `ui/Icon.svelte`: trazos de Lucide (licencia ISC), sin emojis |
 

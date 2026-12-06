@@ -3,6 +3,7 @@ import { ADMIN_LOGIN, requirePermission } from '#lib/server/admin.ts';
 import { failFromApi, loadError } from '#lib/server/forms.ts';
 import { courierFromForm } from '#lib/server/settings-forms.ts';
 import type { Actions, PageServerLoad } from './$types';
+import { t } from '#lib/i18n.ts';
 
 export const load: PageServerLoad = async ({ locals }) => {
 	requirePermission(locals, 'settings.manage');
@@ -18,7 +19,7 @@ export const actions: Actions = {
 		const body = courierFromForm(await request.formData());
 		try {
 			await locals.api.request('/admin/couriers', { method: 'POST', body });
-			return { success: 'Registro agregado.' };
+			return { success: t('Registro agregado.', 'Record added.') };
 		} catch (err) {
 			return failFromApi(err, undefined, { loginPath: ADMIN_LOGIN });
 		}

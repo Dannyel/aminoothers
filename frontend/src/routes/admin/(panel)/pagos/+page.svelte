@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t } from '#lib/i18n.ts';
 	import { resolve } from '$app/paths';
 	import PageHeading from '#lib/components/PageHeading.svelte';
 	import EmptyState from '#lib/components/ui/EmptyState.svelte';
@@ -18,13 +19,16 @@
 </script>
 
 <PageHeading
-	title="Pagos"
-	description="Las transferencias se verifican manualmente contra el estado de cuenta antes de confirmar el pedido."
+	title={t('Pagos', 'Payments')}
+	description={t(
+		'Las transferencias se verifican manualmente contra el estado de cuenta antes de confirmar el pedido.',
+		'Transfers are checked manually against the bank statement before confirming the order.'
+	)}
 />
 
 <form method="get" class="mb-4 flex items-end gap-2">
 	<label class="flex flex-col gap-1 text-sm">
-		<span class="font-medium text-stone-700">Estado</span>
+		<span class="font-medium text-stone-700">{t('Estado', 'Status')}</span>
 		<select
 			name="status"
 			value={data.status}
@@ -37,12 +41,14 @@
 		</select>
 	</label>
 	<noscript
-		><button class="rounded-lg border border-stone-300 px-3 py-2 text-sm">Filtrar</button></noscript
+		><button class="rounded-lg border border-stone-300 px-3 py-2 text-sm"
+			>{t('Filtrar', 'Filter')}</button
+		></noscript
 	>
 </form>
 
 {#if data.payments.items.length === 0}
-	<EmptyState title="No hay pagos en este estado" />
+	<EmptyState title={t('No hay pagos en este estado', 'No payments in this status')} />
 {:else}
 	<div class="card overflow-x-auto">
 		<table class="min-w-full divide-y divide-stone-200 text-sm">
@@ -50,11 +56,11 @@
 				class="bg-stone-50 text-left text-xs font-medium tracking-wide text-stone-500 uppercase"
 			>
 				<tr>
-					<th class="px-4 py-3">Pedido</th>
-					<th class="px-4 py-3">Cliente</th>
-					<th class="px-4 py-3">Método</th>
-					<th class="px-4 py-3">Datos</th>
-					<th class="px-4 py-3 text-right">Monto</th>
+					<th class="px-4 py-3">{t('Pedido', 'Order')}</th>
+					<th class="px-4 py-3">{t('Cliente', 'Customer')}</th>
+					<th class="px-4 py-3">{t('Método', 'Method')}</th>
+					<th class="px-4 py-3">{t('Datos', 'Details')}</th>
+					<th class="px-4 py-3 text-right">{t('Monto', 'Amount')}</th>
 				</tr>
 			</thead>
 			<tbody class="divide-y divide-stone-100">
@@ -71,8 +77,12 @@
 						<td class="px-4 py-3">{PAYMENT_METHOD_LABELS[p.method]}</td>
 						<td class="px-4 py-3">
 							{#if p.bankAccount}
-								{p.bankAccount.bankName} · ref. {p.bankReference} · {formatDate(p.transferDate)}
-								<p class="text-xs text-stone-500">Enviado {formatDateTime(p.submittedAt)}</p>
+								{p.bankAccount.bankName} · {t('ref.', 'ref.')}
+								{p.bankReference} · {formatDate(p.transferDate)}
+								<p class="text-xs text-stone-500">
+									{t('Enviado', 'Submitted')}
+									{formatDateTime(p.submittedAt)}
+								</p>
 							{:else}—{/if}
 						</td>
 						<td class="px-4 py-3 text-right font-semibold">{formatMoney(p.amount)}</td>

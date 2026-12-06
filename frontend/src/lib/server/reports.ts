@@ -4,6 +4,7 @@ import type {
 	SalesReport,
 	TopProductsReport
 } from '#lib/api/types.ts';
+import { t } from '#lib/i18n.ts';
 
 export const REPORT_VIEWS = ['ventas', 'productos', 'categorias', 'inventario'] as const;
 export type ReportView = (typeof REPORT_VIEWS)[number];
@@ -82,12 +83,21 @@ export function toCsv(rows: Array<Array<string | number | null>>): string {
 	return '﻿' + rows.map((r) => r.map(csvCell).join(',')).join('\r\n') + '\r\n';
 }
 
-/** Filas del CSV de cada reporte, con encabezados en español. */
+/** Filas del CSV de cada reporte, con encabezados en el idioma de la interfaz. */
 export function reportCsv(data: ReportData): string {
 	switch (data.view) {
 		case 'ventas':
 			return toCsv([
-				['Fecha', 'Pedidos', 'Unidades', 'Subtotal', 'Descuentos', 'Envío', 'IVA', 'Total'],
+				[
+					t('Fecha', 'Date'),
+					t('Pedidos', 'Orders'),
+					t('Unidades', 'Units'),
+					'Subtotal',
+					t('Descuentos', 'Discounts'),
+					t('Envío', 'Shipping'),
+					t('IVA', 'VAT'),
+					'Total'
+				],
 				...data.report.days.map((d) => [
 					d.date,
 					d.orders,
@@ -111,17 +121,34 @@ export function reportCsv(data: ReportData): string {
 			]);
 		case 'productos':
 			return toCsv([
-				['SKU', 'Producto', 'Unidades', 'Descuentos', 'Total vendido'],
+				[
+					'SKU',
+					t('Producto', 'Product'),
+					t('Unidades', 'Units'),
+					t('Descuentos', 'Discounts'),
+					t('Total vendido', 'Total sold')
+				],
 				...data.report.rows.map((r) => [r.sku, r.name, r.units, r.discount, r.revenue])
 			]);
 		case 'categorias':
 			return toCsv([
-				['Categoría', 'Unidades', 'Total vendido', '% del total'],
+				[
+					t('Categoría', 'Category'),
+					t('Unidades', 'Units'),
+					t('Total vendido', 'Total sold'),
+					t('% del total', '% of total')
+				],
 				...data.report.rows.map((r) => [r.name, r.units, r.revenue, r.share])
 			]);
 		case 'inventario':
 			return toCsv([
-				['SKU', 'Producto', 'Unidades', 'No vendibles', 'Valor al costo'],
+				[
+					'SKU',
+					t('Producto', 'Product'),
+					t('Unidades', 'Units'),
+					t('No vendibles', 'Unsellable'),
+					t('Valor al costo', 'Value at cost')
+				],
 				...data.report.rows.map((r) => [r.sku, r.name, r.units, r.unsellableUnits, r.value]),
 				['', 'Total', data.report.totalUnits, null, data.report.totalValue]
 			]);

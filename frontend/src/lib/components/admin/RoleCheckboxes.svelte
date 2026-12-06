@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t } from '#lib/i18n.ts';
 	import type { RoleSummary } from '#lib/api/types.ts';
 
 	let {
@@ -9,7 +10,7 @@
 </script>
 
 <fieldset class="flex flex-col gap-2" {disabled}>
-	<legend class="mb-1 text-sm font-medium text-stone-700">Roles</legend>
+	<legend class="mb-1 text-sm font-medium text-stone-700">{t('Roles', 'Roles')}</legend>
 	{#each roles as role (role.id)}
 		<label class="flex items-center gap-2 text-sm text-stone-700">
 			<input

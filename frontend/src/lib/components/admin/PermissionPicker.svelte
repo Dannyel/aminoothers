@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t } from '#lib/i18n.ts';
 	import type { Permission } from '#lib/api/types.ts';
 	import { PERMISSION_MODULE_LABELS } from '#lib/utils/labels.ts';
 
@@ -14,7 +15,7 @@
 </script>
 
 <fieldset class="flex flex-col gap-4" {disabled}>
-	<legend class="mb-1 text-sm font-medium text-stone-700">Permisos</legend>
+	<legend class="mb-1 text-sm font-medium text-stone-700">{t('Permisos', 'Permissions')}</legend>
 	{#each groups as [module, items] (module)}
 		<div>
 			<p class="text-sm font-medium text-stone-800">{PERMISSION_MODULE_LABELS[module] ?? module}</p>

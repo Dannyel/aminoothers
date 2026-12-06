@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t } from '#lib/i18n.ts';
 	import { enhance } from '$app/forms';
 	import { resolve } from '$app/paths';
 	import LotActions from '#lib/components/admin/LotActions.svelte';
@@ -20,16 +21,20 @@
 	const values = $derived(form && 'values' in form ? form.values : undefined);
 </script>
 
-<PageHeading title={product.name} description="{product.sku} · lotes y existencias">
+<PageHeading
+	title={product.name}
+	description="{product.sku} · {t('lotes y existencias', 'lots and stock')}"
+>
 	{#snippet actions()}
 		<a
 			href={resolve(`admin/movimientos?productId=${product.id}`)}
 			class="rounded-lg border border-stone-300 bg-white px-3 py-2 text-sm hover:bg-stone-50"
-			>Ver movimientos</a
+			>{t('Ver movimientos', 'View movements')}</a
 		>
 		<a
 			href={resolve('admin/inventario')}
-			class="rounded-lg px-3 py-2 text-sm text-stone-700 hover:bg-stone-200">← Volver</a
+			class="rounded-lg px-3 py-2 text-sm text-stone-700 hover:bg-stone-200"
+			>{t('← Volver', '← Back')}</a
 		>
 	{/snippet}
 </PageHeading>
@@ -39,19 +44,26 @@
 	<Alert variant="error" messages={form && 'messages' in form ? form.messages : undefined} />
 
 	<div class="flex items-center justify-between">
-		<h2 class="font-medium text-stone-900">Lotes (orden de salida FEFO)</h2>
+		<h2 class="font-medium text-stone-900">
+			{t('Lotes (orden de salida FEFO)', 'Lots (FEFO dispatch order)')}
+		</h2>
 		<a
 			href={data.withStock
 				? resolve(`admin/inventario/${product.id}?todos`)
 				: resolve(`admin/inventario/${product.id}`)}
 			class="text-sm text-brand-700 hover:underline"
-			>{data.withStock ? 'Ver también lotes agotados' : 'Ver solo lotes con existencia'}</a
+			>{data.withStock
+				? t('Ver también lotes agotados', 'Also show depleted lots')
+				: t('Ver solo lotes con existencia', 'Show only lots with stock')}</a
 		>
 	</div>
 
 	{#if data.lots.items.length === 0}
-		<EmptyState title="No hay lotes con existencia">
-			Registre la existencia inicial o reciba una orden de compra.
+		<EmptyState title={t('No hay lotes con existencia', 'No lots with stock')}>
+			{t(
+				'Registre la existencia inicial o reciba una orden de compra.',
+				'Record the initial stock or receive a purchase order.'
+			)}
 		</EmptyState>
 	{:else}
 		<ul class="flex flex-col gap-3">
@@ -60,25 +72,29 @@
 					<div class="flex flex-wrap items-start justify-between gap-3">
 						<div>
 							<p class="font-medium text-stone-900">
-								Lote {lot.lotNumber}
+								{t('Lote', 'Lot')}
+								{lot.lotNumber}
 								<LotStatusBadges {lot} />
 							</p>
 							<p class="text-sm text-stone-600">
-								Vence: {formatDate(lot.expirationDate)} · Costo promedio: Q{lot.avgUnitCost}
+								{t('Vence', 'Expires')}: {formatDate(lot.expirationDate)} · {t(
+									'Costo promedio',
+									'Average cost'
+								)}: Q{lot.avgUnitCost}
 								{#if lot.statusReason}· {lot.statusReason}{/if}
 							</p>
 						</div>
 						<dl class="grid grid-cols-3 gap-4 text-center text-sm">
 							<div>
-								<dt class="text-stone-500">Física</dt>
+								<dt class="text-stone-500">{t('Física', 'Physical')}</dt>
 								<dd class="font-semibold">{lot.qtyOnHand}</dd>
 							</div>
 							<div>
-								<dt class="text-stone-500">Reservada</dt>
+								<dt class="text-stone-500">{t('Reservada', 'Reserved')}</dt>
 								<dd class="font-semibold">{lot.qtyReserved}</dd>
 							</div>
 							<div>
-								<dt class="text-stone-500">Disponible</dt>
+								<dt class="text-stone-500">{t('Disponible', 'Available')}</dt>
 								<dd class="font-semibold text-brand-800">{lot.qtyAvailable}</dd>
 							</div>
 						</dl>
@@ -96,7 +112,10 @@
 	{#if canAdjust}
 		<details class="card p-4" open={Boolean(values)}>
 			<summary class="cursor-pointer text-sm font-medium text-stone-800">
-				Registrar existencia inicial o ingreso fuera de compra
+				{t(
+					'Registrar existencia inicial o ingreso fuera de compra',
+					'Record initial stock or a receipt outside a purchase'
+				)}
 			</summary>
 			<form
 				method="post"
@@ -107,30 +126,33 @@
 						update({ reset: false })}
 			>
 				<TextField
-					label="Número de lote"
+					label={t('Número de lote', 'Lot number')}
 					name="lotNumber"
 					required
 					maxlength={50}
 					value={values?.lotNumber ?? ''}
 				/>
 				<TextField
-					label="Vencimiento"
+					label={t('Vencimiento', 'Expiry')}
 					name="expirationDate"
 					type="date"
 					required={isMedicine}
 					value={values?.expirationDate ?? ''}
 					hint={isMedicine
-						? 'Obligatorio para productos con principio activo.'
-						: 'Déjelo vacío si no vence.'}
+						? t(
+								'Obligatorio para productos con principio activo.',
+								'Required for products with an active ingredient.'
+							)
+						: t('Déjelo vacío si no vence.', "Leave it empty if it doesn't expire.")}
 				/>
 				<TextField
-					label="Fabricación"
+					label={t('Fabricación', 'Manufactured')}
 					name="manufacturingDate"
 					type="date"
 					value={values?.manufacturingDate ?? ''}
 				/>
 				<TextField
-					label="Cantidad"
+					label={t('Cantidad', 'Quantity')}
 					name="quantity"
 					type="number"
 					min={1}
@@ -138,14 +160,14 @@
 					value={values ? String(values.quantity) : ''}
 				/>
 				<TextField
-					label="Costo unitario (Q, sin IVA)"
+					label={t('Costo unitario (Q, sin IVA)', 'Unit cost (Q, excl. VAT)')}
 					name="unitCost"
 					inputmode="decimal"
 					required
 					value={values?.unitCost ?? ''}
 				/>
 				<SelectField
-					label="Estado inicial"
+					label={t('Estado inicial', 'Initial status')}
 					name="status"
 					options={[
 						{ value: 'AVAILABLE', label: 'Disponible' },
@@ -155,13 +177,13 @@
 				/>
 				<div class="sm:col-span-3">
 					<TextField
-						label="Observaciones"
+						label={t('Observaciones', 'Remarks')}
 						name="notes"
 						maxlength={500}
 						value={values?.notes ?? ''}
 					/>
 				</div>
-				<div><Button type="submit">Registrar lote</Button></div>
+				<div><Button type="submit">{t('Registrar lote', 'Record lot')}</Button></div>
 			</form>
 		</details>
 	{/if}

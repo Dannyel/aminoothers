@@ -9,6 +9,7 @@ import type {
 } from '#lib/api/types.ts';
 import { failFromApi, loadError, optionalText, text } from '#lib/server/forms.ts';
 import type { Actions, PageServerLoad } from './$types';
+import { t } from '#lib/i18n.ts';
 
 const LOGIN = `/login?redirectTo=${encodeURIComponent('/checkout')}`;
 const PAYMENT_METHODS: PaymentMethod[] = ['BANK_TRANSFER', 'CASH_ON_DELIVERY'];
@@ -56,7 +57,10 @@ export const actions: Actions = {
 			expectedTotal: text(data, 'expectedTotal')
 		};
 		if (!values.addressId) {
-			return fail(400, { messages: ['Elija la dirección de entrega.'], values });
+			return fail(400, {
+				messages: [t('Elija la dirección de entrega.', 'Choose a delivery address.')],
+				values
+			});
 		}
 		let order: OrderDetail;
 		try {

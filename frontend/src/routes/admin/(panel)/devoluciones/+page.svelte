@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t } from '#lib/i18n.ts';
 	import { resolve } from '$app/paths';
 	import PageHeading from '#lib/components/PageHeading.svelte';
 	import Badge from '#lib/components/ui/Badge.svelte';
@@ -18,32 +19,37 @@
 </script>
 
 <PageHeading
-	title="Devoluciones"
-	description="Las unidades devueltas solo vuelven al inventario tras la inspección del responsable técnico."
+	title={t('Devoluciones', 'Returns')}
+	description={t(
+		'Las unidades devueltas solo vuelven al inventario tras la inspección del responsable técnico.',
+		'Returned units only go back into inventory after inspection by the technical lead.'
+	)}
 />
 
 <form method="get" class="mb-4 flex items-end gap-2">
 	<label class="flex flex-col gap-1 text-sm">
-		<span class="font-medium text-stone-700">Estado</span>
+		<span class="font-medium text-stone-700">{t('Estado', 'Status')}</span>
 		<select
 			name="status"
 			value={data.status}
 			onchange={(e) => e.currentTarget.form?.requestSubmit()}
 			class="rounded-lg border-stone-300 text-sm shadow-sm focus:border-brand-600 focus:ring-brand-600"
 		>
-			<option value="">Todos</option>
+			<option value="">{t('Todos', 'All')}</option>
 			{#each data.statuses as s (s)}<option value={s}
 					>{RETURN_STATUS_LABELS[s as ReturnStatus]}</option
 				>{/each}
 		</select>
 	</label>
 	<noscript
-		><button class="rounded-lg border border-stone-300 px-3 py-2 text-sm">Filtrar</button></noscript
+		><button class="rounded-lg border border-stone-300 px-3 py-2 text-sm"
+			>{t('Filtrar', 'Filter')}</button
+		></noscript
 	>
 </form>
 
 {#if data.returns.items.length === 0}
-	<EmptyState title="No hay devoluciones" />
+	<EmptyState title={t('No hay devoluciones', 'No returns')} />
 {:else}
 	<div class="card overflow-x-auto">
 		<table class="min-w-full divide-y divide-stone-200 text-sm">
@@ -51,11 +57,11 @@
 				class="bg-stone-50 text-left text-xs font-medium tracking-wide text-stone-500 uppercase"
 			>
 				<tr>
-					<th class="px-4 py-3">Devolución</th>
-					<th class="px-4 py-3">Pedido</th>
-					<th class="px-4 py-3">Motivo</th>
-					<th class="px-4 py-3">Estado</th>
-					<th class="px-4 py-3 text-right">Importe</th>
+					<th class="px-4 py-3">{t('Devolución', 'Return')}</th>
+					<th class="px-4 py-3">{t('Pedido', 'Order')}</th>
+					<th class="px-4 py-3">{t('Motivo', 'Reason')}</th>
+					<th class="px-4 py-3">{t('Estado', 'Status')}</th>
+					<th class="px-4 py-3 text-right">{t('Importe', 'Amount')}</th>
 				</tr>
 			</thead>
 			<tbody class="divide-y divide-stone-100">

@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t } from '#lib/i18n.ts';
 	import { resolve } from '$app/paths';
 	import ProductCard from '#lib/components/store/ProductCard.svelte';
 	import Icon, { type IconName } from '#lib/components/ui/Icon.svelte';
@@ -16,39 +17,50 @@
 				: 'lg:grid-cols-2'
 	);
 
-	const benefits: ReadonlyArray<{ icon: IconName; title: string; text: string }> = [
+	const benefits: ReadonlyArray<{ icon: IconName; title: string; text: string }> = $derived([
 		{
 			icon: 'truck',
-			title: 'Entrega a domicilio',
-			text: 'Le compartimos la guía para que siga su pedido.'
+			title: t('Entrega a domicilio', 'Home delivery'),
+			text: t(
+				'Le compartimos la guía para que siga su pedido.',
+				'We share the tracking number so you can follow your order.'
+			)
 		},
 		{
 			icon: 'banknote',
-			title: 'Pago contra entrega',
-			text: 'Pague en efectivo cuando reciba su pedido.'
+			title: t('Pago contra entrega', 'Cash on delivery'),
+			text: t(
+				'Pague en efectivo cuando reciba su pedido.',
+				'Pay in cash when you receive your order.'
+			)
 		},
 		{
 			icon: 'refresh',
-			title: 'Transferencia bancaria',
-			text: 'Reservamos sus productos mientras paga.'
+			title: t('Transferencia bancaria', 'Bank transfer'),
+			text: t('Reservamos sus productos mientras paga.', 'We hold your items while you pay.')
 		},
 		{
 			icon: 'lock',
-			title: 'Compra protegida',
-			text: 'Precios confirmados antes de pagar y datos cifrados.'
+			title: t('Compra protegida', 'Secure checkout'),
+			text: t(
+				'Precios confirmados antes de pagar y datos cifrados.',
+				'Prices confirmed before you pay, and encrypted data.'
+			)
 		}
-	];
+	]);
 </script>
 
 <!-- Los enlaces a categorías se arman sobre catalogPath, resuelto con resolve(). -->
 <!-- eslint-disable svelte/no-navigation-without-resolve -->
 
 <svelte:head>
-	<title>{data.info.tradeName} · Péptidos de investigación</title>
+	<title>{data.info.tradeName} · {t('Péptidos de investigación', 'Research peptides')}</title>
 	<meta
 		name="description"
-		content="Péptidos de investigación en {data.info
-			.tradeName}. Entrega a domicilio y pago por transferencia o en efectivo al recibir."
+		content={t(
+			`Péptidos de investigación en ${data.info.tradeName}. Entrega a domicilio y pago por transferencia o en efectivo al recibir.`,
+			`Research peptides at ${data.info.tradeName}. Home delivery and payment by bank transfer or cash on delivery.`
+		)}
 	/>
 </svelte:head>
 
@@ -85,32 +97,40 @@
 			<h1
 				class="mt-5 text-[2.6rem] leading-[1.02] font-normal tracking-[-0.035em] text-white sm:text-6xl lg:text-[4.5rem]"
 			>
-				Péptidos de investigación, <span class="text-ice-200/80">con precisión de laboratorio.</span
+				{t('Péptidos de investigación,', 'Research peptides,')}
+				<span class="text-ice-200/80"
+					>{t('con precisión de laboratorio.', 'with laboratory precision.')}</span
 				>
 			</h1>
 			<p class="mt-6 max-w-md text-base text-stone-300 sm:text-lg">
-				Un catálogo enfocado en péptidos. Fichas claras, entrega a domicilio y pago por
-				transferencia o en efectivo al recibir.
+				{t(
+					'Un catálogo enfocado en péptidos. Fichas claras, entrega a domicilio y pago por transferencia o en efectivo al recibir.',
+					'A catalog focused on peptides. Clear product sheets, home delivery and payment by bank transfer or cash on delivery.'
+				)}
 			</p>
 			<div class="mt-9 flex flex-wrap gap-3">
 				<a href={catalogPath} class="btn btn-light min-h-12 px-7"
-					>Ver catálogo <Icon name="arrowRight" class="size-4" /></a
+					>{t('Ver catálogo', 'View catalog')} <Icon name="arrowRight" class="size-4" /></a
 				>
 				{#if data.offers.length > 0}
-					<a href="#ofertas" class="btn btn-ghost-light min-h-12 px-7">Ver ofertas</a>
+					<a href="#ofertas" class="btn btn-ghost-light min-h-12 px-7"
+						>{t('Ver ofertas', 'View offers')}</a
+					>
 				{:else}
-					<a href={resolve('categorias')} class="btn btn-ghost-light min-h-12 px-7">Categorías</a>
+					<a href={resolve('categorias')} class="btn btn-ghost-light min-h-12 px-7"
+						>{t('Categorías', 'Categories')}</a
+					>
 				{/if}
 			</div>
 			{#if data.total > 0}
 				<dl class="mt-12 flex gap-10 border-t border-white/15 pt-6">
 					<div>
-						<dt class="spec text-stone-400!">Productos</dt>
+						<dt class="spec text-stone-400!">{t('Productos', 'Products')}</dt>
 						<dd class="mt-1 font-display text-3xl font-light tabular-nums">{data.total}</dd>
 					</div>
 					{#if categories.length > 0}
 						<div>
-							<dt class="spec text-stone-400!">Líneas</dt>
+							<dt class="spec text-stone-400!">{t('Líneas', 'Lines')}</dt>
 							<dd class="mt-1 font-display text-3xl font-light tabular-nums">
 								{categories.length}
 							</dd>
@@ -135,7 +155,10 @@
 </section>
 
 <!-- Beneficios -->
-<section aria-label="Beneficios de comprar en línea" class="border-y border-stone-200 bg-white">
+<section
+	aria-label={t('Beneficios de comprar en línea', 'Benefits of shopping online')}
+	class="border-y border-stone-200 bg-white"
+>
 	<ul
 		class="mx-auto grid max-w-7xl grid-cols-1 divide-y divide-stone-200 px-4 sm:grid-cols-2 sm:divide-y-0 sm:px-6 lg:grid-cols-4 lg:divide-x"
 	>
@@ -157,9 +180,13 @@
 			<div class="mb-8 flex items-end justify-between gap-4">
 				<div>
 					<p class="eyebrow">Explore</p>
-					<h2 id="home-categories" class="mt-2 text-3xl sm:text-4xl">Comprar por categoría</h2>
+					<h2 id="home-categories" class="mt-2 text-3xl sm:text-4xl">
+						{t('Comprar por categoría', 'Shop by category')}
+					</h2>
 				</div>
-				<a href={resolve('categorias')} class="link hidden text-sm sm:inline">Ver todas</a>
+				<a href={resolve('categorias')} class="link hidden text-sm sm:inline"
+					>{t('Ver todas', 'View all')}</a
+				>
 			</div>
 			<ul class="grid grid-cols-2 gap-3 sm:gap-4 {categoryCols}">
 				{#each categories as category, i (category.id)}
@@ -193,7 +220,9 @@
 									: 'text-stone-500'}"
 							>
 								{category.productCount}
-								{category.productCount === 1 ? 'producto' : 'productos'}
+								{category.productCount === 1
+									? t('producto', 'product')
+									: t('productos', 'products')}
 								<Icon
 									name="arrowRight"
 									class="size-4 transition-transform duration-300 group-hover:translate-x-1"
@@ -209,14 +238,14 @@
 	<section aria-labelledby="home-latest">
 		<div class="mb-8 flex items-end justify-between gap-4">
 			<div>
-				<p class="eyebrow">Recién llegados</p>
-				<h2 id="home-latest" class="mt-2 text-3xl sm:text-4xl">Novedades</h2>
+				<p class="eyebrow">{t('Recién llegados', 'Just arrived')}</p>
+				<h2 id="home-latest" class="mt-2 text-3xl sm:text-4xl">{t('Novedades', "What's new")}</h2>
 			</div>
-			<a href="{catalogPath}?orden=newest" class="link text-sm">Ver todo</a>
+			<a href="{catalogPath}?orden=newest" class="link text-sm">{t('Ver todo', 'View all')}</a>
 		</div>
 		{#if data.latest.length === 0}
 			<p class="rounded-2xl bg-sunken px-6 py-16 text-center text-stone-600">
-				El catálogo estará disponible próximamente.
+				{t('El catálogo estará disponible próximamente.', 'The catalog will be available soon.')}
 			</p>
 		{:else}
 			<ul class="grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-6 lg:grid-cols-4">
@@ -234,7 +263,10 @@
 	>
 		<img
 			src="/brand/vials-trio.webp"
-			alt="Tres viales de péptidos liofilizados sobre fondo azul tinta"
+			alt={t(
+				'Tres viales de péptidos liofilizados sobre fondo azul tinta',
+				'Three vials of lyophilized peptides on an ink-blue background'
+			)}
 			loading="lazy"
 			width="2400"
 			height="1500"
@@ -242,25 +274,43 @@
 		/>
 		<div class="flex flex-col justify-center gap-8 p-8 sm:p-12 lg:p-16">
 			<div>
-				<p class="spec text-ice-200!">Cómo trabajamos</p>
-				<h2 id="home-story" class="mt-3 text-3xl text-white sm:text-4xl">Claridad en cada vial.</h2>
+				<p class="spec text-ice-200!">{t('Cómo trabajamos', 'How we work')}</p>
+				<h2 id="home-story" class="mt-3 text-3xl text-white sm:text-4xl">
+					{t('Claridad en cada vial.', 'Clarity in every vial.')}
+				</h2>
 			</div>
 			<ul class="flex flex-col gap-5 text-stone-300">
 				<li class="flex gap-4">
 					<span class="spec mt-1 text-accent-300!">01</span>
-					<p>Cada ficha muestra presentación, concentración y disponibilidad actualizada.</p>
+					<p>
+						{t(
+							'Cada ficha muestra presentación, concentración y disponibilidad actualizada.',
+							'Every product sheet shows presentation, strength and up-to-date availability.'
+						)}
+					</p>
 				</li>
 				<li class="flex gap-4">
 					<span class="spec mt-1 text-accent-300!">02</span>
-					<p>El precio se confirma antes de pagar, sin cargos sorpresa.</p>
+					<p>
+						{t(
+							'El precio se confirma antes de pagar, sin cargos sorpresa.',
+							'The price is confirmed before you pay, with no surprise fees.'
+						)}
+					</p>
 				</li>
 				<li class="flex gap-4">
 					<span class="spec mt-1 text-accent-300!">03</span>
-					<p>Entrega a domicilio con número de guía para seguir su pedido.</p>
+					<p>
+						{t(
+							'Entrega a domicilio con número de guía para seguir su pedido.',
+							'Home delivery with a tracking number to follow your order.'
+						)}
+					</p>
 				</li>
 			</ul>
 			<a href={catalogPath} class="btn btn-light self-start">
-				Explorar el catálogo <Icon name="arrowRight" class="size-4" />
+				{t('Explorar el catálogo', 'Explore the catalog')}
+				<Icon name="arrowRight" class="size-4" />
 			</a>
 		</div>
 	</section>
@@ -274,9 +324,10 @@
 			<div class="mb-8 flex items-end justify-between gap-4">
 				<div>
 					<p class="eyebrow flex items-center gap-2 text-accent-700!">
-						<Icon name="tag" class="size-3.5" /> Por tiempo limitado
+						<Icon name="tag" class="size-3.5" />
+						{t('Por tiempo limitado', 'Limited time')}
 					</p>
-					<h2 id="home-offers" class="mt-2 text-3xl sm:text-4xl">Ofertas</h2>
+					<h2 id="home-offers" class="mt-2 text-3xl sm:text-4xl">{t('Ofertas', 'Offers')}</h2>
 				</div>
 			</div>
 			<ul class="grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-6 lg:grid-cols-4">

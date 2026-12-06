@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t } from '#lib/i18n.ts';
 	import { resolve } from '$app/paths';
 	import Icon from '#lib/components/ui/Icon.svelte';
 	import EmptyState from '#lib/components/ui/EmptyState.svelte';
@@ -12,16 +13,16 @@
 <!-- eslint-disable svelte/no-navigation-without-resolve -->
 
 <svelte:head>
-	<title>Categorías · {data.info.tradeName}</title>
+	<title>{t('Categorías', 'Categories')} · {data.info.tradeName}</title>
 </svelte:head>
 
 <div class="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14">
 	<header class="mb-12">
-		<p class="eyebrow">Explore</p>
-		<h1 class="mt-2 text-4xl sm:text-5xl">Categorías</h1>
+		<p class="eyebrow">{t('Explore', 'Explore')}</p>
+		<h1 class="mt-2 text-4xl sm:text-5xl">{t('Categorías', 'Categories')}</h1>
 	</header>
 	{#if data.categories.length === 0}
-		<EmptyState title="Aún no hay categorías" icon="grid" />
+		<EmptyState title={t('Aún no hay categorías', 'No categories yet')} icon="grid" />
 	{:else}
 		<ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
 			{#each data.categories as category (category.id)}
@@ -37,7 +38,9 @@
 							>
 							<span class="mt-1 block text-sm text-stone-500"
 								>{category.productCount}
-								{category.productCount === 1 ? 'producto' : 'productos'}</span
+								{category.productCount === 1
+									? t('producto', 'product')
+									: t('productos', 'products')}</span
 							>
 						</span>
 						{#if category.imageFileId}

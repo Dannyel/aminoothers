@@ -3,6 +3,7 @@ import type { Permission, Role } from '#lib/api/types.ts';
 import { ADMIN_LOGIN, requirePermission } from '#lib/server/admin.ts';
 import { failFromApi, loadError, optionalText, text } from '#lib/server/forms.ts';
 import type { Actions, PageServerLoad } from './$types';
+import { t } from '#lib/i18n.ts';
 
 export const load: PageServerLoad = async ({ locals, params }) => {
 	requirePermission(locals, 'roles.read');
@@ -32,7 +33,7 @@ export const actions: Actions = {
 				method: 'PATCH',
 				body
 			});
-			return { success: 'Rol actualizado.' };
+			return { success: t('Rol actualizado.', 'Role updated.') };
 		} catch (err) {
 			return failFromApi(err, undefined, opts);
 		}

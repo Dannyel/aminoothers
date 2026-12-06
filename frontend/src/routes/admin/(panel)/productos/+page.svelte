@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t } from '#lib/i18n.ts';
 	import { resolve } from '$app/paths';
 	import PageHeading from '#lib/components/PageHeading.svelte';
 	import Badge from '#lib/components/ui/Badge.svelte';
@@ -13,15 +14,18 @@
 </script>
 
 <PageHeading
-	title="Productos"
-	description="Búsqueda por nombre, SKU, código de barras, marca o principio activo."
+	title={t('Productos', 'Products')}
+	description={t(
+		'Búsqueda por nombre, SKU, código de barras, marca o principio activo.',
+		'Search by name, SKU, barcode, brand or active ingredient.'
+	)}
 >
 	{#snippet actions()}
 		{#if can(data.staff, 'products.manage')}
 			<a
 				href={resolve('admin/productos/nuevo')}
 				class="rounded-lg bg-brand-700 px-4 py-2 text-sm font-medium text-white hover:bg-brand-800"
-				>Nuevo producto</a
+				>{t('Nuevo producto', 'New product')}</a
 			>
 		{/if}
 	{/snippet}
@@ -29,7 +33,7 @@
 
 <form method="get" class="mb-4 grid gap-3 sm:grid-cols-3 lg:grid-cols-7 lg:items-end" role="search">
 	<label class="flex flex-col gap-1 text-sm sm:col-span-3 lg:col-span-2">
-		<span class="font-medium text-stone-700">Buscar</span>
+		<span class="font-medium text-stone-700">{t('Buscar', 'Search')}</span>
 		<input
 			type="search"
 			name="search"
@@ -39,55 +43,55 @@
 		/>
 	</label>
 	<label class="flex flex-col gap-1 text-sm">
-		<span class="font-medium text-stone-700">Categoría</span>
+		<span class="font-medium text-stone-700">{t('Categoría', 'Category')}</span>
 		<select name="categoryId" value={data.filters.categoryId} class={selectClass}>
-			<option value="">Todas</option>
+			<option value="">{t('Todas', 'All')}</option>
 			{#each data.categories as c (c.id)}<option value={c.id}>{c.name}</option>{/each}
 		</select>
 	</label>
 	<label class="flex flex-col gap-1 text-sm">
-		<span class="font-medium text-stone-700">Marca</span>
+		<span class="font-medium text-stone-700">{t('Marca', 'Brand')}</span>
 		<select name="brandId" value={data.filters.brandId} class={selectClass}>
-			<option value="">Todas</option>
+			<option value="">{t('Todas', 'All')}</option>
 			{#each data.brands as b (b.id)}<option value={b.id}>{b.name}</option>{/each}
 		</select>
 	</label>
 	<label class="flex flex-col gap-1 text-sm">
-		<span class="font-medium text-stone-700">Condición</span>
+		<span class="font-medium text-stone-700">{t('Condición', 'Condition')}</span>
 		<select name="saleCondition" value={data.filters.saleCondition} class={selectClass}>
-			<option value="">Todas</option>
+			<option value="">{t('Todas', 'All')}</option>
 			{#each Object.entries(SALE_CONDITION_LABELS) as [value, label] (value)}
 				<option {value}>{label}</option>
 			{/each}
 		</select>
 	</label>
 	<label class="flex flex-col gap-1 text-sm">
-		<span class="font-medium text-stone-700">Estado</span>
+		<span class="font-medium text-stone-700">{t('Estado', 'Status')}</span>
 		<select name="status" value={data.filters.status} class={selectClass}>
-			<option value="all">Todos</option>
-			<option value="active">Activos</option>
-			<option value="inactive">Inactivos</option>
+			<option value="all">{t('Todos', 'All')}</option>
+			<option value="active">{t('Activos', 'Active')}</option>
+			<option value="inactive">{t('Inactivos', 'Inactive')}</option>
 		</select>
 	</label>
 	<div class="flex items-end gap-2">
 		<label class="flex flex-1 flex-col gap-1 text-sm">
-			<span class="font-medium text-stone-700">En línea</span>
+			<span class="font-medium text-stone-700">{t('En línea', 'Online')}</span>
 			<select name="onlineSale" value={data.filters.onlineSale} class={selectClass}>
-				<option value="all">Todos</option>
-				<option value="yes">Habilitados</option>
-				<option value="no">No habilitados</option>
+				<option value="all">{t('Todos', 'All')}</option>
+				<option value="yes">{t('Habilitados', 'Enabled')}</option>
+				<option value="no">{t('No habilitados', 'Not enabled')}</option>
 			</select>
 		</label>
 		<button
 			class="rounded-lg border border-stone-300 bg-white px-4 py-2 text-sm font-medium hover:bg-stone-50"
 		>
-			Filtrar
+			{t('Filtrar', 'Filter')}
 		</button>
 	</div>
 </form>
 
 {#if data.result.items.length === 0}
-	<EmptyState title="No hay productos que coincidan" />
+	<EmptyState title={t('No hay productos que coincidan', 'No matching products')} />
 {:else}
 	<div class="card overflow-x-auto">
 		<table class="min-w-full divide-y divide-stone-200 text-sm">
@@ -95,10 +99,10 @@
 				class="bg-stone-50 text-left text-xs font-medium tracking-wide text-stone-500 uppercase"
 			>
 				<tr>
-					<th class="px-4 py-3">Producto</th>
-					<th class="px-4 py-3">Categoría</th>
-					<th class="px-4 py-3 text-right">Precio</th>
-					<th class="px-4 py-3">Estado</th>
+					<th class="px-4 py-3">{t('Producto', 'Product')}</th>
+					<th class="px-4 py-3">{t('Categoría', 'Category')}</th>
+					<th class="px-4 py-3 text-right">{t('Precio', 'Price')}</th>
+					<th class="px-4 py-3">{t('Estado', 'Status')}</th>
 				</tr>
 			</thead>
 			<tbody class="divide-y divide-stone-100">
@@ -135,11 +139,13 @@
 						>
 						<td class="px-4 py-3">
 							<div class="flex flex-wrap gap-1">
-								{#if !product.isActive}<Badge>Inactivo</Badge>{/if}
+								{#if !product.isActive}<Badge>{t('Inactivo', 'Inactive')}</Badge>{/if}
 								{#if product.saleCondition !== 'OTC'}
 									<Badge tone="warning">{SALE_CONDITION_LABELS[product.saleCondition]}</Badge>
 								{/if}
-								{#if product.onlineSaleEnabled}<Badge tone="success">En línea</Badge>{/if}
+								{#if product.onlineSaleEnabled}<Badge tone="success"
+										>{t('En línea', 'Online')}</Badge
+									>{/if}
 							</div>
 						</td>
 					</tr>

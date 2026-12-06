@@ -4,10 +4,11 @@ import { simpleCatalog } from '#lib/catalogs.ts';
 import { ADMIN_LOGIN, requirePermission } from '#lib/server/admin.ts';
 import { failFromApi, loadError, text } from '#lib/server/forms.ts';
 import type { Actions, PageServerLoad } from './$types';
+import { t } from '#lib/i18n.ts';
 
 function catalogFor(tipo: string) {
 	const catalog = simpleCatalog(tipo);
-	if (!catalog) error(404, 'Catálogo no encontrado');
+	if (!catalog) error(404, t('Catálogo no encontrado', 'Catalog not found'));
 	return catalog;
 }
 
@@ -24,7 +25,8 @@ export const load: PageServerLoad = async ({ locals, params, url }) => {
 		const result = await locals.api.request<SimpleCatalogPage>(
 			`/admin/catalog/${catalog.kind}?${query}`
 		);
-		return { catalog, result, search, status };
+		// Copia simple: los getters del catálogo se leen aquí, con el idioma de la petición.
+		return { catalog: { ...catalog }, result, search, status };
 	} catch (err) {
 		loadError(err, ADMIN_LOGIN);
 	}
@@ -41,7 +43,7 @@ export const actions: Actions = {
 				method: 'POST',
 				body: { name }
 			});
-			return { success: `Se agregó «${name}».` };
+			return { success: t(`Se agregó «${name}».`, `“${name}” added.`) };
 		} catch (err) {
 			return failFromApi(err, { name }, opts);
 		}
@@ -59,7 +61,7 @@ export const actions: Actions = {
 				method: 'PATCH',
 				body
 			});
-			return { success: 'Cambios guardados.' };
+			return { success: t('Cambios guardados.', 'Changes saved.') };
 		} catch (err) {
 			return failFromApi(err, undefined, opts);
 		}
@@ -72,7 +74,7 @@ export const actions: Actions = {
 			await locals.api.request(`/admin/catalog/${catalog.kind}/${encodeURIComponent(id)}`, {
 				method: 'DELETE'
 			});
-			return { success: 'Eliminado.' };
+			return { success: t('Eliminado.', 'Deleted.') };
 		} catch (err) {
 			return failFromApi(err, undefined, opts);
 		}

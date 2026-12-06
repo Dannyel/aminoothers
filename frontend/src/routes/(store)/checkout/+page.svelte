@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t } from '#lib/i18n.ts';
 	import { enhance } from '$app/forms';
 	import { resolve } from '$app/paths';
 	import CheckoutSteps from '#lib/components/store/CheckoutSteps.svelte';
@@ -40,25 +41,31 @@
 <!-- eslint-disable svelte/no-navigation-without-resolve -->
 
 <svelte:head>
-	<title>Finalizar compra · {data.info.tradeName}</title>
+	<title>{t('Finalizar compra', 'Checkout')} · {data.info.tradeName}</title>
 </svelte:head>
 
 <div class="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14">
 	<CheckoutSteps current={1} />
-	<h1 class="mb-8 text-4xl sm:text-5xl">Finalizar compra</h1>
+	<h1 class="mb-8 text-4xl sm:text-5xl">{t('Finalizar compra', 'Checkout')}</h1>
 
 	<div class="mb-8 flex flex-col gap-2 empty:hidden">
 		<Alert variant="error" messages={form?.messages} />
 		{#if !data.profile.emailVerified}
 			<Alert
 				variant="warning"
-				messages="Confirme su correo electrónico para realizar pedidos. Puede reenviar el enlace desde su perfil."
+				messages={t(
+					'Confirme su correo electrónico para realizar pedidos. Puede reenviar el enlace desde su perfil.',
+					'Confirm your email address to place orders. You can resend the link from your profile.'
+				)}
 			/>
 		{/if}
 		{#if !cart.canCheckout}
 			<Alert
 				variant="warning"
-				messages="Algunos productos de su carrito ya no se pueden comprar como están. Revíselos en el carrito."
+				messages={t(
+					'Algunos productos de su carrito ya no se pueden comprar como están. Revíselos en el carrito.',
+					'Some items in your cart can no longer be bought as they are. Review them in your cart.'
+				)}
 			/>
 		{/if}
 	</div>
@@ -66,10 +73,14 @@
 	<div class="grid gap-10 lg:grid-cols-[1fr_24rem] lg:gap-14">
 		<div class="flex flex-col gap-10">
 			<fieldset class={section}>
-				<legend class="sr-only">Dirección de entrega</legend>
-				<h2 class={heading}><span class={stepNumber}>1</span>Dirección de entrega</h2>
+				<legend class="sr-only">{t('Dirección de entrega', 'Delivery address')}</legend>
+				<h2 class={heading}>
+					<span class={stepNumber}>1</span>{t('Dirección de entrega', 'Delivery address')}
+				</h2>
 				{#if data.addresses.length === 0}
-					<p class="text-sm text-stone-600">Aún no tiene direcciones registradas.</p>
+					<p class="text-sm text-stone-600">
+						{t('Aún no tiene direcciones registradas.', "You don't have any saved addresses yet.")}
+					</p>
 				{/if}
 				{#each data.addresses as address (address.id)}
 					<label class={choice}>
@@ -87,21 +98,25 @@
 								{address.recipientName} · {address.phone}<br />
 								{address.addressLine1}{address.addressLine2
 									? `, ${address.addressLine2}`
-									: ''}{address.zone ? `, zona ${address.zone}` : ''}, {address.municipality}, {address.department}
+									: ''}{address.zone ? `, ${t('zona', 'zone')} ${address.zone}` : ''}, {address.municipality},
+								{address.department}
 							</span>
 						</span>
 					</label>
 				{/each}
 				<a href={newAddress} class="btn btn-secondary min-h-10 self-start px-4"
-					><Icon name="plus" class="size-4" /> Agregar una dirección</a
+					><Icon name="plus" class="size-4" /> {t('Agregar una dirección', 'Add an address')}</a
 				>
 			</fieldset>
 
 			<form method="get" class={section}>
-				<h2 class={heading}><span class={stepNumber}>2</span>Envío</h2>
+				<h2 class={heading}><span class={stepNumber}>2</span>{t('Envío', 'Shipping')}</h2>
 				{#if data.shippingMethods.length === 0}
 					<p class="text-sm text-stone-600">
-						Por el momento no hay métodos de envío disponibles. Intente más tarde.
+						{t(
+							'Por el momento no hay métodos de envío disponibles. Intente más tarde.',
+							'No shipping methods are available right now. Please try again later.'
+						)}
 					</p>
 				{/if}
 				{#each data.shippingMethods as method (method.id)}
@@ -118,27 +133,40 @@
 						<span class="flex-1">
 							<span class="flex justify-between gap-2 font-medium text-stone-900">
 								{method.name}
-								<span>{Number(method.cost) === 0 ? 'Gratis' : formatMoney(method.cost)}</span>
+								<span
+									>{Number(method.cost) === 0
+										? t('Gratis', 'Free')
+										: formatMoney(method.cost)}</span
+								>
 							</span>
 							{#if method.description}<span class="block text-stone-600">{method.description}</span
 								>{/if}
-							{#if estimate}<span class="block text-stone-500">Entrega estimada: {estimate}</span
+							{#if estimate}<span class="block text-stone-500"
+									>{t('Entrega estimada', 'Estimated delivery')}: {estimate}</span
 								>{/if}
 							{#if method.coverageNote}<span class="block text-stone-500"
 									>{method.coverageNote}</span
 								>{/if}
 							{#if !method.allowsCashOnDelivery}
-								<span class="block text-xs text-stone-500">No admite pago contra entrega.</span>
+								<span class="block text-xs text-stone-500"
+									>{t('No admite pago contra entrega.', 'Cash on delivery not available.')}</span
+								>
 							{/if}
 						</span>
 					</label>
 				{/each}
-				<noscript><Button type="submit" variant="secondary">Actualizar envío</Button></noscript>
+				<noscript
+					><Button type="submit" variant="secondary"
+						>{t('Actualizar envío', 'Update shipping')}</Button
+					></noscript
+				>
 			</form>
 
 			<fieldset class={section}>
-				<legend class="sr-only">Forma de pago</legend>
-				<h2 class={heading}><span class={stepNumber}>3</span>Forma de pago</h2>
+				<legend class="sr-only">{t('Forma de pago', 'Payment method')}</legend>
+				<h2 class={heading}>
+					<span class={stepNumber}>3</span>{t('Forma de pago', 'Payment method')}
+				</h2>
 				<label class={choice}>
 					<input
 						type="radio"
@@ -151,8 +179,10 @@
 					<span>
 						<span class="font-medium text-stone-950">{PAYMENT_METHOD_LABELS.BANK_TRANSFER}</span>
 						<span class="block text-stone-600">
-							Reservamos sus productos mientras realiza la transferencia. La tienda verifica cada
-							pago antes de preparar el pedido.
+							{t(
+								'Reservamos sus productos mientras realiza la transferencia. La tienda verifica cada pago antes de preparar el pedido.',
+								'We hold your items while you make the transfer. The store verifies every payment before preparing the order.'
+							)}
 						</span>
 					</span>
 				</label>
@@ -170,29 +200,42 @@
 						<span class="font-medium text-stone-950">{PAYMENT_METHOD_LABELS.CASH_ON_DELIVERY}</span>
 						<span class="block text-stone-600">
 							{codAllowed
-								? 'Paga en efectivo al recibir su pedido. Nuestro equipo lo confirmará antes de enviarlo.'
-								: 'No disponible con el envío elegido.'}
+								? t(
+										'Paga en efectivo al recibir su pedido. Nuestro equipo lo confirmará antes de enviarlo.',
+										'Pay in cash when you receive your order. Our team will confirm it before shipping.'
+									)
+								: t(
+										'No disponible con el envío elegido.',
+										'Not available with the selected shipping.'
+									)}
 						</span>
 					</span>
 				</label>
 			</fieldset>
 
 			<fieldset class={section}>
-				<legend class="sr-only">Facturación y notas</legend>
-				<h2 class={heading}><span class={stepNumber}>4</span>Facturación</h2>
+				<legend class="sr-only">{t('Facturación y notas', 'Billing and notes')}</legend>
+				<h2 class={heading}><span class={stepNumber}>4</span>{t('Facturación', 'Billing')}</h2>
 				<div class="grid gap-3 sm:grid-cols-2">
 					<label class="flex flex-col gap-1.5 text-sm">
-						<span class="font-medium text-stone-800">NIT</span>
+						<span class="font-medium text-stone-800">{t('NIT', 'Tax ID (NIT)')}</span>
 						<input
 							name="billingTaxId"
 							form="checkout-form"
 							value={values?.billingTaxId ?? data.profile.taxId}
 							maxlength={20}
 						/>
-						<span class="text-xs text-stone-500">Escriba CF si es consumidor final.</span>
+						<span class="text-xs text-stone-500"
+							>{t(
+								'Escriba CF si es consumidor final.',
+								'Enter CF if you are a final consumer.'
+							)}</span
+						>
 					</label>
 					<label class="flex flex-col gap-1.5 text-sm">
-						<span class="font-medium text-stone-800">Nombre para facturación</span>
+						<span class="font-medium text-stone-800"
+							>{t('Nombre para facturación', 'Billing name')}</span
+						>
 						<input
 							name="billingName"
 							form="checkout-form"
@@ -202,7 +245,12 @@
 					</label>
 				</div>
 				<label class="flex flex-col gap-1.5 text-sm">
-					<span class="font-medium text-stone-800">Indicaciones para la entrega (opcional)</span>
+					<span class="font-medium text-stone-800"
+						>{t(
+							'Indicaciones para la entrega (opcional)',
+							'Delivery instructions (optional)'
+						)}</span
+					>
 					<textarea name="notes" form="checkout-form" rows="2" maxlength={500}
 						>{values?.notes ?? ''}</textarea
 					>
@@ -213,7 +261,7 @@
 		<aside
 			class="flex h-fit flex-col gap-5 rounded-3xl bg-white p-6 ring-1 ring-stone-200 sm:p-7 lg:sticky lg:top-36"
 		>
-			<h2 class="text-xl">Su pedido</h2>
+			<h2 class="text-xl">{t('Su pedido', 'Your order')}</h2>
 			<ul class="flex flex-col gap-3 border-b border-stone-200 pb-5 text-sm">
 				{#each cart.lines as line (line.productId)}
 					<li class="flex justify-between gap-3">
@@ -242,13 +290,19 @@
 				<input type="hidden" name="idempotencyKey" value={data.idempotencyKey} />
 				<Button type="submit" size="lg" class="w-full" loading={submitting} disabled={!ready}>
 					<Icon name="lock" class="size-4" />
-					Confirmar pedido por {formatMoney(cart.summary.total)}
+					{t('Confirmar pedido por', 'Place order for')}
+					{formatMoney(cart.summary.total)}
 				</Button>
 			</form>
 			<p class="text-center text-xs text-stone-500">
-				Al confirmar se reservan los productos. Precios con IVA incluido.
+				{t(
+					'Al confirmar se reservan los productos. Precios con IVA incluido.',
+					'Confirming reserves the items. Prices include VAT.'
+				)}
 			</p>
-			<a href={resolve('carrito')} class="link text-center text-sm">Volver al carrito</a>
+			<a href={resolve('carrito')} class="link text-center text-sm"
+				>{t('Volver al carrito', 'Back to cart')}</a
+			>
 		</aside>
 	</div>
 </div>

@@ -4,6 +4,7 @@ import { ADMIN_LOGIN, requirePermission } from '#lib/server/admin.ts';
 import { failFromApi, loadError } from '#lib/server/forms.ts';
 import { shippingMethodFromForm } from '#lib/server/shipping-methods.ts';
 import type { Actions, PageServerLoad } from './$types';
+import { t } from '#lib/i18n.ts';
 
 export const load: PageServerLoad = async ({ locals, params }) => {
 	requirePermission(locals, 'settings.manage');
@@ -18,7 +19,7 @@ export const load: PageServerLoad = async ({ locals, params }) => {
 		loadError(err, ADMIN_LOGIN);
 	}
 	const method = methods.find((m) => m.id === params.id);
-	if (!method) error(404, 'Método de envío no encontrado');
+	if (!method) error(404, t('Método de envío no encontrado', 'Shipping method not found'));
 	return { method, couriers };
 };
 
@@ -32,7 +33,7 @@ export const actions: Actions = {
 				method: 'PATCH',
 				body
 			});
-			return { success: 'Método de envío actualizado.' };
+			return { success: t('Método de envío actualizado.', 'Shipping method updated.') };
 		} catch (err) {
 			return failFromApi(err, undefined, opts);
 		}

@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t } from '#lib/i18n.ts';
 	import { enhance } from '$app/forms';
 	import type { BankAccount } from '#lib/api/types.ts';
 	import Button from '#lib/components/ui/Button.svelte';
@@ -20,14 +21,14 @@
 			update({ reset: !account?.id })}
 >
 	<TextField
-		label="Banco"
+		label={t('Banco', 'Bank')}
 		name="bankName"
 		required
 		maxlength={100}
 		value={account?.bankName ?? ''}
 	/>
 	<TextField
-		label="Número de cuenta"
+		label={t('Número de cuenta', 'Account number')}
 		name="accountNumber"
 		required
 		maxlength={50}
@@ -35,15 +36,15 @@
 		value={account?.accountNumber ?? ''}
 	/>
 	<TextField
-		label="Tipo de cuenta"
+		label={t('Tipo de cuenta', 'Account type')}
 		name="accountType"
 		required
 		maxlength={30}
-		hint="Monetaria, ahorro…"
+		hint={t('Monetaria, ahorro…', 'Checking, savings…')}
 		value={account?.accountType ?? ''}
 	/>
 	<TextField
-		label="Titular"
+		label={t('Titular', 'Account holder')}
 		name="accountHolder"
 		required
 		maxlength={150}
@@ -51,14 +52,14 @@
 	/>
 	<div class="sm:col-span-2">
 		<TextField
-			label="Instrucciones para el cliente"
+			label={t('Instrucciones para el cliente', 'Instructions for the customer')}
 			name="instructions"
 			maxlength={500}
 			value={account?.instructions ?? ''}
 		/>
 	</div>
 	<TextField
-		label="Orden"
+		label={t('Orden', 'Sort order')}
 		name="sortOrder"
 		type="number"
 		min={0}
@@ -72,7 +73,7 @@
 			checked={account?.isActive ?? true}
 			class="rounded border-stone-300 text-brand-700 focus:ring-brand-600"
 		/>
-		Visible para los clientes
+		{t('Visible para los clientes', 'Visible to customers')}
 	</label>
 	<div class="sm:col-span-2"><Button type="submit">{submitLabel}</Button></div>
 </form>

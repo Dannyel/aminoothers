@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t } from '#lib/i18n.ts';
 	import type { StoreProduct } from '#lib/api/types.ts';
 	import { formatMoney } from '#lib/utils/labels.ts';
 
@@ -23,10 +24,12 @@
 {#if promotion}
 	<span class="flex flex-wrap items-baseline gap-x-2 gap-y-0.5 tabular-nums">
 		<span class="{main} text-accent-700">
-			<span class="sr-only">Precio de oferta:</span>{formatMoney(promotion.price)}
+			<span class="sr-only">{t('Precio de oferta:', 'Sale price:')}</span>{formatMoney(
+				promotion.price
+			)}
 		</span>
 		<s class="text-stone-500 {size === 'lg' ? 'text-base' : 'text-sm'}">
-			<span class="sr-only">Precio normal:</span>{formatMoney(price)}
+			<span class="sr-only">{t('Precio normal:', 'Regular price:')}</span>{formatMoney(price)}
 		</s>
 		{#if percent > 0 && size === 'lg'}
 			<span class="rounded-full bg-accent-50 px-2 py-0.5 text-xs font-semibold text-accent-800"

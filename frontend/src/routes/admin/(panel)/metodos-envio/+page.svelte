@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t } from '#lib/i18n.ts';
 	import { resolve } from '$app/paths';
 	import ShippingMethodForm from '#lib/components/admin/ShippingMethodForm.svelte';
 	import PageHeading from '#lib/components/PageHeading.svelte';
@@ -12,14 +13,20 @@
 </script>
 
 <PageHeading
-	title="Métodos de envío"
-	description="Tarifa fija por método (IVA incluido). Las mensajerías y guías se gestionan con los pedidos."
+	title={t('Métodos de envío', 'Shipping methods')}
+	description={t(
+		'Tarifa fija por método (IVA incluido). Las mensajerías y guías se gestionan con los pedidos.',
+		'Flat rate per method (VAT included). Couriers and tracking numbers are managed with the orders.'
+	)}
 />
 
 <div class="flex flex-col gap-6">
 	{#if data.methods.length === 0}
-		<EmptyState title="Aún no hay métodos de envío">
-			Sin métodos de envío activos los clientes no pueden finalizar compras.
+		<EmptyState title={t('Aún no hay métodos de envío', 'No shipping methods yet')}>
+			{t(
+				'Sin métodos de envío activos los clientes no pueden finalizar compras.',
+				'Without active shipping methods, customers cannot check out.'
+			)}
 		</EmptyState>
 	{:else}
 		<div class="card overflow-x-auto">
@@ -28,11 +35,11 @@
 					class="bg-stone-50 text-left text-xs font-medium tracking-wide text-stone-500 uppercase"
 				>
 					<tr>
-						<th class="px-4 py-3">Método</th>
-						<th class="px-4 py-3 text-right">Costo</th>
-						<th class="px-4 py-3">Entrega</th>
-						<th class="px-4 py-3">Contra entrega</th>
-						<th class="px-4 py-3">Estado</th>
+						<th class="px-4 py-3">{t('Método', 'Method')}</th>
+						<th class="px-4 py-3 text-right">{t('Costo', 'Cost')}</th>
+						<th class="px-4 py-3">{t('Entrega', 'Delivery')}</th>
+						<th class="px-4 py-3">{t('Contra entrega', 'Cash on delivery')}</th>
+						<th class="px-4 py-3">{t('Estado', 'Status')}</th>
 					</tr>
 				</thead>
 				<tbody class="divide-y divide-stone-100">
@@ -49,10 +56,10 @@
 							<td class="px-4 py-3"
 								>{deliveryEstimate(m.estimatedDaysMin, m.estimatedDaysMax) ?? '—'}</td
 							>
-							<td class="px-4 py-3">{m.allowsCashOnDelivery ? 'Sí' : 'No'}</td>
+							<td class="px-4 py-3">{m.allowsCashOnDelivery ? t('Sí', 'Yes') : t('No', 'No')}</td>
 							<td class="px-4 py-3">
 								<Badge tone={m.isActive ? 'success' : 'neutral'}
-									>{m.isActive ? 'Activo' : 'Inactivo'}</Badge
+									>{m.isActive ? t('Activo', 'Active') : t('Inactivo', 'Inactive')}</Badge
 								>
 							</td>
 						</tr>
@@ -63,9 +70,15 @@
 	{/if}
 
 	<section class="flex flex-col gap-3">
-		<h2 class="font-semibold text-stone-900">Nuevo método de envío</h2>
+		<h2 class="font-semibold text-stone-900">
+			{t('Nuevo método de envío', 'New shipping method')}
+		</h2>
 		<Alert variant="success" messages={form && 'success' in form ? form.success : undefined} />
 		<Alert variant="error" messages={form && 'messages' in form ? form.messages : undefined} />
-		<ShippingMethodForm couriers={data.couriers} action="?/create" submitLabel="Agregar" />
+		<ShippingMethodForm
+			couriers={data.couriers}
+			action="?/create"
+			submitLabel={t('Agregar', 'Add')}
+		/>
 	</section>
 </div>

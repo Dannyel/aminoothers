@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t } from '#lib/i18n.ts';
 	import { resolve } from '$app/paths';
 	import { enhance } from '$app/forms';
 	import RoleCheckboxes from '#lib/components/admin/RoleCheckboxes.svelte';
@@ -23,7 +24,8 @@
 	{#snippet actions()}
 		<a
 			href={resolve('admin/usuarios')}
-			class="rounded-lg px-3 py-2 text-sm text-stone-700 hover:bg-stone-200">← Volver</a
+			class="rounded-lg px-3 py-2 text-sm text-stone-700 hover:bg-stone-200"
+			>{t('← Volver', '← Back')}</a
 		>
 	{/snippet}
 </PageHeading>
@@ -32,7 +34,10 @@
 	{#if data.created}
 		<Alert
 			variant="success"
-			messages="Usuario creado. Se le envió un correo para definir su contraseña."
+			messages={t(
+				'Usuario creado. Se le envió un correo para definir su contraseña.',
+				'User created. An email was sent to set their password.'
+			)}
 		/>
 	{/if}
 	<Alert variant="success" messages={form && 'success' in form ? form.success : undefined} />
@@ -40,25 +45,29 @@
 
 	<section class="card flex flex-wrap gap-x-8 gap-y-2 p-6 text-sm">
 		<p>
-			Estado:
+			{t('Estado:', 'Status:')}
 			<Badge tone={USER_STATUS_TONES[user.status]}>{USER_STATUS_LABELS[user.status]}</Badge>
 			{#if user.lockedUntil}
-				<Badge tone="warning">Bloqueo temporal hasta {formatDateTime(user.lockedUntil)}</Badge>
+				<Badge tone="warning"
+					>{t('Bloqueo temporal hasta', 'Locked until')} {formatDateTime(user.lockedUntil)}</Badge
+				>
 			{/if}
 		</p>
 		<p>
-			Doble factor:
+			{t('Doble factor:', 'Two-factor:')}
 			<Badge tone={user.mfaEnabled ? 'success' : 'warning'}
-				>{user.mfaEnabled ? 'Configurado' : 'Pendiente de configurar'}</Badge
+				>{user.mfaEnabled
+					? t('Configurado', 'Set up')
+					: t('Pendiente de configurar', 'Not set up yet')}</Badge
 			>
 		</p>
-		<p>Último acceso: {formatDateTime(user.lastLoginAt)}</p>
-		<p>Creado: {formatDateTime(user.createdAt)}</p>
+		<p>{t('Último acceso', 'Last access')}: {formatDateTime(user.lastLoginAt)}</p>
+		<p>{t('Creado', 'Created')}: {formatDateTime(user.createdAt)}</p>
 	</section>
 
 	{#if canManage}
 		<section class="card p-6">
-			<h2 class="font-medium text-stone-900">Datos</h2>
+			<h2 class="font-medium text-stone-900">{t('Datos', 'Details')}</h2>
 			<form
 				method="post"
 				action="?/update"
@@ -68,28 +77,37 @@
 						update({ reset: false })}
 			>
 				<TextField
-					label="Nombre"
+					label={t('Nombre', 'Name')}
 					name="firstName"
 					required
 					maxlength={100}
 					value={user.firstName}
 				/>
 				<TextField
-					label="Apellido"
+					label={t('Apellido', 'Last name')}
 					name="lastName"
 					required
 					maxlength={100}
 					value={user.lastName}
 				/>
-				<TextField label="Teléfono" name="phone" type="tel" value={user.phone ?? ''} />
-				<div class="sm:col-span-2"><Button type="submit">Guardar datos</Button></div>
+				<TextField
+					label={t('Teléfono', 'Phone')}
+					name="phone"
+					type="tel"
+					value={user.phone ?? ''}
+				/>
+				<div class="sm:col-span-2">
+					<Button type="submit">{t('Guardar datos', 'Save details')}</Button>
+				</div>
 			</form>
 		</section>
 
 		<section class="card p-6">
-			<h2 class="font-medium text-stone-900">Roles</h2>
+			<h2 class="font-medium text-stone-900">{t('Roles', 'Roles')}</h2>
 			{#if isSelf}
-				<p class="mt-1 text-sm text-stone-600">No puede modificar sus propios roles.</p>
+				<p class="mt-1 text-sm text-stone-600">
+					{t('No puede modificar sus propios roles.', 'You cannot change your own roles.')}
+				</p>
 			{/if}
 			<form
 				method="post"
@@ -104,25 +122,29 @@
 					selected={user.roles.map((r) => r.id)}
 					disabled={isSelf}
 				/>
-				{#if !isSelf}<div><Button type="submit">Guardar roles</Button></div>{/if}
+				{#if !isSelf}<div>
+						<Button type="submit">{t('Guardar roles', 'Save roles')}</Button>
+					</div>{/if}
 			</form>
 		</section>
 
 		{#if !isSelf}
 			<section class="card flex flex-col gap-4 p-6">
-				<h2 class="font-medium text-stone-900">Acceso</h2>
+				<h2 class="font-medium text-stone-900">{t('Acceso', 'Access')}</h2>
 				<StatusActions status={user.status} name={fullName} />
 				<MfaResetButton name={fullName} />
 				{#if user.status === 'ACTIVE'}
 					<form method="post" action="?/passwordReset" use:enhance>
-						<Button type="submit" variant="secondary">Enviar enlace para definir contraseña</Button>
+						<Button type="submit" variant="secondary"
+							>{t('Enviar enlace para definir contraseña', 'Send link to set password')}</Button
+						>
 					</form>
 				{/if}
 			</section>
 		{/if}
 	{:else}
 		<section class="card p-6 text-sm text-stone-700">
-			Roles: {user.roles.map((r) => r.name).join(', ') || '—'}
+			{t('Roles', 'Roles')}: {user.roles.map((r) => r.name).join(', ') || '—'}
 		</section>
 	{/if}
 </div>

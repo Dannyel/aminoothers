@@ -4,6 +4,7 @@ import { fail, redirect, type RequestEvent } from '@sveltejs/kit';
 import type { Message, MfaStatus, RecoveryCodes } from '#lib/api/types.ts';
 import { failFromApi, loadError, secret, text } from './forms.ts';
 import { clearSession } from './session.ts';
+import { t } from '#lib/i18n.ts';
 
 /** Estado del doble factor para la página de seguridad. */
 export async function loadSecurity(event: RequestEvent, loginPath: string) {
@@ -18,7 +19,10 @@ export async function changePasswordAction(event: RequestEvent, loginPath: strin
 	const data = await event.request.formData();
 	const newPassword = secret(data, 'newPassword');
 	if (newPassword !== secret(data, 'newPasswordConfirm')) {
-		return fail(400, { section: 'password', messages: ['Las contraseñas nuevas no coinciden.'] });
+		return fail(400, {
+			section: 'password',
+			messages: [t('Las contraseñas nuevas no coinciden.', 'The new passwords do not match.')]
+		});
 	}
 	try {
 		const result = await event.locals.api.request<Message>('/auth/change-password', {

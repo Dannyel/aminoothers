@@ -3,6 +3,7 @@ import { API_URL } from '$app/env/private';
 import { ADMIN_LOGIN } from '#lib/server/admin.ts';
 import { API_PREFIX } from '#lib/server/api.ts';
 import type { RequestHandler } from './$types';
+import { t } from '#lib/i18n.ts';
 
 /**
  * Comprobante privado de una transferencia. El navegador nunca recibe el token:
@@ -20,8 +21,16 @@ export const GET: RequestHandler = async ({ locals, params, fetch, getClientAddr
 			}
 		}
 	);
-	if (response.status === 403) error(403, 'No tiene permiso para ver comprobantes');
-	if (!response.ok) error(response.status === 404 ? 404 : 502, 'Comprobante no disponible');
+	if (response.status === 403)
+		error(
+			403,
+			t('No tiene permiso para ver comprobantes', "You don't have permission to view receipts")
+		);
+	if (!response.ok)
+		error(
+			response.status === 404 ? 404 : 502,
+			t('Comprobante no disponible', 'Receipt not available')
+		);
 	const type = response.headers.get('content-type') ?? 'application/octet-stream';
 	// Las imágenes se muestran aisladas; los PDF se descargan (los visores de PDF
 	// no funcionan dentro de una política sandbox).

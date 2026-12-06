@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t } from '#lib/i18n.ts';
 	import { resolve } from '$app/paths';
 	import PageHeading from '#lib/components/PageHeading.svelte';
 	import Badge from '#lib/components/ui/Badge.svelte';
@@ -17,14 +18,16 @@
 </script>
 
 <svelte:head>
-	<title>Mis pedidos · {data.info.tradeName}</title>
+	<title>{t('Mis pedidos', 'My orders')} · {data.info.tradeName}</title>
 </svelte:head>
 
-<PageHeading title="Mis pedidos" />
+<PageHeading title={t('Mis pedidos', 'My orders')} />
 
 {#if data.orders.items.length === 0}
-	<EmptyState title="Aún no tiene pedidos">
-		<a href={resolve('productos')} class="text-brand-800 hover:underline">Ver el catálogo</a>
+	<EmptyState title={t('Aún no tiene pedidos', "You don't have any orders yet")}>
+		<a href={resolve('productos')} class="text-brand-800 hover:underline"
+			>{t('Ver el catálogo', 'Browse the catalog')}</a
+		>
 	</EmptyState>
 {:else}
 	<ul class="flex flex-col gap-3">
@@ -37,7 +40,8 @@
 					<span>
 						<span class="font-medium text-stone-900">{formatOrderNumber('PED', order.number)}</span>
 						<span class="block text-sm text-stone-500"
-							>{formatDateTime(order.placedAt)} · {order.itemCount} unidad(es)</span
+							>{formatDateTime(order.placedAt)} · {order.itemCount}
+							{t('unidad(es)', order.itemCount === 1 ? 'item' : 'items')}</span
 						>
 					</span>
 					<span class="flex items-center gap-3">

@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t } from '#lib/i18n.ts';
 	import { enhance } from '$app/forms';
 	import { resolve } from '$app/paths';
 	import CheckoutSteps from '#lib/components/store/CheckoutSteps.svelte';
@@ -28,18 +29,18 @@
 </script>
 
 <svelte:head>
-	<title>Carrito · {data.info.tradeName}</title>
+	<title>{t('Carrito', 'Cart')} · {data.info.tradeName}</title>
 </svelte:head>
 
 <div class="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14">
 	{#if cart.lines.length > 0}<CheckoutSteps current={0} />{/if}
 
 	<header class="mb-8 flex flex-wrap items-baseline justify-between gap-4">
-		<h1 class="text-4xl sm:text-5xl">Carrito</h1>
+		<h1 class="text-4xl sm:text-5xl">{t('Carrito', 'Cart')}</h1>
 		{#if cart.lines.length > 0}
 			<p class="text-stone-500">
 				<span class="tabular-nums">{units}</span>
-				{units === 1 ? 'unidad' : 'unidades'}
+				{units === 1 ? t('unidad', 'item') : t('unidades', 'items')}
 			</p>
 		{/if}
 	</header>
@@ -50,10 +51,15 @@
 	</div>
 
 	{#if cart.lines.length === 0}
-		<EmptyState title="Su carrito está vacío" icon="bag">
-			Descubra el catálogo y agregue lo que necesite.
+		<EmptyState title={t('Su carrito está vacío', 'Your cart is empty')} icon="bag">
+			{t(
+				'Descubra el catálogo y agregue lo que necesite.',
+				'Browse the catalog and add what you need.'
+			)}
 			<div class="mt-6">
-				<a href={resolve('productos')} class="btn btn-primary">Explorar productos</a>
+				<a href={resolve('productos')} class="btn btn-primary"
+					>{t('Explorar productos', 'Browse products')}</a
+				>
 			</div>
 		</EmptyState>
 	{:else}
@@ -91,12 +97,13 @@
 									<p class="mt-1 text-sm text-stone-600 tabular-nums">
 										{#if Number(line.unitDiscount) > 0}
 											<span class="text-accent-700"
-												>{formatMoney(Number(line.unitPrice) - Number(line.unitDiscount))} c/u</span
+												>{formatMoney(Number(line.unitPrice) - Number(line.unitDiscount))}
+												{t('c/u', 'each')}</span
 											>
 											<s class="text-stone-400">{formatMoney(line.unitPrice)}</s>
 											<span class="text-xs text-accent-800">· {line.promotionName}</span>
 										{:else}
-											{formatMoney(line.unitPrice)} c/u
+											{formatMoney(line.unitPrice)} {t('c/u', 'each')}
 										{/if}
 									</p>
 								</div>
@@ -121,7 +128,9 @@
 										use:enhance={submitting}
 									>
 										<input type="hidden" name="productId" value={line.productId} />
-										<label for="qty-{line.productId}" class="sr-only">Cantidad</label>
+										<label for="qty-{line.productId}" class="sr-only"
+											>{t('Cantidad', 'Quantity')}</label
+										>
 										<select
 											id="qty-{line.productId}"
 											name="quantity"
@@ -134,7 +143,8 @@
 											{/each}
 										</select>
 										<noscript
-											><Button type="submit" variant="secondary" size="sm">Actualizar</Button
+											><Button type="submit" variant="secondary" size="sm"
+												>{t('Actualizar', 'Update')}</Button
 											></noscript
 										>
 									</form>
@@ -143,7 +153,7 @@
 									<input type="hidden" name="productId" value={line.productId} />
 									<button
 										class="min-h-10 text-sm text-stone-500 underline-offset-4 transition-colors duration-200 hover:text-red-700 hover:underline"
-										>Quitar<span class="sr-only"> {line.name}</span></button
+										>{t('Quitar', 'Remove')}<span class="sr-only"> {line.name}</span></button
 									>
 								</form>
 							</div>
@@ -154,23 +164,31 @@
 
 			<aside class="lg:sticky lg:top-36 lg:self-start">
 				<div class="rounded-3xl bg-white p-6 ring-1 ring-stone-200 sm:p-7">
-					<h2 class="mb-6 text-xl">Resumen</h2>
+					<h2 class="mb-6 text-xl">{t('Resumen', 'Summary')}</h2>
 					<OrderTotals {...cart.summary} />
 					{#if cart.canCheckout}
 						<a href={resolve('checkout')} class="btn btn-primary mt-7 min-h-12 w-full"
-							>Continuar con la compra <Icon name="arrowRight" class="size-4" /></a
+							>{t('Continuar con la compra', 'Proceed to checkout')}
+							<Icon name="arrowRight" class="size-4" /></a
 						>
 					{:else}
 						<p class="mt-6 rounded-xl bg-accent-50 px-4 py-3 text-sm text-accent-800">
-							Corrija o quite los productos marcados para continuar.
+							{t(
+								'Corrija o quite los productos marcados para continuar.',
+								'Fix or remove the flagged items to continue.'
+							)}
 						</p>
 					{/if}
 					<p class="mt-4 flex items-center justify-center gap-1.5 text-xs text-stone-500">
-						<Icon name="lock" class="size-3.5" /> Precios y disponibilidad se confirman al pedir
+						<Icon name="lock" class="size-3.5" />
+						{t(
+							'Precios y disponibilidad se confirman al pedir',
+							'Prices and availability are confirmed when you order'
+						)}
 					</p>
 				</div>
 				<a href={resolve('productos')} class="link mt-5 block text-center text-sm"
-					>Seguir comprando</a
+					>{t('Seguir comprando', 'Continue shopping')}</a
 				>
 			</aside>
 		</div>

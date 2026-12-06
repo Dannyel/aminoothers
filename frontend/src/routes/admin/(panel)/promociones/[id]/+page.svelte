@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t } from '#lib/i18n.ts';
 	import { enhance } from '$app/forms';
 	import { resolve } from '$app/paths';
 	import PromotionForm from '#lib/components/admin/PromotionForm.svelte';
@@ -30,7 +31,8 @@
 	{#snippet actions()}
 		<a
 			href={resolve('admin/promociones')}
-			class="rounded-lg px-3 py-2 text-sm text-stone-700 hover:bg-stone-200">← Volver</a
+			class="rounded-lg px-3 py-2 text-sm text-stone-700 hover:bg-stone-200"
+			>{t('← Volver', '← Back')}</a
 		>
 	{/snippet}
 </PageHeading>
@@ -40,13 +42,21 @@
 	<Alert variant="success" messages={form && 'success' in form ? form.success : undefined} />
 	<Alert variant="error" messages={form && 'messages' in form ? form.messages : undefined} />
 	{#if canManage}
-		<PromotionForm promotion={p} products={data.products} action="?/update" submitLabel="Guardar" />
+		<PromotionForm
+			promotion={p}
+			products={data.products}
+			action="?/update"
+			submitLabel={t('Guardar', 'Save')}
+		/>
 		<form method="post" action="?/remove" use:enhance>
 			<ConfirmButton
-				message="¿Dar de baja la promoción «{p.name}»? Los pedidos conservan el descuento aplicado."
-				confirmLabel="Dar de baja"
+				message={t(
+					`¿Dar de baja la promoción «${p.name}»? Los pedidos conservan el descuento aplicado.`,
+					`Deactivate the promotion “${p.name}”? Orders keep the discount applied.`
+				)}
+				confirmLabel={t('Dar de baja', 'Deactivate')}
 			>
-				Dar de baja
+				{t('Dar de baja', 'Deactivate')}
 			</ConfirmButton>
 		</form>
 	{:else}

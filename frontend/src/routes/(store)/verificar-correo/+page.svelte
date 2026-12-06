@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t } from '#lib/i18n.ts';
 	import { resolve } from '$app/paths';
 	import { enhance } from '$app/forms';
 	import AuthCard from '#lib/components/AuthCard.svelte';
@@ -10,16 +11,16 @@
 	let submitting = $state(false);
 </script>
 
-<AuthCard title="Confirmar correo electrónico">
+<AuthCard title={t('Confirmar correo electrónico', 'Confirm email address')}>
 	{#if form && 'success' in form}
 		<Alert variant="success" messages={form.success} />
 		<a
 			href={resolve(data.user ? 'cuenta/perfil' : 'login')}
 			class="mt-4 inline-block font-medium text-brand-700 hover:underline"
-			>{data.user ? 'Ir a mi cuenta' : 'Iniciar sesión'}</a
+			>{data.user ? t('Ir a mi cuenta', 'Go to my account') : t('Iniciar sesión', 'Sign in')}</a
 		>
 	{:else if !data.token}
-		<Alert variant="error" messages="El enlace no es válido." />
+		<Alert variant="error" messages={t('El enlace no es válido.', 'This link is not valid.')} />
 	{:else}
 		<form
 			method="post"
@@ -34,8 +35,15 @@
 		>
 			<Alert variant="error" messages={form && 'messages' in form ? form.messages : undefined} />
 			<input type="hidden" name="token" value={data.token} />
-			<p class="text-sm text-stone-600">Presione el botón para confirmar su correo.</p>
-			<Button type="submit" loading={submitting}>Confirmar mi correo</Button>
+			<p class="text-sm text-stone-600">
+				{t(
+					'Presione el botón para confirmar su correo.',
+					'Press the button to confirm your email.'
+				)}
+			</p>
+			<Button type="submit" loading={submitting}
+				>{t('Confirmar mi correo', 'Confirm my email')}</Button
+			>
 		</form>
 	{/if}
 </AuthCard>

@@ -1,3 +1,4 @@
+import { t } from '#lib/i18n.ts';
 import type { CustomerProfile, Message } from '#lib/api/types.ts';
 import { failFromApi, loadError, optionalText, text } from '#lib/server/forms.ts';
 import type { Actions, PageServerLoad } from './$types';
@@ -23,7 +24,7 @@ export const actions: Actions = {
 		};
 		try {
 			await locals.api.request('/store/profile', { method: 'PATCH', body });
-			return { success: 'Sus datos fueron actualizados.' };
+			return { success: t('Sus datos fueron actualizados.', 'Your details were updated.') };
 		} catch (err) {
 			return failFromApi(err);
 		}

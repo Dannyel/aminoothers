@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t } from '#lib/i18n.ts';
 	import Icon from './Icon.svelte';
 
 	/**
@@ -9,7 +10,7 @@
 		name,
 		max,
 		value = $bindable(1),
-		label = 'Cantidad',
+		label = t('Cantidad', 'Quantity'),
 		id = name
 	}: { name: string; max: number; value?: number; label?: string; id?: string } = $props();
 
@@ -30,7 +31,7 @@
 			onclick={() => (value = clamp(value - 1))}
 		>
 			<Icon name="minus" class="size-4" />
-			<span class="sr-only">Disminuir cantidad</span>
+			<span class="sr-only">{t('Disminuir cantidad', 'Decrease quantity')}</span>
 		</button>
 		<input
 			{id}
@@ -50,7 +51,7 @@
 			onclick={() => (value = clamp(value + 1))}
 		>
 			<Icon name="plus" class="size-4" />
-			<span class="sr-only">Aumentar cantidad</span>
+			<span class="sr-only">{t('Aumentar cantidad', 'Increase quantity')}</span>
 		</button>
 	</div>
 </div>

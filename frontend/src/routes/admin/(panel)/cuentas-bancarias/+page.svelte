@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t } from '#lib/i18n.ts';
 	import { resolve } from '$app/paths';
 	import BankAccountForm from '#lib/components/admin/BankAccountForm.svelte';
 	import PageHeading from '#lib/components/PageHeading.svelte';
@@ -11,14 +12,20 @@
 </script>
 
 <PageHeading
-	title="Cuentas bancarias"
-	description="Cuentas que ve el cliente para pagar por transferencia."
+	title={t('Cuentas bancarias', 'Bank accounts')}
+	description={t(
+		'Cuentas que ve el cliente para pagar por transferencia.',
+		'Accounts the customer sees to pay by bank transfer.'
+	)}
 />
 
 <div class="flex flex-col gap-6">
 	{#if data.rows.length === 0}
-		<EmptyState title="Aún no hay cuentas bancarias">
-			Sin cuentas activas los clientes no pueden pagar por transferencia.
+		<EmptyState title={t('Aún no hay cuentas bancarias', 'No bank accounts yet')}>
+			{t(
+				'Sin cuentas activas los clientes no pueden pagar por transferencia.',
+				'Without active accounts, customers cannot pay by bank transfer.'
+			)}
 		</EmptyState>
 	{:else}
 		<div class="card overflow-x-auto">
@@ -27,10 +34,10 @@
 					class="bg-stone-50 text-left text-xs font-medium tracking-wide text-stone-500 uppercase"
 				>
 					<tr>
-						<th class="px-4 py-3">Banco</th>
-						<th class="px-4 py-3">Cuenta</th>
-						<th class="px-4 py-3">Titular</th>
-						<th class="px-4 py-3">Estado</th>
+						<th class="px-4 py-3">{t('Banco', 'Bank')}</th>
+						<th class="px-4 py-3">{t('Cuenta', 'Account')}</th>
+						<th class="px-4 py-3">{t('Titular', 'Account holder')}</th>
+						<th class="px-4 py-3">{t('Estado', 'Status')}</th>
 					</tr>
 				</thead>
 				<tbody class="divide-y divide-stone-100">
@@ -46,7 +53,7 @@
 							<td class="px-4 py-3">{a.accountHolder}</td>
 							<td class="px-4 py-3">
 								<Badge tone={a.isActive ? 'success' : 'neutral'}
-									>{a.isActive ? 'Activa' : 'Inactiva'}</Badge
+									>{a.isActive ? t('Activa', 'Active') : t('Inactiva', 'Inactive')}</Badge
 								>
 							</td>
 						</tr>
@@ -56,9 +63,9 @@
 		</div>
 	{/if}
 	<section class="flex flex-col gap-3">
-		<h2 class="font-semibold text-stone-900">Nueva cuenta</h2>
+		<h2 class="font-semibold text-stone-900">{t('Nueva cuenta', 'New account')}</h2>
 		<Alert variant="success" messages={form && 'success' in form ? form.success : undefined} />
 		<Alert variant="error" messages={form && 'messages' in form ? form.messages : undefined} />
-		<BankAccountForm action="?/create" submitLabel="Agregar" />
+		<BankAccountForm action="?/create" submitLabel={t('Agregar', 'Add')} />
 	</section>
 </div>

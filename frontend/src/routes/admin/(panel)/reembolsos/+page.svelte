@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t } from '#lib/i18n.ts';
 	import { enhance } from '$app/forms';
 	import { resolve } from '$app/paths';
 	import PageHeading from '#lib/components/PageHeading.svelte';
@@ -22,14 +23,20 @@
 	const statuses: RefundStatus[] = ['PENDING', 'COMPLETED', 'CANCELLED'];
 </script>
 
-<PageHeading title="Reembolsos" description="Reembolsos por cancelaciones y devoluciones." />
+<PageHeading
+	title={t('Reembolsos', 'Refunds')}
+	description={t(
+		'Reembolsos por cancelaciones y devoluciones.',
+		'Refunds for cancellations and returns.'
+	)}
+/>
 
 <div class="mb-4 flex flex-col gap-2">
 	<Alert variant="success" messages={form && 'success' in form ? form.success : undefined} />
 	<Alert variant="error" messages={form && 'messages' in form ? form.messages : undefined} />
 	<form method="get" class="flex items-end gap-2">
 		<label class="flex flex-col gap-1 text-sm">
-			<span class="font-medium text-stone-700">Estado</span>
+			<span class="font-medium text-stone-700">{t('Estado', 'Status')}</span>
 			<select
 				name="status"
 				value={data.status}
@@ -40,14 +47,15 @@
 			</select>
 		</label>
 		<noscript
-			><button class="rounded-lg border border-stone-300 px-3 py-2 text-sm">Filtrar</button
+			><button class="rounded-lg border border-stone-300 px-3 py-2 text-sm"
+				>{t('Filtrar', 'Filter')}</button
 			></noscript
 		>
 	</form>
 </div>
 
 {#if data.refunds.items.length === 0}
-	<EmptyState title="No hay reembolsos en este estado" />
+	<EmptyState title={t('No hay reembolsos en este estado', 'No refunds in this status')} />
 {:else}
 	<ul class="flex flex-col gap-3">
 		{#each data.refunds.items as r (r.id)}
@@ -65,9 +73,10 @@
 					<span class="font-semibold">{formatMoney(r.amount)}</span>
 				</div>
 				<p class="text-xs text-stone-500">
-					Registrado {formatDateTime(r.createdAt)}{r.processedAt
-						? ` · procesado ${formatDateTime(r.processedAt)} por ${r.processedBy?.name ?? '—'}`
-						: ''}{r.reference ? ` · ref. ${r.reference}` : ''}
+					{t('Registrado', 'Recorded')}
+					{formatDateTime(r.createdAt)}{r.processedAt
+						? ` · ${t('procesado', 'processed')} ${formatDateTime(r.processedAt)} ${t('por', 'by')} ${r.processedBy?.name ?? '—'}`
+						: ''}{r.reference ? ` · ${t('ref.', 'ref.')} ${r.reference}` : ''}
 				</p>
 				{#if r.status === 'PENDING' && canManage}
 					<div class="flex flex-wrap items-end gap-2">
@@ -77,14 +86,17 @@
 								name="reference"
 								required
 								maxlength={100}
-								placeholder="Referencia de la transferencia o recibo"
+								placeholder={t(
+									'Referencia de la transferencia o recibo',
+									'Transfer or receipt reference'
+								)}
 								class="rounded-lg border-stone-300 text-sm shadow-sm focus:border-brand-600 focus:ring-brand-600"
 							/>
-							<Button type="submit">Completar</Button>
+							<Button type="submit">{t('Completar', 'Complete')}</Button>
 						</form>
 						<form method="post" action="?/cancelRefund" use:enhance>
 							<input type="hidden" name="refundId" value={r.id} />
-							<Button type="submit" variant="ghost">Anular</Button>
+							<Button type="submit" variant="ghost">{t('Anular', 'Void')}</Button>
 						</form>
 					</div>
 				{/if}

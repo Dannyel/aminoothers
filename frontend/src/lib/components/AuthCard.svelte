@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t } from '#lib/i18n.ts';
 	import type { Snippet } from 'svelte';
 
 	let {
@@ -10,7 +11,7 @@
 </script>
 
 <svelte:head>
-	<title>{title} · Tienda en línea</title>
+	<title>{title} · {t('Tienda en línea', 'Online store')}</title>
 </svelte:head>
 
 <div class="mx-auto w-full max-w-md px-4 py-14 sm:py-20">

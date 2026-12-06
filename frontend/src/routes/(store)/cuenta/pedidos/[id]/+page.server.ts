@@ -1,3 +1,4 @@
+import { t } from '#lib/i18n.ts';
 import { fail } from '@sveltejs/kit';
 import type { BankAccount, OrderDetail } from '#lib/api/types.ts';
 import { failFromApi, loadError, optionalText, text } from '#lib/server/forms.ts';
@@ -25,7 +26,12 @@ export const actions: Actions = {
 				method: 'POST',
 				body: { reason }
 			});
-			return { success: 'Pedido cancelado. Los productos reservados quedaron liberados.' };
+			return {
+				success: t(
+					'Pedido cancelado. Los productos reservados quedaron liberados.',
+					'Order cancelled. The reserved items were released.'
+				)
+			};
 		} catch (err) {
 			return failFromApi(err);
 		}
@@ -41,7 +47,12 @@ export const actions: Actions = {
 			transferDate: text(data, 'transferDate')
 		};
 		if (!(file instanceof File) || file.size === 0) {
-			return fail(400, { messages: ['Adjunte el comprobante de la transferencia.'], values });
+			return fail(400, {
+				messages: [
+					t('Adjunte el comprobante de la transferencia.', 'Attach the transfer receipt.')
+				],
+				values
+			});
 		}
 		const body = new FormData();
 		for (const [key, value] of Object.entries(values)) body.append(key, value);
@@ -53,8 +64,10 @@ export const actions: Actions = {
 				timeoutMs: 30_000
 			});
 			return {
-				success:
-					'Recibimos su comprobante. La tienda verificará el pago; el estado del pedido se actualiza en esta página.'
+				success: t(
+					'Recibimos su comprobante. La tienda verificará el pago; el estado del pedido se actualiza en esta página.',
+					'We received your receipt. The store will verify the payment; the order status updates on this page.'
+				)
 			};
 		} catch (err) {
 			return failFromApi(err, values);

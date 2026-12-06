@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t } from '#lib/i18n.ts';
 	import { resolve } from '$app/paths';
 	import { navigating } from '$app/state';
 	import { SvelteURLSearchParams } from 'svelte/reactivity';
@@ -18,17 +19,19 @@
 	);
 	const brand = $derived(data.products.brands.find((b) => b.slug === filters.marca));
 	const title = $derived(
-		filters.q ? `«${filters.q}»` : (subcategory?.name ?? category?.name ?? 'Todos los productos')
+		filters.q
+			? `«${filters.q}»`
+			: (subcategory?.name ?? category?.name ?? t('Todos los productos', 'All products'))
 	);
 	const total = $derived(data.products.total);
 	// Muestra siluetas solo mientras se navega dentro del catálogo.
 	const loading = $derived(navigating.to?.url.pathname === catalogPath);
 
 	const SORT_OPTIONS = [
-		{ value: 'name', label: 'Nombre (A–Z)' },
-		{ value: 'newest', label: 'Más recientes' },
-		{ value: 'price_asc', label: 'Precio: menor a mayor' },
-		{ value: 'price_desc', label: 'Precio: mayor a menor' }
+		{ value: 'name', label: ['Nombre (A–Z)', 'Name (A–Z)'] },
+		{ value: 'newest', label: ['Más recientes', 'Newest'] },
+		{ value: 'price_asc', label: ['Precio: menor a mayor', 'Price: low to high'] },
+		{ value: 'price_desc', label: ['Precio: mayor a menor', 'Price: high to low'] }
 	] as const;
 
 	type Key = 'q' | 'categoria' | 'subcategoria' | 'marca' | 'orden';
@@ -47,7 +50,7 @@
 
 	const chips = $derived(
 		[
-			filters.q && { label: `Búsqueda: ${filters.q}`, href: href({ q: '' }) },
+			filters.q && { label: `${t('Búsqueda', 'Search')}: ${filters.q}`, href: href({ q: '' }) },
 			category && { label: category.name, href: href({ categoria: '', subcategoria: '' }) },
 			subcategory && { label: subcategory.name, href: href({ subcategoria: '' }) },
 			brand && { label: brand.name, href: href({ marca: '' }) }
@@ -66,19 +69,22 @@
 <!-- eslint-disable svelte/no-navigation-without-resolve -->
 
 <svelte:head>
-	<title>{filters.q ? `Resultados para ${title}` : title} · {data.info.tradeName}</title>
+	<title
+		>{filters.q ? `${t('Resultados para', 'Results for')} ${title}` : title} · {data.info
+			.tradeName}</title
+	>
 </svelte:head>
 
 {#snippet filterPanel()}
 	<div class="flex flex-col gap-8">
 		<section aria-labelledby="filter-category">
-			<h2 id="filter-category" class="eyebrow mb-3">Categoría</h2>
+			<h2 id="filter-category" class="eyebrow mb-3">{t('Categoría', 'Category')}</h2>
 			<ul class="flex flex-col gap-0.5">
 				<li>
 					<a
 						href={href({ categoria: '', subcategoria: '' })}
 						class={option(!filters.categoria)}
-						aria-current={!filters.categoria ? 'true' : undefined}>Todas</a
+						aria-current={!filters.categoria ? 'true' : undefined}>{t('Todas', 'All')}</a
 					>
 				</li>
 				{#each data.categories as c (c.id)}
@@ -113,10 +119,10 @@
 
 		{#if data.products.brands.length > 0}
 			<section aria-labelledby="filter-brand">
-				<h2 id="filter-brand" class="eyebrow mb-3">Marca</h2>
+				<h2 id="filter-brand" class="eyebrow mb-3">{t('Marca', 'Brand')}</h2>
 				<ul class="flex flex-col gap-0.5">
 					<li>
-						<a href={href({ marca: '' })} class={option(!filters.marca)}>Todas</a>
+						<a href={href({ marca: '' })} class={option(!filters.marca)}>{t('Todas', 'All')}</a>
 					</li>
 					{#each data.products.brands as b (b.id)}
 						<li>
@@ -134,15 +140,15 @@
 {/snippet}
 
 <div class="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14">
-	<nav aria-label="Ruta" class="mb-6 text-sm text-stone-500">
+	<nav aria-label={t('Ruta', 'Breadcrumb')} class="mb-6 text-sm text-stone-500">
 		<ol class="flex flex-wrap items-center gap-1.5">
-			<li><a href={resolve('')} class="hover:text-stone-950">Inicio</a></li>
+			<li><a href={resolve('')} class="hover:text-stone-950">{t('Inicio', 'Home')}</a></li>
 			<li aria-hidden="true">/</li>
 			<li>
 				{#if category || filters.q}
-					<a href={catalogPath} class="hover:text-stone-950">Productos</a>
+					<a href={catalogPath} class="hover:text-stone-950">{t('Productos', 'Products')}</a>
 				{:else}
-					<span aria-current="page" class="text-stone-950">Productos</span>
+					<span aria-current="page" class="text-stone-950">{t('Productos', 'Products')}</span>
 				{/if}
 			</li>
 			{#if category}
@@ -164,7 +170,7 @@
 
 	<header class="mb-10 flex flex-wrap items-end justify-between gap-6">
 		<div>
-			{#if filters.q}<p class="eyebrow mb-2">Resultados para</p>{/if}
+			{#if filters.q}<p class="eyebrow mb-2">{t('Resultados para', 'Results for')}</p>{/if}
 			<h1 class="text-4xl sm:text-5xl">{title}</h1>
 			{#if category?.description && !filters.q}
 				<p class="mt-3 max-w-2xl text-stone-600">{category.description}</p>
@@ -173,7 +179,7 @@
 	</header>
 
 	<div class="grid gap-10 lg:grid-cols-[15rem_1fr] lg:gap-12">
-		<aside class="hidden lg:block" aria-label="Filtros">
+		<aside class="hidden lg:block" aria-label={t('Filtros', 'Filters')}>
 			<div class="sticky top-36">{@render filterPanel()}</div>
 		</aside>
 
@@ -187,7 +193,8 @@
 						class="btn btn-secondary min-h-10 w-full justify-between px-4 sm:w-auto sm:justify-center"
 					>
 						<span class="flex items-center gap-2">
-							<Icon name="sliders" class="size-4" /> Filtros
+							<Icon name="sliders" class="size-4" />
+							{t('Filtros', 'Filters')}
 							{#if chips.length > 0}
 								<span
 									class="flex size-5 items-center justify-center rounded-full bg-stone-900 text-[0.6875rem] text-white"
@@ -207,7 +214,7 @@
 
 				<p class="text-sm text-stone-500 sm:mr-auto" aria-live="polite">
 					<span class="font-medium text-stone-950 tabular-nums">{total}</span>
-					{total === 1 ? 'producto' : 'productos'}
+					{total === 1 ? t('producto', 'product') : t('productos', 'products')}
 				</p>
 
 				<form method="get" action={catalogPath} class="flex items-center gap-2">
@@ -220,7 +227,7 @@
 					{/if}
 					{#if filters.marca}<input type="hidden" name="marca" value={filters.marca} />{/if}
 					<label for="catalog-sort" class="text-sm whitespace-nowrap text-stone-500"
-						>Ordenar por</label
+						>{t('Ordenar por', 'Sort by')}</label
 					>
 					<select
 						id="catalog-sort"
@@ -229,14 +236,22 @@
 						onchange={(e) => e.currentTarget.form?.requestSubmit()}
 						class="min-h-10 rounded-full! border-stone-200! py-1.5 pr-9 pl-4 text-sm"
 					>
-						{#each SORT_OPTIONS as o (o.value)}<option value={o.value}>{o.label}</option>{/each}
+						{#each SORT_OPTIONS as o (o.value)}<option value={o.value}
+								>{t(o.label[0], o.label[1])}</option
+							>{/each}
 					</select>
-					<noscript><button class="btn btn-secondary min-h-10 px-4">Aplicar</button></noscript>
+					<noscript
+						><button class="btn btn-secondary min-h-10 px-4">{t('Aplicar', 'Apply')}</button
+						></noscript
+					>
 				</form>
 			</div>
 
 			{#if chips.length > 0}
-				<ul class="mb-8 flex flex-wrap items-center gap-2" aria-label="Filtros activos">
+				<ul
+					class="mb-8 flex flex-wrap items-center gap-2"
+					aria-label={t('Filtros activos', 'Active filters')}
+				>
 					{#each chips as chip (chip.label)}
 						<li>
 							<a
@@ -245,26 +260,31 @@
 							>
 								{chip.label}
 								<Icon name="close" class="size-3.5" />
-								<span class="sr-only">(quitar filtro)</span>
+								<span class="sr-only">{t('(quitar filtro)', '(remove filter)')}</span>
 							</a>
 						</li>
 					{/each}
 					<li>
-						<a href={catalogPath} class="link ml-1 text-sm">Limpiar todo</a>
+						<a href={catalogPath} class="link ml-1 text-sm">{t('Limpiar todo', 'Clear all')}</a>
 					</li>
 				</ul>
 			{/if}
 
 			<div aria-busy={loading}>
 				{#if loading}
-					<p class="sr-only" role="status">Cargando productos…</p>
+					<p class="sr-only" role="status">{t('Cargando productos…', 'Loading products…')}</p>
 					<ul class="grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-6 xl:grid-cols-3">
 						{#each { length: 6 }, i (i)}<li><ProductCardSkeleton /></li>{/each}
 					</ul>
 				{:else if data.products.items.length === 0}
-					<EmptyState title="No encontramos productos" icon="search">
-						Pruebe con otro nombre, marca o ingrediente, o
-						<a href={catalogPath} class="link">vea todo el catálogo</a>.
+					<EmptyState title={t('No encontramos productos', 'No products found')} icon="search">
+						{t(
+							'Pruebe con otro nombre, marca o ingrediente, o',
+							'Try another name, brand or ingredient, or'
+						)}
+						<a href={catalogPath} class="link"
+							>{t('vea todo el catálogo', 'browse the whole catalog')}</a
+						>.
 					</EmptyState>
 				{:else}
 					<ul class="grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-6 xl:grid-cols-3">

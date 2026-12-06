@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t } from '#lib/i18n.ts';
 	import { resolve } from '$app/paths';
 	import { enhance } from '$app/forms';
 	import Alert from '#lib/components/ui/Alert.svelte';
@@ -27,7 +28,7 @@
 >
 	<Alert variant="error" messages={form?.messages} />
 	<TextField
-		label="Correo electrónico"
+		label={t('Correo electrónico', 'Email')}
 		name="email"
 		type="email"
 		autocomplete="email"
@@ -35,7 +36,7 @@
 		value={form?.values?.email ?? ''}
 	/>
 	<TextField
-		label="Contraseña"
+		label={t('Contraseña', 'Password')}
 		name="password"
 		type="password"
 		autocomplete="current-password"
@@ -43,8 +44,8 @@
 	/>
 	<div class="text-right text-sm">
 		<a href={resolve('recuperar-contrasena')} class="text-brand-700 hover:underline"
-			>¿Olvidó su contraseña?</a
+			>{t('¿Olvidó su contraseña?', 'Forgot your password?')}</a
 		>
 	</div>
-	<Button type="submit" loading={submitting}>Iniciar sesión</Button>
+	<Button type="submit" loading={submitting}>{t('Iniciar sesión', 'Sign in')}</Button>
 </form>

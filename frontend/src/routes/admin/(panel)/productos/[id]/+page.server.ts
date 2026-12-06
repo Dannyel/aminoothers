@@ -4,6 +4,7 @@ import { ADMIN_LOGIN, requirePermission } from '#lib/server/admin.ts';
 import { failFromApi, loadError, text } from '#lib/server/forms.ts';
 import { loadProductOptions, productFromForm } from '#lib/server/products.ts';
 import type { Actions, PageServerLoad } from './$types';
+import { t } from '#lib/i18n.ts';
 
 export const load: PageServerLoad = async ({ locals, params, url }) => {
 	requirePermission(locals, 'products.read');
@@ -26,7 +27,7 @@ export const actions: Actions = {
 		const body = productFromForm(await request.formData(), 'update');
 		try {
 			await locals.api.request(path(params.id), { method: 'PATCH', body });
-			return { success: 'Producto actualizado.' };
+			return { success: t('Producto actualizado.', 'Product updated.') };
 		} catch (err) {
 			return failFromApi(err, undefined, opts);
 		}
@@ -40,7 +41,9 @@ export const actions: Actions = {
 				body: { enabled }
 			});
 			return {
-				success: enabled ? 'Venta en línea habilitada.' : 'Venta en línea deshabilitada.'
+				success: enabled
+					? t('Venta en línea habilitada.', 'Online sale enabled.')
+					: t('Venta en línea deshabilitada.', 'Online sale disabled.')
 			};
 		} catch (err) {
 			return failFromApi(err, undefined, opts);
@@ -51,7 +54,7 @@ export const actions: Actions = {
 		const data = await request.formData();
 		const file = data.get('file');
 		if (!(file instanceof File) || file.size === 0) {
-			return fail(400, { messages: ['Seleccione una imagen.'] });
+			return fail(400, { messages: [t('Seleccione una imagen.', 'Select an image.')] });
 		}
 		const body = new FormData();
 		body.append('file', file, file.name);
@@ -59,7 +62,7 @@ export const actions: Actions = {
 		if (altText) body.append('altText', altText);
 		try {
 			await locals.api.request(path(params.id, '/images'), { method: 'POST', body });
-			return { success: 'Imagen agregada.' };
+			return { success: t('Imagen agregada.', 'Image added.') };
 		} catch (err) {
 			return failFromApi(err, undefined, opts);
 		}
@@ -72,7 +75,7 @@ export const actions: Actions = {
 				method: 'PATCH',
 				body: { isPrimary: true }
 			});
-			return { success: 'Imagen principal actualizada.' };
+			return { success: t('Imagen principal actualizada.', 'Primary image updated.') };
 		} catch (err) {
 			return failFromApi(err, undefined, opts);
 		}
@@ -86,7 +89,7 @@ export const actions: Actions = {
 				method: 'PUT',
 				body: { imageIds: order }
 			});
-			return { success: 'Orden actualizado.' };
+			return { success: t('Orden actualizado.', 'Order updated.') };
 		} catch (err) {
 			return failFromApi(err, undefined, opts);
 		}
@@ -98,7 +101,7 @@ export const actions: Actions = {
 			await locals.api.request(path(params.id, `/images/${encodeURIComponent(imageId)}`), {
 				method: 'DELETE'
 			});
-			return { success: 'Imagen eliminada.' };
+			return { success: t('Imagen eliminada.', 'Image deleted.') };
 		} catch (err) {
 			return failFromApi(err, undefined, opts);
 		}

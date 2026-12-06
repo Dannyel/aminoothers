@@ -1,3 +1,4 @@
+import { t } from '#lib/i18n.ts';
 // Acciones sobre lotes, compartidas por la página del producto y la de lotes.
 import type { RequestEvent } from '@sveltejs/kit';
 import { ADMIN_LOGIN } from './admin.ts';
@@ -22,7 +23,7 @@ export const lotActions = {
 					correctsMovementNumber: correction ? Number(correction) : undefined
 				}
 			});
-			return { success: 'Ajuste registrado.' };
+			return { success: t('Ajuste registrado.', 'Adjustment recorded.') };
 		} catch (err) {
 			return failFromApi(err, undefined, opts);
 		}
@@ -39,7 +40,7 @@ export const lotActions = {
 					notes: optionalText(data, 'notes')
 				}
 			});
-			return { success: 'Baja registrada.' };
+			return { success: t('Baja registrada.', 'Write-off recorded.') };
 		} catch (err) {
 			return failFromApi(err, undefined, opts);
 		}
@@ -52,7 +53,7 @@ export const lotActions = {
 				method: 'PATCH',
 				body: { status: text(data, 'status'), reason: optionalText(data, 'reason') }
 			});
-			return { success: 'Estado del lote actualizado.' };
+			return { success: t('Estado del lote actualizado.', 'Lot status updated.') };
 		} catch (err) {
 			return failFromApi(err, undefined, opts);
 		}

@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t } from '#lib/i18n.ts';
 	import { untrack } from 'svelte';
 	import { enhance } from '$app/forms';
 	import type { CatalogOption, ProductDetail, SaleCondition } from '#lib/api/types.ts';
@@ -63,7 +64,7 @@
 >
 	<Alert variant="error" {messages} />
 	<fieldset class="card grid gap-4 p-6 sm:grid-cols-2" {disabled}>
-		<legend class="px-1 font-medium text-stone-900">Identificación</legend>
+		<legend class="px-1 font-medium text-stone-900">{t('Identificación', 'Identification')}</legend>
 		<TextField
 			label="SKU"
 			name="sku"
@@ -71,17 +72,22 @@
 			readonly={!isNew}
 			maxlength={50}
 			value={product?.sku ?? ''}
-			hint={isNew ? 'Letras, números, punto y guiones. No se puede cambiar después.' : undefined}
+			hint={isNew
+				? t(
+						'Letras, números, punto y guiones. No se puede cambiar después.',
+						'Letters, numbers, dots and hyphens. Cannot be changed later.'
+					)
+				: undefined}
 		/>
 		<TextField
-			label="Código de barras"
+			label={t('Código de barras', 'Barcode')}
 			name="barcode"
 			maxlength={50}
 			value={product?.barcode ?? ''}
 		/>
 		<div class="sm:col-span-2">
 			<TextField
-				label="Nombre comercial"
+				label={t('Nombre comercial', 'Trade name')}
 				name="name"
 				required
 				maxlength={200}
@@ -90,14 +96,15 @@
 		</div>
 		<div class="sm:col-span-2">
 			<TextField
-				label="Descripción corta"
+				label={t('Descripción corta', 'Short description')}
 				name="shortDescription"
 				maxlength={300}
 				value={product?.shortDescription ?? ''}
 			/>
 		</div>
 		<label class="flex flex-col gap-1 text-sm sm:col-span-2">
-			<span class="font-medium text-stone-700">Descripción completa</span>
+			<span class="font-medium text-stone-700">{t('Descripción completa', 'Full description')}</span
+			>
 			<textarea
 				name="description"
 				rows="5"
@@ -109,63 +116,67 @@
 	</fieldset>
 
 	<fieldset class="card grid gap-4 p-6 sm:grid-cols-2" {disabled}>
-		<legend class="px-1 font-medium text-stone-900">Clasificación</legend>
+		<legend class="px-1 font-medium text-stone-900">{t('Clasificación', 'Classification')}</legend>
 		<SelectField
-			label="Categoría"
+			label={t('Categoría', 'Category')}
 			name="categoryId"
 			required
-			placeholder="Seleccione…"
+			placeholder={t('Seleccione…', 'Select…')}
 			options={options.categories.map((c) => ({ value: c.id, label: c.name }))}
 			bind:value={categoryId}
 		/>
 		<SelectField
-			label="Subcategoría"
+			label={t('Subcategoría', 'Subcategory')}
 			name="subcategoryId"
-			placeholder="Sin subcategoría"
+			placeholder={t('Sin subcategoría', 'No subcategory')}
 			options={subcategories.map((s) => ({ value: s.id, label: s.name }))}
 			value={product?.subcategory?.id ?? ''}
 		/>
 		<SelectField
-			label="Marca"
+			label={t('Marca', 'Brand')}
 			name="brandId"
-			placeholder="Sin marca"
+			placeholder={t('Sin marca', 'No brand')}
 			options={toOptions(options.brands)}
 			value={product?.brand?.id ?? ''}
 		/>
 		<SelectField
-			label="Fabricante"
+			label={t('Fabricante', 'Manufacturer')}
 			name="manufacturerId"
-			placeholder="Sin fabricante"
+			placeholder={t('Sin fabricante', 'No manufacturer')}
 			options={toOptions(options.manufacturers)}
 			value={product?.manufacturer?.id ?? ''}
 		/>
 		<SelectField
-			label="Presentación"
+			label={t('Presentación', 'Presentation')}
 			name="presentationId"
-			placeholder="Sin presentación"
+			placeholder={t('Sin presentación', 'No presentation')}
 			options={toOptions(options.presentations)}
 			value={product?.presentation?.id ?? ''}
 		/>
 		<SelectField
-			label="Concentración"
+			label={t('Concentración', 'Strength')}
 			name="concentrationId"
-			placeholder="Sin concentración"
+			placeholder={t('Sin concentración', 'No strength')}
 			options={toOptions(options.concentrations)}
 			value={product?.concentration?.id ?? ''}
 		/>
 		<label class="flex flex-col gap-1 text-sm">
-			<span class="font-medium text-stone-700">Principios activos</span>
+			<span class="font-medium text-stone-700">{t('Principios activos', 'Active ingredients')}</span
+			>
 			<select name="activeIngredientIds" multiple size="5" class={selectClass}>
 				{#each options.activeIngredients as item (item.id)}
 					<option value={item.id} selected={selectedIngredients.has(item.id)}>{item.name}</option>
 				{/each}
 			</select>
 			<span class="text-xs text-stone-500"
-				>Ctrl/Cmd + clic para elegir varios. Vacío si no aplica.</span
+				>{t(
+					'Ctrl/Cmd + clic para elegir varios. Vacío si no aplica.',
+					'Ctrl/Cmd + click to select several. Leave empty if not applicable.'
+				)}</span
 			>
 		</label>
 		<label class="flex flex-col gap-1 text-sm">
-			<span class="font-medium text-stone-700">Etiquetas</span>
+			<span class="font-medium text-stone-700">{t('Etiquetas', 'Tags')}</span>
 			<select name="tagIds" multiple size="5" class={selectClass}>
 				{#each options.tags as item (item.id)}
 					<option value={item.id} selected={selectedTags.has(item.id)}>{item.name}</option>
@@ -175,9 +186,11 @@
 	</fieldset>
 
 	<fieldset class="card grid gap-4 p-6 sm:grid-cols-2" {disabled}>
-		<legend class="px-1 font-medium text-stone-900">Información sanitaria</legend>
+		<legend class="px-1 font-medium text-stone-900"
+			>{t('Información sanitaria', 'Health information')}</legend
+		>
 		<SelectField
-			label="Condición de venta"
+			label={t('Condición de venta', 'Sale condition')}
 			name="saleCondition"
 			required
 			options={saleConditionOptions}
@@ -185,17 +198,20 @@
 		/>
 		<div class="text-sm text-stone-600 sm:self-end">
 			{#if saleCondition !== 'OTC'}
-				No se vende en línea en esta versión; se muestra como «no disponible en línea».
+				{t(
+					'No se vende en línea en esta versión; se muestra como «no disponible en línea».',
+					'Not sold online in this version; shown as “not available online”.'
+				)}
 			{/if}
 		</div>
 		<TextField
-			label="Registro sanitario"
+			label={t('Registro sanitario', 'Health registration')}
 			name="sanitaryRegistration"
 			maxlength={100}
 			value={product?.sanitaryRegistration ?? ''}
 		/>
 		<TextField
-			label="Vencimiento del registro"
+			label={t('Vencimiento del registro', 'Registration expiry')}
 			name="sanitaryRegistrationExpiresAt"
 			type="date"
 			value={product?.sanitaryRegistrationExpiresAt ?? ''}
@@ -203,23 +219,25 @@
 	</fieldset>
 
 	<fieldset class="card grid gap-4 p-6 sm:grid-cols-3" {disabled}>
-		<legend class="px-1 font-medium text-stone-900">Precio e inventario</legend>
+		<legend class="px-1 font-medium text-stone-900"
+			>{t('Precio e inventario', 'Price and inventory')}</legend
+		>
 		<TextField
-			label="Precio de venta (Q, IVA incluido)"
+			label={t('Precio de venta (Q, IVA incluido)', 'Sale price (Q, VAT included)')}
 			name="price"
 			required
 			inputmode="decimal"
 			value={product?.price ?? ''}
 		/>
 		<SelectField
-			label="Impuesto"
+			label={t('Impuesto', 'Tax')}
 			name="taxRateId"
 			required
 			options={options.taxRates.map((r) => ({ value: r.id, label: r.name }))}
 			value={defaultTax}
 		/>
 		<TextField
-			label="Alerta de existencias bajas"
+			label={t('Alerta de existencias bajas', 'Low stock alert')}
 			name="lowStockThreshold"
 			type="number"
 			min={0}
@@ -232,7 +250,7 @@
 				checked={product?.isActive ?? true}
 				class="rounded border-stone-300 text-brand-700 focus:ring-brand-600"
 			/>
-			Producto activo
+			{t('Producto activo', 'Active product')}
 		</label>
 	</fieldset>
 

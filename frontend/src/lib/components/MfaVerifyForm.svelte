@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t } from '#lib/i18n.ts';
 	import { enhance } from '$app/forms';
 	import Alert from '#lib/components/ui/Alert.svelte';
 	import Button from '#lib/components/ui/Button.svelte';
@@ -25,7 +26,7 @@
 {#if form?.expired}
 	<Alert variant="error" messages={form.messages} />
 	<a href={loginHref} class="mt-4 inline-block font-medium text-brand-700 hover:underline"
-		>Volver a iniciar sesión</a
+		>{t('Volver a iniciar sesión', 'Back to sign in')}</a
 	>
 {:else}
 	<form
@@ -43,7 +44,7 @@
 		<input type="hidden" name="method" value={useRecovery ? 'recovery' : 'totp'} />
 		{#if useRecovery}
 			<TextField
-				label="Código de recuperación"
+				label={t('Código de recuperación', 'Recovery code')}
 				name="recoveryCode"
 				autocomplete="off"
 				required
@@ -52,24 +53,30 @@
 			/>
 		{:else}
 			<TextField
-				label="Código de 6 dígitos"
+				label={t('Código de 6 dígitos', '6-digit code')}
 				name="code"
 				inputmode="numeric"
 				autocomplete="one-time-code"
 				maxlength={7}
 				required
-				hint="Ábralo en su app autenticadora (Google Authenticator, Microsoft Authenticator…)."
+				hint={t(
+					'Ábralo en su app autenticadora (Google Authenticator, Microsoft Authenticator…).',
+					'Open your authenticator app (Google Authenticator, Microsoft Authenticator…).'
+				)}
 			/>
 		{/if}
-		<Button type="submit" loading={submitting}>Verificar</Button>
+		<Button type="submit" loading={submitting}>{t('Verificar', 'Verify')}</Button>
 		<button
 			type="button"
 			class="text-sm text-brand-700 hover:underline"
 			onclick={() => (useRecovery = !useRecovery)}
 		>
 			{useRecovery
-				? 'Usar el código de la app'
-				: '¿Perdió su teléfono? Use un código de recuperación'}
+				? t('Usar el código de la app', 'Use the app code')
+				: t(
+						'¿Perdió su teléfono? Use un código de recuperación',
+						'Lost your phone? Use a recovery code'
+					)}
 		</button>
 	</form>
 {/if}
