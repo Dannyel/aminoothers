@@ -270,7 +270,7 @@ Trigger que rechaza `UPDATE` y `DELETE`. Un error se corrige con un movimiento d
 | Copia de entrega | `ship_recipient_name`, `ship_phone`, `ship_address_line1`, `ship_address_line2?`, `ship_zone?`, `ship_municipality`, `ship_department`, `ship_reference?`, `customer_address_id?` FK (solo referencia) |
 | Envío | `shipping_method_id` FK, `shipping_method_name` (copia), `shipping_cost` |
 | Pago | `payment_method` enum(`BANK_TRANSFER`,`CASH_ON_DELIVERY`) |
-| Importes | `currency` (GTQ), `subtotal`, `discount_total`, `tax_total`, `total` — todos calculados en backend |
+| Importes | `currency` (USD desde la D22; antes GTQ), `subtotal`, `discount_total`, `tax_total`, `total` — todos calculados en backend |
 | Otros | `customer_notes?`, `requires_prescription_review` bool, timestamps |
 
 `CHECK (total = subtotal - discount_total + shipping_cost)` (con precios con IVA incluido; ver decisión D1).
@@ -333,7 +333,7 @@ El comprobante `INTERNAL_RECEIPT` lleva la leyenda "Documento interno — no con
 
 **notification_logs** — Bandeja de salida de correo (outbox en la misma BD). `id` · `type` (ORDER_CONFIRMED, TRANSFER_APPROVED…) · `recipient` · `subject` · `payload` JSONB · `status` enum(`PENDING`,`SENT`,`FAILED`) · `attempts` · `last_error?` · `sent_at?` · `related_type?` · `related_id?` · `created_at`.
 
-**store_settings** — Fila única (`CHECK id = 1`), columnas tipadas: `trade_name` · `legal_name` · `tax_id` · `fiscal_address` · `logo_file_id?` · `phone` · `email` · `whatsapp?` · `currency` (GTQ) · `timezone` · `prices_include_tax` bool · `near_expiry_days` (p. ej. 90) · `min_shelf_life_days_for_sale` (p. ej. 30) · `transfer_reservation_hours` · `cod_reservation_hours` · `max_failed_logins` · `notification_from_email` · `staff_alert_email?` · `updated_by` · `updated_at`.
+**store_settings** — Fila única (`CHECK id = 1`), columnas tipadas: `trade_name` · `legal_name` · `tax_id` · `fiscal_address` · `logo_file_id?` · `phone` · `email` · `whatsapp?` · `currency` (USD; ver D22) · `timezone` · `prices_include_tax` bool · `near_expiry_days` (p. ej. 90) · `min_shelf_life_days_for_sale` (p. ej. 30) · `transfer_reservation_hours` · `cod_reservation_hours` · `max_failed_logins` · `notification_from_email` · `staff_alert_email?` · `updated_by` · `updated_at`.
 
 **Ajustes de la Fase 9 (ADR-009):** `notification_logs.type` es un enum (`ORDER_PLACED`, `ORDER_STATUS_CHANGED`, `STAFF_TRANSFER_TO_VERIFY`, `STAFF_INVENTORY_DIGEST`); se agregan `next_attempt_at`, `dedupe_key` y `updated_at`, y `subject` se completa al enviar. `audit_logs` guarda `route` y `status_code`; `entity` se reemplaza por `module` + `route` y `action` es el nombre de la operación (o `LOGIN`, `LOGIN_FAILED`, `ACCOUNT_LOCKED`).
 

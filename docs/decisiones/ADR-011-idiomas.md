@@ -20,7 +20,7 @@ Alcance acordado con el usuario:
   - los correos que envía el backend.
   - Traducirlos implicaría cambiar el backend y queda fuera de este alcance.
 - **Se mantienen igual en los dos idiomas:**
-  - la moneda (quetzales, `Q1,234.50`);
+  - la moneda (dólares estadounidenses, `$1,234.50`; ver D22 en [ADR-012](ADR-012-moneda.md));
   - los prefijos de los documentos (`PED-`, `CI-`, `OC-`, `DEV-`), para que cliente y personal hablen del mismo número;
   - las rutas de la tienda (`/productos`, `/carrito`…).
 

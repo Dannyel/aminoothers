@@ -32,7 +32,7 @@ export class PromotionInputDto {
   @IsEnum(PromotionType)
   type: PromotionType;
 
-  /** Porcentaje (1–100) o monto en quetzales por unidad. */
+  /** Porcentaje (1–100) o monto en dólares por unidad. */
   @IsPromotionValue() value: string;
 
   /** Fecha y hora ISO 8601 con zona (p. ej. 2027-01-01T00:00:00-06:00). */

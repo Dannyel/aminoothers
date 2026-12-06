@@ -121,7 +121,7 @@
 					</label>
 					<label class="flex flex-col gap-1">
 						<span class="font-medium text-stone-700"
-							>{t('Costo de la mensajería (Q)', 'Courier cost (Q)')}</span
+							>{t('Costo de la mensajería ($)', 'Courier cost ($)')}</span
 						>
 						<input
 							name="courierCost"
@@ -190,7 +190,7 @@
 					{#if isCod}
 						<label class="flex flex-col gap-1">
 							<span class="font-medium text-stone-700"
-								>{t('Monto cobrado (Q)', 'Amount collected (Q)')}</span
+								>{t('Monto cobrado ($)', 'Amount collected ($)')}</span
 							>
 							<input
 								name="collectedAmount"

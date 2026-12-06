@@ -114,7 +114,7 @@
 					</label>
 					<label class="flex flex-col gap-1 text-sm">
 						<span class="font-medium text-stone-700 {index > 0 ? 'sm:sr-only' : ''}"
-							>{t('Costo unit. (Q)', 'Unit cost (Q)')}</span
+							>{t('Costo unit. ($)', 'Unit cost ($)')}</span
 						>
 						<input
 							name="unitCost"

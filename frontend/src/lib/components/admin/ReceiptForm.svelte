@@ -58,7 +58,7 @@
 					<th class="py-2 pr-3">{t('Lote', 'Lot')}</th>
 					<th class="py-2 pr-3">{t('Vencimiento', 'Expiry')}</th>
 					<th class="py-2 pr-3">{t('Cantidad', 'Quantity')}</th>
-					<th class="py-2 pr-3">{t('Costo unit. (Q)', 'Unit cost (Q)')}</th>
+					<th class="py-2 pr-3">{t('Costo unit. ($)', 'Unit cost ($)')}</th>
 					<th class="py-2 pr-3">{t('Estado', 'Status')}</th>
 					<th></th>
 				</tr>

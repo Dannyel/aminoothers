@@ -12,6 +12,7 @@
 		formatDate,
 		formatDateTime,
 		formatMoney,
+		formatUnitCost,
 		formatOrderNumber,
 		LOT_STATUS_LABELS,
 		PURCHASE_ORDER_STATUS_LABELS,
@@ -128,7 +129,7 @@
 						>
 						<td class="px-4 py-3 text-right">{item.quantityOrdered}</td>
 						<td class="px-4 py-3 text-right">{item.quantityReceived}</td>
-						<td class="px-4 py-3 text-right">Q{item.unitCost}</td>
+						<td class="px-4 py-3 text-right">{formatUnitCost(item.unitCost)}</td>
 						<td class="px-4 py-3 text-right">{formatMoney(item.lineSubtotal)}</td>
 						<td class="px-4 py-3 text-right">{formatMoney(item.lineTax)}</td>
 						<td class="px-4 py-3 text-right">{formatMoney(item.lineTotal)}</td>
@@ -170,7 +171,7 @@
 								{item.product.name}: {item.quantity}
 								{t('u.', 'u.')} · {t('lote', 'lot')}
 								{item.lot.lotNumber} · {t('vence', 'expires')}
-								{formatDate(item.lot.expirationDate)} · Q{item.unitCost} · {LOT_STATUS_LABELS[
+								{formatDate(item.lot.expirationDate)} · {formatUnitCost(item.unitCost)} · {LOT_STATUS_LABELS[
 									item.initialStatus
 								]}
 							</li>

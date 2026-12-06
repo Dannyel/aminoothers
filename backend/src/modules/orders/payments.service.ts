@@ -325,7 +325,7 @@ export class PaymentsService {
       const amount = new Decimal(dto.amount);
       if (amount.lte(0) || amount.gt(remaining)) {
         throw new BadRequestException(
-          `El reembolso debe ser mayor que cero y no superar Q${remaining.toFixed(2)}`,
+          `El reembolso debe ser mayor que cero y no superar $${remaining.toFixed(2)}`,
         );
       }
       const refund = await tx.refund.create({

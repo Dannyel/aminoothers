@@ -19,8 +19,11 @@ export interface TemplateContext {
   storeName: string;
 }
 
+/** Dólares: "1234.5" → "$1,234.50". */
 export const money = (amount: string): string =>
-  `Q ${Number(amount).toLocaleString('es-GT', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+  new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(
+    Number(amount),
+  );
 
 const dateTime = (iso: string): string =>
   new Intl.DateTimeFormat('es-GT', {

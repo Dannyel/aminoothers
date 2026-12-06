@@ -81,7 +81,7 @@ describe('plantillas de notificación', () => {
     expect(transfer.subject).toBe(
       'Pago verificado: pedido PED-000007 confirmado',
     );
-    expect(cod.text).toContain('Pagará Q 156.00 en efectivo');
+    expect(cod.text).toContain('Pagará $156.00 en efectivo');
   });
 
   it('escapa en el HTML los textos que vienen del usuario', () => {

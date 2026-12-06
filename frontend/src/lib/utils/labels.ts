@@ -63,11 +63,21 @@ export const SALE_CONDITION_LABELS = bilingual<SaleCondition>({
 	CONTROLLED: ['Controlado', 'Controlled']
 });
 
-/** Quetzales con dos decimales: "125.5" → "Q125.50" (mismo formato en los dos idiomas). */
+/** Dólares con dos decimales: "1234.5" → "$1,234.50" (mismo formato en los dos idiomas). */
 export function formatMoney(amount: string | number): string {
-	return new Intl.NumberFormat('es-GT', { style: 'currency', currency: 'GTQ' }).format(
+	return new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(
 		Number(amount)
 	);
+}
+
+/** Costo unitario en dólares con hasta 4 decimales (así se guarda): "12.3456" → "$12.3456". */
+export function formatUnitCost(amount: string | number): string {
+	return new Intl.NumberFormat('en-US', {
+		style: 'currency',
+		currency: 'USD',
+		minimumFractionDigits: 2,
+		maximumFractionDigits: 4
+	}).format(Number(amount));
 }
 
 /** El backend ya resuelve los permisos efectivos (incluido el superadministrador). */

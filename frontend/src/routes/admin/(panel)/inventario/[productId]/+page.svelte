@@ -10,7 +10,7 @@
 	import EmptyState from '#lib/components/ui/EmptyState.svelte';
 	import SelectField from '#lib/components/ui/SelectField.svelte';
 	import TextField from '#lib/components/ui/TextField.svelte';
-	import { can, formatDate } from '#lib/utils/labels.ts';
+	import { can, formatDate, formatUnitCost } from '#lib/utils/labels.ts';
 	import type { PageProps } from './$types';
 
 	let { data, form }: PageProps = $props();
@@ -80,7 +80,7 @@
 								{t('Vence', 'Expires')}: {formatDate(lot.expirationDate)} · {t(
 									'Costo promedio',
 									'Average cost'
-								)}: Q{lot.avgUnitCost}
+								)}: {formatUnitCost(lot.avgUnitCost)}
 								{#if lot.statusReason}· {lot.statusReason}{/if}
 							</p>
 						</div>

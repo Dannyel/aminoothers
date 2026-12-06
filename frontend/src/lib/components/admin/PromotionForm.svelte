@@ -71,7 +71,7 @@
 		<select name="type" value={promotion?.type ?? 'PERCENTAGE'} class={field}>
 			<option value="PERCENTAGE">{t('Porcentaje', 'Percentage')}</option>
 			<option value="FIXED_AMOUNT"
-				>{t('Monto fijo por unidad (Q)', 'Fixed amount per unit (Q)')}</option
+				>{t('Monto fijo por unidad ($)', 'Fixed amount per unit ($)')}</option
 			>
 		</select>
 	</label>
@@ -82,8 +82,8 @@
 		inputmode="decimal"
 		pattern={'\\d{1,10}(\\.\\d{1,2})?'}
 		hint={t(
-			'Porcentaje (1 a 100) o quetzales por unidad, menor que el precio.',
-			'Percentage (1 to 100) or quetzales per unit, less than the price.'
+			'Porcentaje (1 a 100) o dólares por unidad, menor que el precio.',
+			'Percentage (1 to 100) or dollars per unit, less than the price.'
 		)}
 		value={promotion?.value ?? ''}
 	/>

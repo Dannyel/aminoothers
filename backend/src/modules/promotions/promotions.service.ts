@@ -210,7 +210,7 @@ export class PromotionsService {
       const tooHigh = products.find((p) => amount.gte(p.price));
       if (tooHigh) {
         throw new BadRequestException(
-          `El descuento debe ser menor que el precio de «${tooHigh.name}» (Q${tooHigh.price.toFixed(2)})`,
+          `El descuento debe ser menor que el precio de «${tooHigh.name}» ($${tooHigh.price.toFixed(2)})`,
         );
       }
     }

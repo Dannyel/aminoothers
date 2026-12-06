@@ -155,7 +155,7 @@ Desarrollo/
         │   │   │                 # Pagination, Badge, Spinner, EmptyState, Alert, FileUpload
         │   │   ├── store/        # ProductCard, PriceTag, SaleConditionNotice, CartSummary...
         │   │   └── admin/        # Sidebar, PageHeader, FilterBar, StatCard...
-        │   └── utils/            # formato GTQ, fechas, permisos
+        │   └── utils/            # formato de moneda (USD), fechas, permisos
         └── routes/
             ├── (store)/          # inicio, catalogo, categorias/[slug], buscar,
             │                     # productos/[slug], carrito, checkout,
