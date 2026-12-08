@@ -13,19 +13,28 @@ export interface MailMessage {
   html: string;
 }
 
+const RESEND_API_URL = 'https://api.resend.com/emails';
+const RESEND_TIMEOUT_MS = 15_000;
+
 /**
  * Envío de correo detrás de una interfaz mínima para poder cambiar de
- * proveedor. En la Fase 9 se agrega la bandeja de salida con reintentos.
+ * proveedor: SMTP (nodemailer), la API HTTPS de Resend (D23) o el log.
+ * La bandeja de salida (Fase 9) reintenta los envíos que fallan.
  */
 @Injectable()
 export class MailService {
   private readonly logger = new Logger(MailService.name);
   private readonly from: string;
   private readonly transporter?: Transporter;
+  private readonly resendApiKey?: string;
 
   constructor(config: ConfigService<EnvironmentVariables, true>) {
     this.from = config.get('MAIL_FROM', { infer: true });
-    if (config.get('MAIL_TRANSPORT', { infer: true }) === MailTransport.Smtp) {
+    const transport = config.get('MAIL_TRANSPORT', { infer: true });
+    if (transport === MailTransport.Resend) {
+      this.resendApiKey = config.get('RESEND_API_KEY', { infer: true });
+    }
+    if (transport === MailTransport.Smtp) {
       const user = config.get('SMTP_USER', { infer: true });
       this.transporter = createTransport({
         host: config.get('SMTP_HOST', { infer: true }),
@@ -39,6 +48,10 @@ export class MailService {
   }
 
   async send(message: MailMessage): Promise<void> {
+    if (this.resendApiKey) {
+      await this.sendWithResend(message);
+      return;
+    }
     if (!this.transporter) {
       // Transporte "log": solo se permite fuera de producción (ver env.validation).
       this.logger.log(
@@ -47,6 +60,36 @@ export class MailService {
       return;
     }
     await this.transporter.sendMail({ from: this.from, ...message });
+  }
+
+  /** Una respuesta que no sea 2xx lanza un error para que la bandeja reintente. */
+  private async sendWithResend(message: MailMessage): Promise<void> {
+    const response = await fetch(RESEND_API_URL, {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${this.resendApiKey}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        from: this.from,
+        to: [message.to],
+        subject: message.subject,
+        text: message.text,
+        html: message.html,
+      }),
+      signal: AbortSignal.timeout(RESEND_TIMEOUT_MS),
+    });
+    if (!response.ok) {
+      const detail = await response
+        .json()
+        .then((body: { message?: unknown }) =>
+          typeof body.message === 'string' ? body.message : '',
+        )
+        .catch(() => '');
+      throw new Error(
+        `Resend respondió ${response.status}${detail ? `: ${detail}` : ''}`,
+      );
+    }
   }
 
   /**

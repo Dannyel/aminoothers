@@ -59,9 +59,10 @@ Workflow `.github/workflows/ci-deploy.yml`:
 ## Riesgos y pendientes
 
 - **Correo:**
-  - El backend exige SMTP en producción.
-  - Railway bloquea el SMTP saliente en los planes Free, Trial y Hobby. Hay que verificarlo en la cuenta: si aplica, se necesita el plan Pro o un envío por API HTTP, que sería un cambio de código.
-  - Falta contratar un proveedor de correo transaccional.
+  - La cuenta de Railway está en el plan Hobby, donde el SMTP saliente está bloqueado.
+  - Por eso se agregó el transporte `MAIL_TRANSPORT=resend`: envía por la API HTTPS de Resend con el `fetch` de Node, sin dependencias nuevas.
+  - SMTP sigue disponible para el VPS o para un plan Pro.
+  - Si Resend responde con un error, la bandeja de salida reintenta el envío.
 - **Cómputo de Neon:** el backend consulta la base cada 30 s (bandeja de correos y reservas), así que la base no se suspende. El plan debe cubrir cómputo encendido todo el mes.
 - **Respaldos:**
   - **Base de datos:** la restauración a un punto en el tiempo de Neon; la ventana depende del plan.

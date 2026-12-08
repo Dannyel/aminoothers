@@ -6,7 +6,7 @@ Despliegue principal de producción ([ADR-013](decisiones/ADR-013-despliegue-rai
 dominio ──▶ Cloudflare DNS ──▶ Railway: frontend ──red privada──▶ Railway: backend ──▶ Neon (PostgreSQL)
                                                                      │
                                                                      ├─ volumen /data/uploads
-                                                                     └─ SMTP (proveedor de correo)
+                                                                     └─ Resend (correo, por HTTPS)
 ```
 
 Cada push a `main` sigue este camino:
@@ -24,9 +24,9 @@ Si falla un paso, la versión en línea no cambia.
 Necesitas:
 
 - **Cuentas:** Neon, Railway (conectada a GitHub), Cloudflare y Porkbun.
-- **Un proveedor de correo transaccional** (Resend, Brevo, Postmark, Amazon SES…) con tu dominio verificado.
-  - El backend **no arranca en producción sin SMTP**.
-  - **Revisa tu plan de Railway:** en Free, Trial y Hobby el SMTP saliente está bloqueado; se habilita desde el plan Pro.
+- **Una cuenta de [Resend](https://resend.com)** (plan gratuito) con tu dominio verificado y una clave de API.
+  - En el plan Hobby de Railway el SMTP saliente está bloqueado. Por eso producción usa `MAIL_TRANSPORT=resend`, que envía por HTTPS.
+  - El backend **no arranca en producción sin un transporte de correo real**: `resend` o `smtp`.
 - **En tu máquina:** `openssl` para generar los secretos y el repositorio clonado con `pnpm install` en `backend/`.
 
 Genera los dos secretos de la API, **distintos entre sí**, y guárdalos en un gestor de contraseñas:
@@ -109,17 +109,14 @@ JWT_ACCESS_SECRET=<openssl rand -hex 32>
 TOTP_ENCRYPTION_KEY=<openssl rand -hex 32, distinto>
 MFA_ISSUER=Amino Otter
 UPLOAD_DIR=/data/uploads
-MAIL_TRANSPORT=smtp
+MAIL_TRANSPORT=resend
 MAIL_FROM=Amino Otter <no-reply@tudominio.com>
-SMTP_HOST=<del proveedor>
-SMTP_PORT=587
-SMTP_SECURE=false
-SMTP_USER=<del proveedor>
-SMTP_PASSWORD=<del proveedor>
+RESEND_API_KEY=<clave de Resend>
 RAILWAY_RUN_UID=0
 ```
 
 - **`TRUST_PROXY=uniquelocal`:** el frontend llega por la red privada de Railway (direcciones privadas IPv6), y el backend acepta de ahí la IP real del cliente.
+- **`MAIL_FROM`:** el dominio debe estar verificado en Resend; si no, Resend rechaza el envío con 403. Con un plan de Railway que permita SMTP, se puede usar `MAIL_TRANSPORT=smtp` con las variables `SMTP_*`.
 - **`RAILWAY_RUN_UID=0`:** la imagen corre como el usuario `node`, pero Railway monta los volúmenes como `root`. Sin esta variable, la API no puede guardar imágenes ni comprobantes.
 - **La tabla completa de variables** está en [variables de entorno](variables-entorno.md).
 
@@ -149,7 +146,10 @@ ORIGIN=https://tudominio.com
      - Railway emite el certificado HTTPS;
      - el frontend cuenta un solo proxy delante (`XFF_DEPTH=1`);
      - con la nube naranja, el límite de intentos de login vería IPs de Cloudflare.
-5. **Cloudflare → DNS, registros del correo:** agrega los SPF y DKIM que te dé el proveedor y un DMARC, por ejemplo `_dmarc` TXT `v=DMARC1; p=quarantine; rua=mailto:tu@correo`.
+5. **Resend → Domains → Add Domain:** escribe tu dominio. Resend muestra los registros (MX y TXT de SPF y DKIM).
+   - Créalos en **Cloudflare → DNS**.
+   - Agrega también un DMARC, por ejemplo `_dmarc` TXT `v=DMARC1; p=quarantine; rua=mailto:tu@correo`.
+   - Cuando Resend marque el dominio como **Verified**, crea la clave en **API Keys** con permiso «Sending access».
 
 ---
 
@@ -211,8 +211,8 @@ Prueba una restauración antes de abrir al público:
 | El workflow falla en «Verificar el secret NEON_DATABASE_URL» | Falta el secret `NEON_DATABASE_URL` |
 | `prisma migrate deploy` no conecta | Se usó la cadena con `-pooler`. Usa la directa. Si persiste, quita `&channel_binding=require` de la cadena |
 | El seed falla con «No hay superadministrador» | Primer despliegue sin los secrets `INITIAL_ADMIN_EMAIL` e `INITIAL_ADMIN_PASSWORD` |
-| La API no arranca con un error de variables | Falta una variable o es muy corta (secretos de 32 caracteres o más). En producción `MAIL_TRANSPORT` debe ser `smtp` |
+| La API no arranca con un error de variables | Falta una variable o es muy corta (secretos de 32 caracteres o más). En producción `MAIL_TRANSPORT` debe ser `resend` (con `RESEND_API_KEY`) o `smtp` |
 | La tienda responde 502, o `/health` devuelve `"api":"down"` | El frontend no llega al backend. Revisa `API_URL`, que el servicio se llame `backend` y que su `PORT` sea `3000` |
 | Error al subir una imagen o comprobante | Falta el volumen en `/data/uploads` o la variable `RAILWAY_RUN_UID=0` |
-| Los correos no salen (`notification_logs` en error) | SMTP bloqueado por el plan de Railway, o credenciales SMTP incorrectas |
+| Los correos no salen (`notification_logs` en error) | Con Resend: «Resend respondió 403» indica un dominio sin verificar, y «401», una clave incorrecta. Con SMTP: el plan de Railway lo bloquea, o las credenciales son incorrectas |
 | Railway despliega aunque fallen las pruebas | **Wait for CI** está desactivado en el servicio |

@@ -19,13 +19,28 @@ describe('validateEnv', () => {
   it('exige SMTP en producción', () => {
     expect(() =>
       validateEnv({ ...base, NODE_ENV: 'production', MAIL_TRANSPORT: 'log' }),
-    ).toThrow(/MAIL_TRANSPORT debe ser smtp/);
+    ).toThrow(/MAIL_TRANSPORT debe ser smtp o resend/);
     expect(() => validateEnv({ ...base, NODE_ENV: 'production' })).toThrow(
       /SMTP_HOST/,
     );
     expect(
       validateEnv({ ...base, ...smtp, NODE_ENV: 'production' }).MAIL_TRANSPORT,
     ).toBe(MailTransport.Smtp);
+  });
+
+  it('acepta Resend en producción y exige su clave', () => {
+    const resend = { MAIL_TRANSPORT: 'resend', RESEND_API_KEY: 're_123' };
+    expect(
+      validateEnv({ ...base, ...resend, NODE_ENV: 'production' })
+        .MAIL_TRANSPORT,
+    ).toBe(MailTransport.Resend);
+    expect(() =>
+      validateEnv({
+        ...base,
+        NODE_ENV: 'production',
+        MAIL_TRANSPORT: 'resend',
+      }),
+    ).toThrow(/RESEND_API_KEY/);
   });
 
   it('rechaza un secreto JWT corto', () => {

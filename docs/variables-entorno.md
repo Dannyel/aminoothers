@@ -50,12 +50,13 @@ Validadas en `backend/src/config/env.validation.ts`. Plantilla: `backend/.env.ex
 
 | Variable | Obligatoria | Por defecto | Descripción |
 |---|---|---|---|
-| `MAIL_TRANSPORT` | No | `log` fuera de producción, `smtp` en producción | `log` escribe el correo en la consola (solo desarrollo y pruebas); en producción se exige `smtp` |
+| `MAIL_TRANSPORT` | No | `log` fuera de producción, `smtp` en producción | Tres valores:<br>• `log`: escribe el correo en la consola (solo desarrollo y pruebas);<br>• `smtp`: envía por SMTP;<br>• `resend`: envía por la API HTTPS de Resend, que se usa en Railway Hobby, donde el SMTP saliente está bloqueado (D23).<br>En producción se exige `smtp` o `resend` |
 | `MAIL_FROM` | Sí | — | Remitente, p. ej. `Farmacia <no-responder@farmacia.gt>` |
 | `SMTP_HOST` | Si `smtp` | — | Servidor SMTP |
 | `SMTP_PORT` | No | `587` | |
 | `SMTP_SECURE` | No | `false` | `true` = TLS implícito (465); `false` = STARTTLS |
 | `SMTP_USER`, `SMTP_PASSWORD` | No | — | Credenciales SMTP |
+| `RESEND_API_KEY` | Si `resend` | — | Clave de API de Resend. El dominio de `MAIL_FROM` debe estar verificado en Resend |
 
 ### Seed (`pnpm db:seed`)
 

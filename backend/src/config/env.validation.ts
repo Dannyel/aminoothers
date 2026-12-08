@@ -24,8 +24,13 @@ export enum NodeEnv {
 }
 
 export enum MailTransport {
-  /** Envío real por SMTP. Obligatorio en producción. */
+  /** Envío real por SMTP. */
   Smtp = 'smtp',
+  /**
+   * Envío real por la API HTTPS de Resend. Para servicios donde el SMTP
+   * saliente está bloqueado (Railway Hobby, D23).
+   */
+  Resend = 'resend',
   /** Solo desarrollo y pruebas: el correo se escribe en el log. */
   Log = 'log',
 }
@@ -207,6 +212,13 @@ export class EnvironmentVariables {
   @IsOptional()
   @IsString()
   SMTP_PASSWORD?: string;
+
+  @ValidateIf(
+    (env: EnvironmentVariables) => env.MAIL_TRANSPORT === MailTransport.Resend,
+  )
+  @IsString()
+  @IsNotEmpty()
+  RESEND_API_KEY?: string;
 }
 
 export function validateEnv(
@@ -233,8 +245,8 @@ export function validateEnv(
   const messages = validateSync(env, { skipMissingProperties: false }).flatMap(
     (error) => Object.values(error.constraints ?? {}),
   );
-  if (isProduction && env.MAIL_TRANSPORT !== MailTransport.Smtp) {
-    messages.push('MAIL_TRANSPORT debe ser smtp en producción');
+  if (isProduction && env.MAIL_TRANSPORT === MailTransport.Log) {
+    messages.push('MAIL_TRANSPORT debe ser smtp o resend en producción');
   }
   if (messages.length > 0) {
     throw new Error(`Variables de entorno inválidas: ${messages.join('; ')}`);
