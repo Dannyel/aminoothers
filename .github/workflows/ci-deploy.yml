@@ -109,7 +109,8 @@ jobs:
   migrate:
     name: Migraciones en Neon
     needs: [backend, frontend]
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    # En un push a main o al lanzarlo a mano sobre main; nunca en pull requests.
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
     runs-on: ubuntu-latest
     timeout-minutes: 10
     # Nunca dos migraciones a la vez; la que está en curso no se cancela.
