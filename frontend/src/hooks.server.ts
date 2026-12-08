@@ -9,6 +9,11 @@ import { DEFAULT_LOCALE, isLocale, LOCALE_COOKIE, setServerLocaleResolver } from
 setServerLocaleResolver(() => getRequestEvent().locals.locale);
 
 export const handle: Handle = async ({ event, resolve }) => {
+	// El chequeo de salud no usa sesión ni IP del cliente. Los healthchecks
+	// internos (Railway, Docker) llegan sin X-Forwarded-For, y getClientAddress()
+	// lanzaría un error con ADDRESS_HEADER configurado.
+	if (event.url.pathname === '/health') return resolve(event);
+
 	const cookieLocale = event.cookies.get(LOCALE_COOKIE);
 	event.locals.locale = isLocale(cookieLocale) ? cookieLocale : DEFAULT_LOCALE;
 
