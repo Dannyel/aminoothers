@@ -22,7 +22,7 @@
 | D14 | Productos no medicamentos (higiene, cosméticos) | ¿También por lotes? | **Sí**, todos los productos usan lotes; la fecha de vencimiento es opcional para no perecederos. Un solo flujo de inventario |
 | D15 | Medicamentos combinados | Un principio activo por producto / varios | **Varios** (tabla puente); la concentración se describe con una etiqueta ("875 mg + 125 mg") |
 | D16 | Fabricante | Texto libre / catálogo | **Catálogo** (`manufacturers`) para evitar duplicados al buscar y reportar |
-| D17 | Despliegue | VPS con Docker Compose / PaaS | **VPS con Docker Compose** + proxy con TLS; confirmar proveedor y dominio |
+| D17 | Despliegue | VPS con Docker Compose / PaaS | ~~VPS con Docker Compose~~ + proxy con TLS. **Reemplazada por la D23** (Railway + Neon, ADR-013); el VPS queda como alternativa |
 | D18 | Gestor de paquetes | npm / pnpm | **pnpm** |
 | D19 | Información regulatoria a mostrar | Leyendas obligatorias, datos del regente farmacéutico, licencia sanitaria del establecimiento | Configurable en `store_settings`; el texto exacto lo debe proveer el regente |
 | D20 | Retención de datos *(decidida en la Fase 10)* | Plazos de auditoría, correos y respaldos | **Auditoría 5 años, correos enviados 180 días, respaldos 14 diarios + 12 mensuales** (ADR-010) |

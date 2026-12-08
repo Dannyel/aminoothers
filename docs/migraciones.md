@@ -20,6 +20,11 @@
 2. Una migración aplicada no se edita: se corrige con una migración nueva.
 3. Lo que Prisma no expresa en el esquema (índices parciales y GIN, columnas generadas, `CHECK`, triggers de inmutabilidad) se escribe en SQL dentro de la migración, creada con `--create-only`, y se comenta.
 4. Nunca se usa `prisma migrate reset` ni `db push` contra una base con datos reales.
+5. **Compatibles con la versión anterior.** En producción (D23) las migraciones se aplican desde GitHub Actions *antes* de que Railway publique el código nuevo, así que durante unos minutos la versión anterior corre sobre el esquema nuevo:
+   - **Agregar** tablas, columnas que admiten nulos o tienen valor por defecto, e índices se hace en un solo release.
+   - **Borrar o renombrar** columnas y tablas, o volver obligatoria una columna existente, se hace en dos releases:
+     1. el código deja de usar lo viejo y escribe en lo nuevo;
+     2. una migración posterior borra lo viejo.
 
 ## Historial
 
@@ -36,6 +41,8 @@
 | `20261101090000_billing_and_promotions` | Fase 8: `invoices`, `invoice_items`, `promotions`, `promotion_products`; `promotion_id` en `order_items`. SQL propio: importes no negativos, anulación con fecha y motivo, datos FEL completos cuando está registrada, vigencia y valor de las promociones, índice de promociones activas. Generada con `prisma migrate diff` |
 | `20261101110000_notifications_and_audit` | Fase 9: `notification_logs` (bandeja de salida con reintentos y `dedupe_key`), `audit_logs` (BIGSERIAL), `store_settings.staff_alert_email`. SQL propio: trigger de solo inserción en la auditoría, `sent_at` obligatorio al enviarse, índice parcial de pendientes. Generada con `prisma migrate diff`. Requiere `pnpm db:seed` para cargar los permisos `reports.read`, `notifications.manage` y `audit.read` |
 | `20261101130000_audit_retention` | Fase 10 (D20): el trigger de la auditoría permite borrar solo registros de más de 5 años; nunca modificarlos. Sin cambios de esquema |
+| `20261129120000_research_regulatory_notice` | Aviso regulatorio por defecto de la tienda de péptidos de investigación; reemplaza el aviso anterior solo si nadie lo había editado |
+| `20261206120000_currency_usd` | D22: moneda por defecto `USD` en `orders`, `payments`, `bank_accounts` e `invoices`; las filas con `GTQ` pasan a `USD` sin convertir importes |
 
 ## Datos base (seed)
 

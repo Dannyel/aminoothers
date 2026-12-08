@@ -1,5 +1,7 @@
 # Despliegue en producción
 
+> **Despliegue principal: [Railway + Neon](despliegue-railway.md)** (D23, ADR-013). Esta guía describe la alternativa con un VPS propio (D17), que se conserva por si se necesita.
+
 Un VPS con Docker Compose (D17): PostgreSQL, la API, el frontend (BFF), Caddy (HTTPS automático) y los respaldos, todo en el mismo servidor. Archivos: `docker-compose.prod.yml`, `backend/Dockerfile`, `frontend/Dockerfile`, `docker/caddy/Caddyfile`, `docker/backup/`.
 
 ```

@@ -1,0 +1,147 @@
+# Integración continua y despliegue (D23, docs/despliegue-railway.md).
+#
+#   pull request a main → pruebas de backend y frontend.
+#   push a main         → pruebas y, si pasan, migraciones + seed en Neon.
+#
+# Railway despliega los servicios por su cuenta al recibir el push, pero con
+# «Wait for CI» activado espera a que este workflow termine bien: si falla una
+# prueba o una migración, la versión en línea no cambia.
+#
+# Secrets del repositorio (Settings → Secrets and variables → Actions):
+#   NEON_DATABASE_URL       obligatorio: cadena DIRECTA de Neon (sin «-pooler»).
+#   INITIAL_ADMIN_EMAIL     opcionales: solo hacen falta mientras no exista un
+#   INITIAL_ADMIN_PASSWORD  superadministrador (primer despliegue).
+name: CI y despliegue
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  NODE_VERSION: 24.18.0
+  PNPM_VERSION: 11.5.2
+
+jobs:
+  backend:
+    name: Backend (lint, unitarias, build, e2e)
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: backend
+    services:
+      postgres:
+        image: postgres:18
+        env:
+          POSTGRES_USER: farmacia
+          POSTGRES_PASSWORD: farmacia
+          POSTGRES_DB: farmacia_test
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U farmacia -d farmacia_test"
+          --health-interval 5s --health-timeout 3s --health-retries 20
+    # Mismo contenido que backend/.env.test (no se versiona); el entorno tiene
+    # prioridad sobre los archivos .env (prisma.config.ts, load-test-env.ts).
+    # Los secretos de aquí son de relleno: solo sirven a la base temporal de CI.
+    env:
+      NODE_ENV: test
+      PORT: 3001
+      DATABASE_URL: postgresql://farmacia:farmacia@localhost:5432/farmacia_test?schema=public
+      CORS_ORIGINS: http://localhost:5173
+      FRONTEND_URL: http://localhost:5173
+      JWT_ACCESS_SECRET: ci-only-secret-0123456789abcdef0123456789abcdef
+      TOTP_ENCRYPTION_KEY: 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef
+      MAIL_TRANSPORT: log
+      MAIL_FROM: Amino Otter <no-reply@example.com>
+      AUTH_THROTTLE_LIMIT: 1000
+      THROTTLE_LIMIT: 5000
+      UPLOAD_DIR: ./storage/test-uploads
+      RESERVATION_SWEEP_INTERVAL_SECONDS: 0
+      NOTIFICATION_DISPATCH_INTERVAL_SECONDS: 0
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: ${{ env.PNPM_VERSION }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: pnpm
+          cache-dependency-path: backend/pnpm-lock.yaml
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm lint
+      - run: pnpm test
+      - run: pnpm build
+      - run: pnpm test:e2e
+
+  frontend:
+    name: Frontend (lint, check, unitarias, build)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: frontend
+    env:
+      # src/env.ts la valida al compilar; no se llama a la API.
+      API_URL: http://localhost:3000
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: ${{ env.PNPM_VERSION }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: pnpm
+          cache-dependency-path: frontend/pnpm-lock.yaml
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm lint
+      - run: pnpm check
+      - run: pnpm test
+      - run: pnpm build
+
+  migrate:
+    name: Migraciones en Neon
+    needs: [backend, frontend]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    # Nunca dos migraciones a la vez; la que está en curso no se cancela.
+    concurrency:
+      group: production-migrations
+      cancel-in-progress: false
+    defaults:
+      run:
+        working-directory: backend
+    env:
+      DATABASE_URL: ${{ secrets.NEON_DATABASE_URL }}
+      INITIAL_ADMIN_EMAIL: ${{ secrets.INITIAL_ADMIN_EMAIL }}
+      INITIAL_ADMIN_PASSWORD: ${{ secrets.INITIAL_ADMIN_PASSWORD }}
+    steps:
+      - name: Verificar el secret NEON_DATABASE_URL
+        run: |
+          if [ -z "$DATABASE_URL" ]; then
+            echo "::error::Falta el secret NEON_DATABASE_URL (ver docs/despliegue-railway.md)."
+            exit 1
+          fi
+        working-directory: .
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: ${{ env.PNPM_VERSION }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: pnpm
+          cache-dependency-path: backend/pnpm-lock.yaml
+      - run: pnpm install --frozen-lockfile
+      - name: Aplicar migraciones pendientes
+        run: pnpm exec prisma migrate deploy
+      - name: Sincronizar permisos y roles (seed idempotente)
+        run: pnpm build && pnpm db:seed
