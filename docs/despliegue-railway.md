@@ -195,7 +195,36 @@ git push origin main
 | Qué | Dónde | Cómo |
 |---|---|---|
 | Base de datos | Neon | **Restore** (restauración a un punto en el tiempo). La ventana depende del plan de Neon |
-| Imágenes y comprobantes | Volumen de Railway | En el servicio `backend`: **Volume → Backups**. Programa backups diarios |
+| Imágenes y comprobantes | Volumen de Railway | **En el plan Hobby, Railway no permite crear backups del volumen** (solo en Pro). Se respaldan a mano con `scripts/respaldo-uploads.sh` (ver abajo) |
+
+### Respaldo manual de los archivos
+
+Preparación, una sola vez en tu computadora:
+
+```bash
+railway login                      # si la sesión venció
+railway link                       # en la carpeta del repositorio: diegoApp / production
+railway ssh keys add               # registra tu llave SSH; el CLI descarga por SSH
+```
+
+Cada semana, y siempre después de cargar productos nuevos:
+
+```bash
+scripts/respaldo-uploads.sh
+```
+
+- **Qué hace:**
+  - descarga todo el volumen a `~/Respaldos/aminootter/uploads/AAAA-MM-DD_HHMM/`;
+  - deja la carpeta con permisos 700;
+  - conserva los 8 respaldos más recientes y borra los anteriores.
+- **Variables para cambiar el comportamiento:** `RESPALDO_DIR` (destino), `RESPALDO_CONSERVAR` (cuántos respaldos guardar) y `RAILWAY_VOLUME` (nombre del volumen).
+- **Restricción:** el script se niega a guardar dentro del repositorio, porque el repositorio es público y los comprobantes son datos de clientes.
+- **Para restaurar:**
+  ```bash
+  railway volume files --volume backend-volume upload <carpeta-del-respaldo> / --overwrite
+  ```
+- **Recomendación:** guarda una copia de `~/Respaldos` fuera de la computadora (disco externo o nube personal).
+- **Cuando haya muchos archivos**, conviene pasar a Cloudflare R2 (ADR-013) o al plan Pro de Railway, que tiene backups automáticos.
 
 Prueba una restauración antes de abrir al público:
 

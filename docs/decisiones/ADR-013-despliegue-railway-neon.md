@@ -66,5 +66,5 @@ Workflow `.github/workflows/ci-deploy.yml`:
 - **Cómputo de Neon:** el backend consulta la base cada 30 s (bandeja de correos y reservas), así que la base no se suspende. El plan debe cubrir cómputo encendido todo el mes.
 - **Respaldos:**
   - **Base de datos:** la restauración a un punto en el tiempo de Neon; la ventana depende del plan.
-  - **Archivos:** los backups del volumen de Railway.
+  - **Archivos:** en el plan Hobby, Railway no permite backups del volumen. Se respaldan a mano con `scripts/respaldo-uploads.sh`, que descarga el volumen con el CLI. Cuando el volumen de pedidos lo justifique, el paso siguiente es Cloudflare R2 (gratis hasta 10 GB) o el plan Pro de Railway.
   - El servicio `backup` del compose no aplica aquí.
