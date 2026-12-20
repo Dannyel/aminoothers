@@ -20,6 +20,7 @@
 	let submitting = $state(false);
 	let quantity = $state(1);
 	const catalogPath = resolve('productos');
+	const calculatorPath = resolve('herramientas/reconstitucion');
 
 	const facts = $derived(
 		[
@@ -286,6 +287,16 @@
 							'Pague por transferencia o en efectivo al recibir',
 							'Pay by bank transfer or cash on delivery'
 						)}
+					</li>
+					<li class="flex items-center gap-3">
+						<Icon name="sliders" class="size-4.5 text-stone-900" strokeWidth={1.5} />
+						<!-- El enlace se arma sobre calculatorPath, resuelto con resolve(). -->
+						<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -->
+						<a
+							href="{calculatorPath}?producto={encodeURIComponent(product.slug)}"
+							class="underline-offset-4 hover:text-stone-950 hover:underline"
+							>{t('Calculadora de reconstitución', 'Reconstitution calculator')}</a
+						>
 					</li>
 				</ul>
 			</div>

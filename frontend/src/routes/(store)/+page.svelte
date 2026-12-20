@@ -2,6 +2,7 @@
 	import { t } from '#lib/i18n.ts';
 	import { resolve } from '$app/paths';
 	import ProductCard from '#lib/components/store/ProductCard.svelte';
+	import SyringeGauge from '#lib/components/store/SyringeGauge.svelte';
 	import Icon, { type IconName } from '#lib/components/ui/Icon.svelte';
 	import type { PageProps } from './$types';
 
@@ -257,6 +258,60 @@
 				{/each}
 			</ul>
 		{/if}
+	</section>
+
+	<!-- Herramienta: acceso a la calculadora de reconstitución. -->
+	<section
+		aria-labelledby="home-calculator"
+		class="grid items-center gap-10 rounded-panel bg-sunken p-8 sm:p-12 lg:grid-cols-[1.3fr_1fr] lg:p-16"
+	>
+		<div class="flex flex-col gap-6">
+			<div>
+				<p class="eyebrow">{t('Herramientas de laboratorio', 'Lab tools')}</p>
+				<h2 id="home-calculator" class="mt-2 text-3xl sm:text-4xl">
+					{t('Calculadora de reconstitución', 'Reconstitution calculator')}
+				</h2>
+			</div>
+			<p class="max-w-xl text-stone-600">
+				{t(
+					'Elija el péptido, la cantidad del vial y el solvente: la calculadora muestra la concentración y dibuja la jeringa con el volumen exacto a extraer para cada alícuota.',
+					'Choose the peptide, vial amount and solvent: the calculator shows the concentration and draws the syringe with the exact volume to draw for each aliquot.'
+				)}
+			</p>
+			<ol class="flex flex-wrap items-center gap-2 text-sm font-medium text-stone-700">
+				{#each [t('mg del vial', 'Vial mg'), t('mL de solvente', 'Solvent mL'), t('Volumen a extraer', 'Volume to draw')] as stepLabel, i (stepLabel)}
+					<li class="flex items-center gap-2">
+						{#if i > 0}<Icon name="chevronRight" class="size-4 text-stone-400" />{/if}
+						<span class="rounded-full border border-stone-300 bg-white px-4 py-2">{stepLabel}</span>
+					</li>
+				{/each}
+			</ol>
+			<a href={resolve('herramientas/reconstitucion')} class="btn btn-primary self-start">
+				{t('Abrir la calculadora', 'Open the calculator')}
+				<Icon name="arrowRight" class="size-4" />
+			</a>
+		</div>
+		<a
+			href={resolve('herramientas/reconstitucion')}
+			class="group mx-auto flex items-center gap-6 rounded-3xl bg-white p-6 shadow-card transition-shadow duration-200 hover:shadow-raised"
+			aria-label={t('Abrir la calculadora de reconstitución', 'Open the reconstitution calculator')}
+		>
+			<SyringeGauge size={0.3} volumeMl={0.1} svgClass="h-64" />
+			<dl class="flex flex-col gap-4 text-sm">
+				<div>
+					<dt class="text-stone-500">{t('Ejemplo', 'Example')}</dt>
+					<dd class="font-medium text-stone-900">5 mg + 2 mL</dd>
+				</div>
+				<div>
+					<dt class="text-stone-500">{t('Concentración', 'Concentration')}</dt>
+					<dd class="font-display text-2xl text-stone-950 tabular-nums">2.5 mg/mL</dd>
+				</div>
+				<div>
+					<dt class="text-stone-500">250 µg</dt>
+					<dd class="font-display text-2xl text-accent-800 tabular-nums">0.1 mL</dd>
+				</div>
+			</dl>
+		</a>
 	</section>
 
 	<!-- Banda editorial: viales y atomizadores nasales (VectorCraft) y lo que ofrece la tienda. -->

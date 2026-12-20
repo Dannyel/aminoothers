@@ -198,6 +198,11 @@
 						<a href={resolve('categorias')} class={footerLink}>{t('Categorías', 'Categories')}</a>
 					</li>
 					<li><a href={resolve('carrito')} class={footerLink}>{t('Carrito', 'Cart')}</a></li>
+					<li>
+						<a href={resolve('herramientas/reconstitucion')} class={footerLink}
+							>{t('Calculadora de reconstitución', 'Reconstitution calculator')}</a
+						>
+					</li>
 				</ul>
 			</div>
 			<div>
