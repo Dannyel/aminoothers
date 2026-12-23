@@ -22,7 +22,7 @@ export async function resetDatabase(prisma: PrismaService): Promise<void> {
              payment_status_history, payments, stock_reservations, order_status_history,
              order_items, orders, cart_items, carts, shipping_methods,
              purchase_receipt_items, purchase_receipts, purchase_order_items, purchase_orders,
-             suppliers, inventory_movements, lots,
+             suppliers, inventory_movements, lot_certificates, lots,
              product_tags, product_images, product_active_ingredients, products,
              subcategories, categories, brands, manufacturers, presentations,
              concentrations, active_ingredients, tags, files,

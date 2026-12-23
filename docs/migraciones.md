@@ -43,6 +43,7 @@
 | `20261101130000_audit_retention` | Fase 10 (D20): el trigger de la auditoría permite borrar solo registros de más de 5 años; nunca modificarlos. Sin cambios de esquema |
 | `20261129120000_research_regulatory_notice` | Aviso regulatorio por defecto de la tienda de péptidos de investigación; reemplaza el aviso anterior solo si nadie lo había editado |
 | `20261206120000_currency_usd` | D22: moneda por defecto `USD` en `orders`, `payments`, `bank_accounts` e `invoices`; las filas con `GTQ` pasan a `USD` sin convertir importes |
+| `20261222120000_lot_certificates` | D25 (Fase 2-B): valor `COA` en `file_purpose` y tabla `lot_certificates` (un certificado por lote, `CHECK` de pureza entre 0 y 100 y de fecha de publicación). Solo agrega |
 
 ## Datos base (seed)
 

@@ -74,6 +74,8 @@ erDiagram
   purchase_receipts ||--o{ purchase_receipt_items : detalla
   purchase_order_items ||--o{ purchase_receipt_items : cumple
   purchase_receipt_items }o--o| lots : "crea / incrementa"
+  lots ||--o| lot_certificates : "certificado (Fase 2-B)"
+  files ||--o| lot_certificates : PDF
 ```
 
 ### 2.4 Carrito, pedidos, devoluciones
@@ -225,6 +227,10 @@ Conceptos derivados (vista `v_product_stock`, sin tablas redundantes):
 | Disponible | `SUM(qty_on_hand - qty_reserved)` donde `status = 'AVAILABLE'` y (`expiration_date IS NULL` o `expiration_date >= hoy + días_mínimos_de_vida_útil`) |
 
 "Vencido" se calcula por fecha, no por estado, para que nunca quede desactualizado.
+
+**lot_certificates** (Fase 2-B, ADR-014 D25) — Certificado de análisis de un lote.
+`id` PK · `lot_id` FK UQ · `file_id` FK UQ → files (PDF privado, `purpose = COA`) · `laboratory` · `purity_percent?` DECIMAL(5,2) (`CHECK` 0 < pureza ≤ 100) · `analyzed_at` DATE · `is_published` · `published_at?` (`CHECK`: obligatorio si está publicado) · `uploaded_by?` (id sin FK, como en compras) · timestamps.
+La tienda lo muestra solo si está publicado y el lote no está en cuarentena ni bloqueado.
 
 **inventory_movements** — Kardex inmutable.
 `id` PK · `number` UQ · `lot_id` FK · `product_id` FK (desnormalizado para consultas) · `type` enum(`PURCHASE_RECEIPT`, `SALE`, `ADJUSTMENT_IN`, `ADJUSTMENT_OUT`, `RETURN_RESTOCK`, `WRITE_OFF`, `RETURN_TO_SUPPLIER`) · `quantity` int con signo (`CHECK quantity <> 0`, signo coherente con el tipo) · `balance_after` int · `unit_cost` DECIMAL(12,4) · `reason_code?` (VENCIDO, DAÑADO, RETIRO, CONTEO, ERROR_REGISTRO…) · `notes?` · `reference_type?` (`ORDER`, `PURCHASE_RECEIPT`, `RETURN`, `MOVEMENT`) · `reference_id?` · `user_id` FK (responsable) · `created_at`.

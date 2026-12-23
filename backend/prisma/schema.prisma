@@ -249,6 +249,8 @@ enum FilePurpose {
   PRESCRIPTION
   LOGO
   FEL_DOCUMENT
+  /// Certificado de análisis de un lote (PDF).
+  COA
 
   @@map("file_purpose")
 }
@@ -267,10 +269,11 @@ model File {
   uploadedById String?     @map("uploaded_by") @db.Uuid
   createdAt    DateTime    @default(now()) @map("created_at") @db.Timestamptz(3)
 
-  productImages ProductImage[]
-  categories    Category[]
-  storeLogos    StoreSettings[]
-  paymentProofs Payment[]
+  productImages  ProductImage[]
+  categories     Category[]
+  storeLogos     StoreSettings[]
+  paymentProofs  Payment[]
+  lotCertificate LotCertificate?
 
   @@map("files")
 }
@@ -626,10 +629,33 @@ model Lot {
   receiptItems PurchaseReceiptItem[]
   reservations StockReservation[]
   returnItems  ReturnItem[]
+  certificate  LotCertificate?
 
   @@unique([productId, lotNumber])
   @@index([productId, status, expirationDate])
   @@map("lots")
+}
+
+/// Certificado de análisis (COA) de un lote: PDF privado que la tienda muestra
+/// solo cuando está publicado. Uno por lote.
+model LotCertificate {
+  id            String    @id @default(uuid(7)) @db.Uuid
+  lotId         String    @unique @map("lot_id") @db.Uuid
+  fileId        String    @unique @map("file_id") @db.Uuid
+  laboratory    String    @db.VarChar(150)
+  /// Pureza en porcentaje (0–100); opcional.
+  purityPercent Decimal?  @map("purity_percent") @db.Decimal(5, 2)
+  analyzedAt    DateTime  @map("analyzed_at") @db.Date
+  isPublished   Boolean   @default(false) @map("is_published")
+  publishedAt   DateTime? @map("published_at") @db.Timestamptz(3)
+  uploadedById  String?   @map("uploaded_by") @db.Uuid
+  createdAt     DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt     DateTime  @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  lot  Lot  @relation(fields: [lotId], references: [id], onDelete: Restrict)
+  file File @relation(fields: [fileId], references: [id], onDelete: Restrict)
+
+  @@map("lot_certificates")
 }
 
 enum MovementType {

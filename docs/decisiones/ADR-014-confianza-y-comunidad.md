@@ -15,11 +15,20 @@
 - La página lleva el aviso de uso exclusivo en laboratorio.
 - La ficha del producto precarga los mg solo si la concentración es una cantidad simple. Si es combinada, por volumen o en otra unidad, no adivina.
 
-## D25 · Certificados de análisis por lote, públicos y opcionales (Fase B)
+## D25 · Certificados de análisis por lote, públicos y opcionales (Fase B, implementada)
 
 - Un COA por lote, en PDF, con laboratorio, pureza y fecha de análisis.
 - Se publica a mano; un COA sin publicar no es visible.
 - El verificador público solo expone datos no sensibles (producto, fechas, estado público y COA) y tiene un límite de consultas propio, para que no se puedan recorrer todos los lotes.
+- **Implementación:**
+  - **Datos:** tabla `lot_certificates` y valor `COA` en `file_purpose`.
+  - **El PDF se guarda privado.** La tienda lo sirve por `GET /store/certificates/:id/file` (con caché de 5 minutos) solo mientras está publicado y el lote no está en cuarentena ni bloqueado. No usa `/files/:id`, cuya caché es permanente.
+  - **Estado público:** vigente, vencido (vencimiento anterior a hoy, igual que en el inventario) o retirado. Los lotes en cuarentena o bloqueados responden como si no existieran.
+  - **Búsqueda:** sin distinguir mayúsculas; puede devolver varios productos con el mismo número de lote.
+  - **Límite de consultas:** reutiliza el de autenticación (`AUTH_THROTTLE_LIMIT` por IP y minuto).
+  - **Permisos:** subir, publicar, retirar o borrar requiere `inventory.certificates` (Administrador y Regente farmacéutico). Consultar requiere `inventory.read`. Todo queda en la auditoría.
+  - **Reemplazar el PDF lo despublica** y borra el anterior.
+  - **Tienda:** página `/verificar-lote`; pestaña «Certificados de análisis» y línea con la pureza en la ficha del producto; enlace en el pie de página.
 
 ## D26 · Alertas de reabastecimiento solo para clientes con cuenta (Fase C)
 

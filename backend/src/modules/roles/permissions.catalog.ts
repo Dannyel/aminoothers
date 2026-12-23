@@ -18,6 +18,7 @@ export const PERMISSIONS = {
   INVENTORY_ADJUST: 'inventory.adjust',
   INVENTORY_QUARANTINE: 'inventory.quarantine',
   INVENTORY_SETTINGS: 'inventory.settings',
+  INVENTORY_CERTIFICATES: 'inventory.certificates',
   PURCHASES_READ: 'purchases.read',
   PURCHASES_MANAGE: 'purchases.manage',
   PURCHASES_APPROVE: 'purchases.approve',
@@ -127,6 +128,12 @@ export const PERMISSION_CATALOG: ReadonlyArray<{
     module: 'inventory',
     description:
       'Configurar la vida útil mínima para vender y la alerta de vencimiento',
+  },
+  {
+    code: PERMISSIONS.INVENTORY_CERTIFICATES,
+    module: 'inventory',
+    description:
+      'Subir, publicar y retirar los certificados de análisis de los lotes',
   },
   {
     code: PERMISSIONS.PURCHASES_READ,
@@ -272,6 +279,7 @@ export const SYSTEM_ROLES: ReadonlyArray<{
       PERMISSIONS.INVENTORY_ADJUST,
       PERMISSIONS.INVENTORY_QUARANTINE,
       PERMISSIONS.INVENTORY_SETTINGS,
+      PERMISSIONS.INVENTORY_CERTIFICATES,
       PERMISSIONS.PURCHASES_READ,
       PERMISSIONS.PURCHASES_MANAGE,
       PERMISSIONS.PURCHASES_APPROVE,
@@ -307,6 +315,7 @@ export const SYSTEM_ROLES: ReadonlyArray<{
       PERMISSIONS.PRODUCTS_APPROVE_ONLINE_SALE,
       PERMISSIONS.INVENTORY_READ,
       PERMISSIONS.INVENTORY_QUARANTINE,
+      PERMISSIONS.INVENTORY_CERTIFICATES,
       PERMISSIONS.PURCHASES_READ,
       PERMISSIONS.ORDERS_READ,
       PERMISSIONS.RETURNS_INSPECT,

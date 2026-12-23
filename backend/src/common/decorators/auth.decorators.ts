@@ -42,7 +42,7 @@ export const StaffOnly = () =>
 export const RequirePermissions = (...permissions: string[]) =>
   SetMetadata(PERMISSIONS_KEY, permissions);
 
-/** Aplica el límite estricto de peticiones de autenticación (AUTH_THROTTLE_LIMIT). */
+/** Aplica el límite estricto por IP (AUTH_THROTTLE_LIMIT): autenticación y verificación de lotes. */
 export const AuthRateLimit = () => SetMetadata(AUTH_RATE_LIMIT_KEY, true);
 
 export const CurrentUser = createParamDecorator(

@@ -83,6 +83,11 @@
 								)}: {formatUnitCost(lot.avgUnitCost)}
 								{#if lot.statusReason}· {lot.statusReason}{/if}
 							</p>
+							<a
+								href={resolve(`admin/inventario/${product.id}/lotes/${lot.id}/certificado`)}
+								class="mt-1 inline-block text-sm text-brand-700 hover:underline"
+								>{t('Certificado de análisis', 'Certificate of analysis')} →</a
+							>
 						</div>
 						<dl class="grid grid-cols-3 gap-4 text-center text-sm">
 							<div>

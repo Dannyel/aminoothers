@@ -23,6 +23,7 @@ Cada rol ve solo las secciones de sus permisos. Un administrador puede ajustar l
 4. **Por preparar y por despachar** (Bodega): preparar y despachar con la mensajería y la guía. El sistema descuenta los lotes que vencen primero (FEFO) y avisa al cliente con el enlace de rastreo.
 5. **Entregas** (Ventas): registrar la entrega. En contra entrega, registrar el monto cobrado; si difiere del total, explicar el motivo.
 6. **FEL** (Finanzas): emitir la factura en el portal del certificador y registrar sus datos en **Facturación → Comprobantes y FEL**.
+7. **Certificados de análisis** (Administración o Regencia), al recibir un lote nuevo: en **Inventario → producto → Certificado de análisis** del lote, subir el PDF del laboratorio con la pureza y la fecha. Revisarlo y pulsar **Publicar en la tienda**. Los clientes lo ven en la ficha del producto y en **Verificar lote**. Al reemplazar el PDF, el certificado vuelve a quedar sin publicar.
 
 ## Reglas que el sistema hace cumplir
 

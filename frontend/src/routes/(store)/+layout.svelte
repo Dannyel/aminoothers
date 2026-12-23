@@ -203,6 +203,11 @@
 							>{t('Calculadora de reconstitución', 'Reconstitution calculator')}</a
 						>
 					</li>
+					<li>
+						<a href={resolve('verificar-lote')} class={footerLink}
+							>{t('Verificar lote', 'Verify lot')}</a
+						>
+					</li>
 				</ul>
 			</div>
 			<div>

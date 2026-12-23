@@ -1176,6 +1176,92 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/admin/inventory/lots/{id}/certificate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["AdminCertificatesController_get_v1"];
+        put?: never;
+        /** Sube o reemplaza el PDF del certificado; queda sin publicar. */
+        post: operations["AdminCertificatesController_upload_v1"];
+        delete: operations["AdminCertificatesController_remove_v1"];
+        options?: never;
+        head?: never;
+        /** Edita los datos o publica / retira el certificado de la tienda. */
+        patch: operations["AdminCertificatesController_update_v1"];
+        trace?: never;
+    };
+    "/api/v1/admin/inventory/lots/{id}/certificate/file": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["AdminCertificatesController_file_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/store/lot-verification": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Verificación de un lote por su número impreso en la etiqueta. Usa el
+         *     límite estricto por IP para que no se puedan recorrer los lotes.
+         */
+        get: operations["StoreCertificatesController_verify_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/store/products/{slug}/certificates": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["StoreCertificatesController_forProduct_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/store/certificates/{id}/file": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["StoreCertificatesController_file_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/admin/suppliers": {
         parameters: {
             query?: never;
@@ -3095,6 +3181,56 @@ export interface components {
             minShelfLifeDaysForSale: number;
             nearExpiryDays: number;
         };
+        LotCertificateDto: {
+            id: string;
+            lotId: string;
+            laboratory: string;
+            purityPercent: string | null;
+            analyzedAt: string;
+            isPublished: boolean;
+            publishedAt: string | null;
+            fileName: string;
+            fileSizeBytes: number;
+            createdAt: string;
+            updatedAt: string;
+        };
+        LotCertificateStateDto: {
+            certificate: components["schemas"]["LotCertificateDto"] | null;
+        };
+        UpdateCertificateDto: {
+            /** @description null quita la pureza. */
+            purityPercent?: string | null;
+            laboratory?: string;
+            analyzedAt?: string;
+            isPublished?: boolean;
+        };
+        /** @enum {string} */
+        PublicLotStatus: "VALID" | "EXPIRED" | "RECALLED";
+        PublicCertificateDto: {
+            id: string;
+            lotNumber: string;
+            laboratory: string;
+            purityPercent: string | null;
+            analyzedAt: string;
+            expirationDate: string | null;
+        };
+        VerifiedProductRefDto: {
+            /** @description Null si el producto ya no se muestra en la tienda. */
+            slug: string | null;
+            name: string;
+        };
+        VerifiedLotDto: {
+            status: components["schemas"]["PublicLotStatus"];
+            certificate: components["schemas"]["PublicCertificateDto"] | null;
+            product: components["schemas"]["VerifiedProductRefDto"];
+            lotNumber: string;
+            manufacturingDate: string | null;
+            expirationDate: string | null;
+        };
+        LotVerificationDto: {
+            /** @description Lotes con ese número (puede repetirse entre productos distintos). */
+            matches: components["schemas"]["VerifiedLotDto"][];
+        };
         SupplierDto: {
             id: string;
             name: string;
@@ -3534,7 +3670,7 @@ export interface components {
             type: components["schemas"]["PromotionType"];
             name: string;
             description?: string | null;
-            /** @description Porcentaje (1–100) o monto en quetzales por unidad. */
+            /** @description Porcentaje (1–100) o monto en dólares por unidad. */
             value: string;
             /** @description Fecha y hora ISO 8601 con zona (p. ej. 2027-01-01T00:00:00-06:00). */
             startsAt: string;
@@ -7427,6 +7563,259 @@ export interface operations {
             };
         };
     };
+    AdminCertificatesController_get_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LotCertificateStateDto"];
+                };
+            };
+            /** @description No autenticado */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Sin permiso */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    AdminCertificatesController_upload_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": {
+                    /**
+                     * Format: binary
+                     * @description JPEG, PNG, WebP o PDF
+                     */
+                    file: string;
+                    laboratory: string;
+                    /** @description Opcional, 0–100 */
+                    purityPercent: string;
+                    /** Format: date */
+                    analyzedAt: string;
+                };
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LotCertificateDto"];
+                };
+            };
+            /** @description No autenticado */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Sin permiso */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    AdminCertificatesController_remove_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description No autenticado */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Sin permiso */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    AdminCertificatesController_update_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateCertificateDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LotCertificateDto"];
+                };
+            };
+            /** @description No autenticado */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Sin permiso */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    AdminCertificatesController_file_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description PDF del certificado */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description No autenticado */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Sin permiso */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    StoreCertificatesController_verify_v1: {
+        parameters: {
+            query: {
+                lot: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LotVerificationDto"];
+                };
+            };
+        };
+    };
+    StoreCertificatesController_forProduct_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PublicCertificateDto"][];
+                };
+            };
+        };
+    };
+    StoreCertificatesController_file_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description PDF del certificado publicado */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
     PurchasingController_listSuppliers_v1: {
         parameters: {
             query: {
@@ -9211,7 +9600,7 @@ export interface operations {
     AdminOrdersController_list_v1: {
         parameters: {
             query: {
-                status?: "CANCELLED" | "PENDING_PAYMENT" | "PAYMENT_IN_REVIEW" | "PENDING_CONFIRMATION" | "CONFIRMED" | "PREPARING" | "SHIPPED" | "DELIVERED" | "DELIVERY_FAILED" | "RETURNED_TO_STORE" | "EXPIRED";
+                status?: "PENDING_PAYMENT" | "PAYMENT_IN_REVIEW" | "PENDING_CONFIRMATION" | "CONFIRMED" | "PREPARING" | "SHIPPED" | "DELIVERED" | "DELIVERY_FAILED" | "RETURNED_TO_STORE" | "CANCELLED" | "EXPIRED";
                 paymentMethod?: "BANK_TRANSFER" | "CASH_ON_DELIVERY";
                 /** @description AAAA-MM-DD, en la zona del negocio. */
                 from?: string;
@@ -9682,7 +10071,7 @@ export interface operations {
         parameters: {
             query: {
                 /** @description Por defecto, los pendientes de verificación. */
-                status: "APPROVED" | "CANCELLED" | "PENDING" | "IN_REVIEW" | "REJECTED" | "REFUNDED" | "PARTIALLY_REFUNDED";
+                status: "PENDING" | "CANCELLED" | "IN_REVIEW" | "APPROVED" | "REJECTED" | "REFUNDED" | "PARTIALLY_REFUNDED";
                 method?: "BANK_TRANSFER" | "CASH_ON_DELIVERY";
                 /** @description Página, desde 1. */
                 page: number;
@@ -9867,7 +10256,7 @@ export interface operations {
     AdminPaymentsController_listRefunds_v1: {
         parameters: {
             query: {
-                status?: "CANCELLED" | "PENDING" | "COMPLETED";
+                status?: "PENDING" | "CANCELLED" | "COMPLETED";
                 /** @description Página, desde 1. */
                 page: number;
                 /** @description Registros por página (máx. 100). */
@@ -9982,7 +10371,7 @@ export interface operations {
     AdminReturnsController_list_v1: {
         parameters: {
             query: {
-                status?: "APPROVED" | "RECEIVED" | "CLOSED" | "REJECTED" | "REQUESTED";
+                status?: "APPROVED" | "REJECTED" | "REQUESTED" | "RECEIVED" | "CLOSED";
                 /** @description Página, desde 1. */
                 page: number;
                 /** @description Registros por página (máx. 100). */
@@ -10207,7 +10596,7 @@ export interface operations {
     NotificationsController_list_v1: {
         parameters: {
             query: {
-                status?: "PENDING" | "FAILED" | "SENT";
+                status?: "PENDING" | "SENT" | "FAILED";
                 type?: "ORDER_PLACED" | "ORDER_STATUS_CHANGED" | "STAFF_TRANSFER_TO_VERIFY" | "STAFF_INVENTORY_DIGEST";
                 /** @description Página, desde 1. */
                 page: number;

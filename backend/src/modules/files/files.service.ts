@@ -31,6 +31,7 @@ const FOLDERS: Record<FilePurpose, string> = {
   [FilePurpose.PRESCRIPTION]: 'prescriptions',
   [FilePurpose.LOGO]: 'branding',
   [FilePurpose.FEL_DOCUMENT]: 'fel',
+  [FilePurpose.COA]: 'certificates',
 };
 
 @Injectable()
@@ -128,6 +129,47 @@ export class FilesService {
         data: {
           storageKey,
           originalName: upload.originalname.slice(0, 255) || 'comprobante',
+          mimeType: type.mimeType,
+          sizeBytes: upload.size,
+          sha256: createHash('sha256').update(upload.buffer).digest('hex'),
+          purpose,
+          isPublic: false,
+          uploadedById,
+        },
+      });
+    } catch (error) {
+      await this.storage.remove(storageKey);
+      throw error;
+    }
+  }
+
+  /**
+   * Guarda un PDF privado (certificado de análisis). Se sirve solo por el
+   * endpoint de su dueño, que decide cuándo es visible.
+   */
+  async savePrivatePdf(
+    upload: UploadedContent | undefined,
+    purpose: FilePurpose,
+    uploadedById: string,
+  ): Promise<StoredFile> {
+    if (!upload?.buffer?.length)
+      throw new BadRequestException('Adjunte el archivo PDF');
+    if (upload.size > this.maxProofBytes) {
+      throw new PayloadTooLargeException(
+        `El archivo supera el máximo de ${this.maxProofBytes / 1024 / 1024} MB`,
+      );
+    }
+    const type = detectFileType(upload.buffer);
+    if (type?.mimeType !== 'application/pdf') {
+      throw new BadRequestException('El archivo debe ser un PDF');
+    }
+    const storageKey = `${FOLDERS[purpose]}/${randomUUID()}.pdf`;
+    await this.storage.save(storageKey, upload.buffer);
+    try {
+      return await this.prisma.file.create({
+        data: {
+          storageKey,
+          originalName: upload.originalname.slice(0, 255) || 'certificado.pdf',
           mimeType: type.mimeType,
           sizeBytes: upload.size,
           sha256: createHash('sha256').update(upload.buffer).digest('hex'),

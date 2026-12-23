@@ -106,3 +106,11 @@ export type NotificationPage = Schemas['NotificationPageDto'];
 export type NotificationPreview = Schemas['NotificationPreviewDto'];
 export type NotificationType = Schemas['NotificationType'];
 export type NotificationStatus = Schemas['NotificationStatus'];
+
+// Certificados de análisis y verificación de lotes (Fase 2-B).
+export type LotCertificate = Schemas['LotCertificateDto'];
+export type LotCertificateState = Schemas['LotCertificateStateDto'];
+export type LotVerification = Schemas['LotVerificationDto'];
+export type VerifiedLot = Schemas['VerifiedLotDto'];
+export type PublicCertificate = Schemas['PublicCertificateDto'];
+export type PublicLotStatus = Schemas['PublicLotStatus'];

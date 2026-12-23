@@ -9,6 +9,7 @@ import { AuthModule } from './modules/auth/auth.module.js';
 import { BillingModule } from './modules/billing/billing.module.js';
 import { CartModule } from './modules/cart/cart.module.js';
 import { CatalogModule } from './modules/catalog/catalog.module.js';
+import { CertificatesModule } from './modules/certificates/certificates.module.js';
 import { CustomersModule } from './modules/customers/customers.module.js';
 import { FilesModule } from './modules/files/files.module.js';
 import { HealthModule } from './modules/health/health.module.js';
@@ -64,6 +65,7 @@ import { PrismaModule } from './prisma/prisma.module.js';
     FilesModule,
     CatalogModule,
     InventoryModule,
+    CertificatesModule,
     PurchasingModule,
     SettingsModule,
     StorefrontModule,

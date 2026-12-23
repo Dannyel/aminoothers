@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { t } from '#lib/i18n.ts';
+	import { intlLocale, t } from '#lib/i18n.ts';
 	import { enhance } from '$app/forms';
 	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
@@ -10,7 +10,12 @@
 	import Icon from '#lib/components/ui/Icon.svelte';
 	import QuantityStepper from '#lib/components/ui/QuantityStepper.svelte';
 	import Tabs from '#lib/components/ui/Tabs.svelte';
-	import { formatDateTime, formatMoney, SALE_CONDITION_LABELS } from '#lib/utils/labels.ts';
+	import {
+		formatDate,
+		formatDateTime,
+		formatMoney,
+		SALE_CONDITION_LABELS
+	} from '#lib/utils/labels.ts';
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();
@@ -21,6 +26,11 @@
 	let quantity = $state(1);
 	const catalogPath = resolve('productos');
 	const calculatorPath = resolve('herramientas/reconstitucion');
+	const verifyPath = resolve('verificar-lote');
+	const certificatePath = (id: string) => resolve(`certificados/${id}`);
+	const latestCertificate = $derived(data.certificates[0] ?? null);
+	const purity = (value: string) =>
+		`${new Intl.NumberFormat(intlLocale(), { maximumFractionDigits: 2 }).format(Number(value))} %`;
 
 	const facts = $derived(
 		[
@@ -76,6 +86,57 @@
 			<dd class="border-b border-stone-200 py-3 text-stone-950">{value}</dd>
 		{/each}
 	</dl>
+{/snippet}
+
+{#snippet certificatesTab()}
+	<div class="flex max-w-3xl flex-col gap-5 text-stone-700">
+		{#if data.certificates.length === 0}
+			<p>
+				{t(
+					'Aún no hay certificados de análisis publicados para los lotes vigentes de este producto.',
+					'There are no published certificates of analysis for the current lots of this product yet.'
+				)}
+			</p>
+		{:else}
+			<ul class="flex flex-col divide-y divide-stone-200 rounded-2xl border border-stone-200">
+				{#each data.certificates as certificate (certificate.id)}
+					<li class="flex flex-wrap items-center justify-between gap-4 px-5 py-4">
+						<div class="flex flex-col gap-0.5">
+							<p class="font-medium text-stone-950">
+								{t('Lote', 'Lot')} <span class="font-mono">{certificate.lotNumber}</span>
+								{#if certificate.purityPercent}
+									· {t('Pureza', 'Purity')} {purity(certificate.purityPercent)}
+								{/if}
+							</p>
+							<p class="text-sm text-stone-500">
+								{certificate.laboratory} · {t('Analizado el', 'Analyzed on')}
+								{formatDate(certificate.analyzedAt)}
+								{#if certificate.expirationDate}
+									· {t('Vence', 'Expires')} {formatDate(certificate.expirationDate)}
+								{/if}
+							</p>
+						</div>
+						<a
+							href={certificatePath(certificate.id)}
+							target="_blank"
+							rel="noopener"
+							class="btn btn-secondary text-sm"
+						>
+							<Icon name="checkCircle" class="size-4" />
+							{t('Ver certificado (PDF)', 'View certificate (PDF)')}
+						</a>
+					</li>
+				{/each}
+			</ul>
+		{/if}
+		<p class="text-sm text-stone-500">
+			{t(
+				'¿Tiene un vial? Verifique su número de lote para ver su estado y certificado:',
+				'Have a vial? Check its lot number to see its status and certificate:'
+			)}
+			<a href={verifyPath} class="link">{t('Verificar lote', 'Verify lot')}</a>
+		</p>
+	</div>
 {/snippet}
 
 {#snippet careTab()}
@@ -288,6 +349,22 @@
 							'Pay by bank transfer or cash on delivery'
 						)}
 					</li>
+					{#if latestCertificate}
+						<li class="flex items-center gap-3">
+							<Icon name="checkCircle" class="size-4.5 text-stone-900" strokeWidth={1.5} />
+							<a
+								href={certificatePath(latestCertificate.id)}
+								target="_blank"
+								rel="noopener"
+								class="underline-offset-4 hover:text-stone-950 hover:underline"
+							>
+								{t('Certificado de análisis', 'Certificate of analysis')}
+								{#if latestCertificate.purityPercent}
+									· {t('pureza', 'purity')} {purity(latestCertificate.purityPercent)}
+								{/if}
+							</a>
+						</li>
+					{/if}
 					<li class="flex items-center gap-3">
 						<Icon name="sliders" class="size-4.5 text-stone-900" strokeWidth={1.5} />
 						<!-- El enlace se arma sobre calculatorPath, resuelto con resolve(). -->
@@ -312,6 +389,11 @@
 			tabs={[
 				{ key: 'descripcion', label: t('Descripción', 'Description'), content: descriptionTab },
 				{ key: 'detalles', label: t('Detalles', 'Details'), content: detailsTab },
+				{
+					key: 'certificados',
+					label: t('Certificados de análisis', 'Certificates of analysis'),
+					content: certificatesTab
+				},
 				{ key: 'uso', label: t('Uso y conservación', 'Use and storage'), content: careTab }
 			]}
 		/>

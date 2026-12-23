@@ -314,6 +314,95 @@
 		</a>
 	</section>
 
+	<!-- Calidad: acceso a la verificación de lotes y sus certificados de análisis. -->
+	<section
+		aria-labelledby="home-verify"
+		class="grid items-center gap-10 rounded-panel border border-stone-200 bg-white p-8 sm:p-12 lg:grid-cols-[1.3fr_1fr] lg:p-16"
+	>
+		<div class="flex flex-col gap-6">
+			<div>
+				<p class="eyebrow">{t('Calidad y transparencia', 'Quality and transparency')}</p>
+				<h2 id="home-verify" class="mt-2 text-3xl sm:text-4xl">
+					{t('Verifique su lote', 'Verify your lot')}
+				</h2>
+			</div>
+			<p class="max-w-xl text-stone-600">
+				{t(
+					'Escriba el número de lote impreso en la etiqueta del vial: le mostramos si es auténtico, sus fechas de fabricación y vencimiento, y su certificado de análisis con la pureza medida.',
+					'Enter the lot number printed on the vial label: we show whether it is authentic, its manufacturing and expiration dates, and its certificate of analysis with the measured purity.'
+				)}
+			</p>
+			<form
+				method="get"
+				action={resolve('verificar-lote')}
+				class="flex max-w-xl flex-col gap-3 sm:flex-row"
+			>
+				<label for="home-lot" class="sr-only">{t('Número de lote', 'Lot number')}</label>
+				<input
+					id="home-lot"
+					name="lote"
+					required
+					maxlength="50"
+					pattern="[A-Za-z0-9./_\-]+"
+					autocomplete="off"
+					autocapitalize="characters"
+					spellcheck="false"
+					placeholder={t('Número de lote, p. ej. AO-2412-01', 'Lot number, e.g. AO-2412-01')}
+					class="flex-1 rounded-full border-stone-300 px-5 py-3 font-mono text-sm uppercase shadow-sm placeholder:font-sans placeholder:normal-case focus:border-brand-600 focus:ring-brand-600"
+				/>
+				<button type="submit" class="btn btn-primary">
+					<Icon name="search" class="size-4" />
+					{t('Verificar lote', 'Verify lot')}
+				</button>
+			</form>
+		</div>
+		<div class="flex flex-col gap-3">
+			<p class="text-sm font-medium text-stone-500">{t('Lo que verá', 'What you will see')}</p>
+			<ul class="flex flex-col gap-3 text-sm">
+				<li
+					class="flex items-start gap-3 rounded-2xl bg-emerald-50 px-4 py-3 text-emerald-900 ring-1 ring-emerald-200 ring-inset"
+				>
+					<Icon name="checkCircle" class="mt-0.5 size-4.5 shrink-0" />
+					<span
+						><b class="font-semibold">{t('Auténtico y vigente', 'Authentic and current')}</b> · {t(
+							'distribuido por nuestra tienda',
+							'distributed by our store'
+						)}</span
+					>
+				</li>
+				<li
+					class="flex items-start gap-3 rounded-2xl bg-amber-50 px-4 py-3 text-amber-900 ring-1 ring-amber-200 ring-inset"
+				>
+					<Icon name="clock" class="mt-0.5 size-4.5 shrink-0" />
+					<span
+						><b class="font-semibold">{t('Vencido', 'Expired')}</b> · {t(
+							'superó su fecha de vencimiento',
+							'past its expiration date'
+						)}</span
+					>
+				</li>
+				<li
+					class="flex items-start gap-3 rounded-2xl bg-red-50 px-4 py-3 text-red-900 ring-1 ring-red-200 ring-inset"
+				>
+					<Icon name="alertCircle" class="mt-0.5 size-4.5 shrink-0" />
+					<span
+						><b class="font-semibold">{t('Retirado', 'Recalled')}</b> · {t(
+							'no lo utilice',
+							'do not use it'
+						)}</span
+					>
+				</li>
+				<li class="flex items-start gap-3 rounded-2xl bg-sunken px-4 py-3 text-stone-700">
+					<Icon name="package" class="mt-0.5 size-4.5 shrink-0" />
+					<span
+						><b class="font-semibold">{t('Certificado de análisis', 'Certificate of analysis')}</b>
+						· {t('PDF con laboratorio y pureza', 'PDF with laboratory and purity')}</span
+					>
+				</li>
+			</ul>
+		</div>
+	</section>
+
 	<!-- Banda editorial: viales y atomizadores nasales (VectorCraft) y lo que ofrece la tienda. -->
 	<section
 		aria-labelledby="home-story"
