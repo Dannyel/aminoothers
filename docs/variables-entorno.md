@@ -45,6 +45,7 @@ Validadas en `backend/src/config/env.validation.ts`. Plantilla: `backend/.env.ex
 | `RESERVATION_SWEEP_INTERVAL_SECONDS` | No | `300` | Cada cuánto se vencen las reservas de pedidos no pagados (0 lo desactiva; las pruebas usan 0) |
 | `NOTIFICATION_DISPATCH_INTERVAL_SECONDS` | No | `30` | Cada cuánto se envían los correos pendientes de la bandeja de salida (0 lo desactiva; las pruebas usan 0) |
 | `INVENTORY_DIGEST_HOUR` | No | `7` | Hora de Guatemala desde la que se envía el resumen diario de alertas de inventario al buzón del personal |
+| `RESTOCK_ALERT_INTERVAL_SECONDS` | No | `600` | Cada cuánto se revisan las alertas de reabastecimiento de los clientes (0 lo desactiva; las pruebas usan 0) |
 
 ### Correo
 

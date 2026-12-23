@@ -16,7 +16,7 @@ import {
 import { PrismaService } from '../../prisma/prisma.service.js';
 import { writeAudit } from '../audit/audit-trail.js';
 import { MailService } from '../mail/mail.service.js';
-import { authMails } from './auth-mails.js';
+import { authMails, mailLangFor } from './auth-mails.js';
 import type {
   ChangePasswordDto,
   LoginDto,
@@ -83,6 +83,7 @@ export class AuthService {
           existing.firstName,
           `${this.frontendUrl}/login`,
           `${this.frontendUrl}/recuperar-contrasena`,
+          mailLangFor(existing.type),
         ),
       });
       return response;
@@ -235,7 +236,7 @@ export class AuthService {
    * de alta de personal y una vigencia de 72 horas.
    */
   async sendPasswordResetEmail(
-    user: Pick<User, 'id' | 'email' | 'firstName'>,
+    user: Pick<User, 'id' | 'email' | 'firstName'> & { type?: UserType },
     options: { invitation?: boolean } = {},
   ): Promise<void> {
     const token = await this.tokens.issue(
@@ -248,7 +249,7 @@ export class AuthService {
       to: user.email,
       ...(options.invitation
         ? authMails.staffInvitation(user.firstName, url)
-        : authMails.passwordReset(user.firstName, url)),
+        : authMails.passwordReset(user.firstName, url, mailLangFor(user.type))),
     });
   }
 
@@ -313,7 +314,7 @@ export class AuthService {
     await this.sessions.revokeAllForUser(user.id, principal.sessionId);
     await this.mail.sendSafely({
       to: user.email,
-      ...authMails.passwordChanged(user.firstName),
+      ...authMails.passwordChanged(user.firstName, mailLangFor(user.type)),
     });
     return { message: 'Su contraseña fue actualizada.' };
   }

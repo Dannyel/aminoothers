@@ -10,6 +10,7 @@
 		{ href: 'cuenta/pedidos', label: ['Mis pedidos', 'My orders'] },
 		{ href: 'cuenta/perfil', label: ['Perfil', 'Profile'] },
 		{ href: 'cuenta/direcciones', label: ['Direcciones', 'Addresses'] },
+		{ href: 'cuenta/avisos', label: ['Avisos de existencias', 'Stock alerts'] },
 		{ href: 'cuenta/seguridad', label: ['Seguridad', 'Security'] }
 	] as const;
 </script>

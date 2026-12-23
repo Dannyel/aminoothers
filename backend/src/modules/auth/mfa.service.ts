@@ -20,7 +20,7 @@ import { UserStatus, UserType } from '../../generated/prisma/enums.js';
 import { PrismaService } from '../../prisma/prisma.service.js';
 import { writeAudit } from '../audit/audit-trail.js';
 import { MailService } from '../mail/mail.service.js';
-import { authMails } from './auth-mails.js';
+import { authMails, mailLangFor } from './auth-mails.js';
 import type {
   AuthTokensWithRecoveryDto,
   MfaChallengeDto,
@@ -234,7 +234,7 @@ export class MfaService {
     await this.sessions.revokeAllForUser(userId);
     await this.mail.sendSafely({
       to: user.email,
-      ...authMails.mfaReset(user.firstName),
+      ...authMails.mfaReset(user.firstName, mailLangFor(user.type)),
     });
   }
 

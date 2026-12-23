@@ -30,11 +30,18 @@
   - **Reemplazar el PDF lo despublica** y borra el anterior.
   - **Tienda:** página `/verificar-lote`; pestaña «Certificados de análisis» y línea con la pureza en la ficha del producto; enlace en el pie de página.
 
-## D26 · Alertas de reabastecimiento solo para clientes con cuenta (Fase C)
+## D26 · Alertas de reabastecimiento solo para clientes con cuenta (Fase C, implementada)
 
 - Solo clientes con sesión: así no hace falta doble confirmación de correo y se evita el spam.
 - Las detecta un barrido periódico, no los flujos de inventario, para no tocar recepciones, devoluciones ni ajustes.
 - Cada alerta se envía una sola vez.
+- **Implementación:**
+  - **Datos:** tabla `restock_alerts` y tipo de correo `RESTOCK_AVAILABLE`.
+  - **Quién puede pedirla:** el cliente con el **correo confirmado** (igual que para su primer pedido), solo para productos que se venden en línea y hoy están **agotados**. Es idempotente y tiene un tope de 50 avisos pendientes por cliente.
+  - **Barrido:** cada `RESTOCK_ALERT_INTERVAL_SECONDS` (600 s por defecto), con candado de PostgreSQL. Primero elige los productos con alertas pendientes que hoy se pueden comprar (misma regla que la tienda: visibles, venta en línea habilitada y existencia vendible) y después sus alertas. Así, las alertas de productos aún agotados no retrasan al resto.
+  - **Envío:** el correo se encola en la bandeja de salida con `dedupeKey` `restock:<id>` y se marca `notified_at` en la misma transacción. No se avisa a clientes bloqueados o inactivos.
+  - **Tienda:** botón «Avísenme cuando haya existencias» (o «Inicie sesión para recibir el aviso») en la ficha del producto agotado, y **Mi cuenta → Avisos de existencias** para verlos y cancelarlos.
+  - **El aviso no reserva unidades**, y el correo lo dice.
 
 ## D27 · Reseñas de compra verificada con aprobación previa (Fase D)
 

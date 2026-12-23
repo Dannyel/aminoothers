@@ -15,10 +15,13 @@ Alcance acordado con el usuario:
 
 - **Se traduce** todo el texto de la interfaz: menús, formularios, mensajes, estados, títulos y encabezados del CSV de reportes. También se adaptan las fechas al idioma: «1 mar 2027» o «Mar 1, 2027».
 - **No se traduce** el contenido guardado en la base de datos: nombres y descripciones de productos, categorías y promociones, y los textos de Configuración (aviso regulatorio, horario). Se muestra tal como se escribió.
-- **Sigue en español**:
-  - los mensajes de error que devuelve la API (validaciones de NestJS);
-  - los correos que envía el backend.
-  - Traducirlos implicaría cambiar el backend y queda fuera de este alcance.
+- **Sigue en español**: los mensajes de error que devuelve la API (validaciones de NestJS). Traducirlos implicaría cambiar el backend y queda fuera de este alcance.
+- **Correos** (actualizado el 2026-12-23, decisión del usuario):
+  - **En inglés**, los que reciben los clientes: verificación de correo, pedido recibido, cambios de estado del pedido y aviso de existencias.
+  - **En español**, los del personal: invitación al panel, comprobante por verificar y resumen de inventario.
+  - **Según el tipo de usuario** (inglés para clientes, español para el personal), los que reciben ambos: restablecer contraseña, contraseña cambiada, doble factor restablecido e intento de registro con un correo existente. Lo decide `mailLangFor()` en `auth-mails.ts`.
+  - **No se traducen** los motivos que escribe el personal (rechazo de comprobante, cancelación): se muestran tal como se escribieron. Solo el motivo automático «Cancelado por el cliente» se muestra en inglés.
+  - Antes de este cambio, todos los correos salían en español.
 - **Se mantienen igual en los dos idiomas:**
   - la moneda (dólares estadounidenses, `$1,234.50`; ver D22 en [ADR-012](ADR-012-moneda.md));
   - los prefijos de los documentos (`PED-`, `CI-`, `OC-`, `DEV-`), para que cliente y personal hablen del mismo número;

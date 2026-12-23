@@ -10,6 +10,7 @@ import { BillingModule } from './modules/billing/billing.module.js';
 import { CartModule } from './modules/cart/cart.module.js';
 import { CatalogModule } from './modules/catalog/catalog.module.js';
 import { CertificatesModule } from './modules/certificates/certificates.module.js';
+import { RestockAlertsModule } from './modules/restock-alerts/restock-alerts.module.js';
 import { CustomersModule } from './modules/customers/customers.module.js';
 import { FilesModule } from './modules/files/files.module.js';
 import { HealthModule } from './modules/health/health.module.js';
@@ -66,6 +67,7 @@ import { PrismaModule } from './prisma/prisma.module.js';
     CatalogModule,
     InventoryModule,
     CertificatesModule,
+    RestockAlertsModule,
     PurchasingModule,
     SettingsModule,
     StorefrontModule,

@@ -1262,6 +1262,40 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/store/restock-alerts": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Avisos pendientes del cliente. */
+        get: operations["RestockAlertsController_list_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/store/products/{slug}/restock-alert": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Pide el aviso de un producto agotado (idempotente). */
+        post: operations["RestockAlertsController_subscribe_v1"];
+        delete: operations["RestockAlertsController_unsubscribe_v1"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/admin/suppliers": {
         parameters: {
             query?: never;
@@ -3231,6 +3265,17 @@ export interface components {
             /** @description Lotes con ese número (puede repetirse entre productos distintos). */
             matches: components["schemas"]["VerifiedLotDto"][];
         };
+        RestockAlertProductDto: {
+            primaryImageFileId: string | null;
+            id: string;
+            name: string;
+            slug: string;
+        };
+        RestockAlertDto: {
+            id: string;
+            product: components["schemas"]["RestockAlertProductDto"];
+            createdAt: string;
+        };
         SupplierDto: {
             id: string;
             name: string;
@@ -4191,7 +4236,7 @@ export interface components {
             conditionNotes?: string | null;
         };
         /** @enum {string} */
-        NotificationType: "ORDER_PLACED" | "ORDER_STATUS_CHANGED" | "STAFF_TRANSFER_TO_VERIFY" | "STAFF_INVENTORY_DIGEST";
+        NotificationType: "ORDER_PLACED" | "ORDER_STATUS_CHANGED" | "STAFF_TRANSFER_TO_VERIFY" | "STAFF_INVENTORY_DIGEST" | "RESTOCK_AVAILABLE";
         /** @enum {string} */
         NotificationStatus: "PENDING" | "SENT" | "FAILED";
         NotificationDto: {
@@ -7816,6 +7861,107 @@ export interface operations {
             };
         };
     };
+    RestockAlertsController_list_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RestockAlertDto"][];
+                };
+            };
+            /** @description No autenticado */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Solo para clientes */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    RestockAlertsController_subscribe_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RestockAlertDto"];
+                };
+            };
+            /** @description No autenticado */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Solo para clientes */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    RestockAlertsController_unsubscribe_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description No autenticado */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Solo para clientes */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
     PurchasingController_listSuppliers_v1: {
         parameters: {
             query: {
@@ -10597,7 +10743,7 @@ export interface operations {
         parameters: {
             query: {
                 status?: "PENDING" | "SENT" | "FAILED";
-                type?: "ORDER_PLACED" | "ORDER_STATUS_CHANGED" | "STAFF_TRANSFER_TO_VERIFY" | "STAFF_INVENTORY_DIGEST";
+                type?: "ORDER_PLACED" | "ORDER_STATUS_CHANGED" | "STAFF_TRANSFER_TO_VERIFY" | "STAFF_INVENTORY_DIGEST" | "RESTOCK_AVAILABLE";
                 /** @description Página, desde 1. */
                 page: number;
                 /** @description Registros por página (máx. 100). */

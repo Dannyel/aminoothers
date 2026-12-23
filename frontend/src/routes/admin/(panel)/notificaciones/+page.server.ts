@@ -8,7 +8,8 @@ const TYPES = [
 	'ORDER_PLACED',
 	'ORDER_STATUS_CHANGED',
 	'STAFF_TRANSFER_TO_VERIFY',
-	'STAFF_INVENTORY_DIGEST'
+	'STAFF_INVENTORY_DIGEST',
+	'RESTOCK_AVAILABLE'
 ];
 
 export const load: PageServerLoad = async ({ locals, url }) => {

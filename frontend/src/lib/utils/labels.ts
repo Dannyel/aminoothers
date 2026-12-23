@@ -341,7 +341,8 @@ export const NOTIFICATION_TYPE_LABELS = bilingual<NotificationType>({
 		'Comprobante por verificar (personal)',
 		'Transfer proof to verify (staff)'
 	],
-	STAFF_INVENTORY_DIGEST: ['Alertas de inventario (personal)', 'Inventory alerts (staff)']
+	STAFF_INVENTORY_DIGEST: ['Alertas de inventario (personal)', 'Inventory alerts (staff)'],
+	RESTOCK_AVAILABLE: ['Aviso de existencias', 'Back-in-stock alert']
 });
 
 export const NOTIFICATION_STATUS_LABELS = bilingual<NotificationStatus>({

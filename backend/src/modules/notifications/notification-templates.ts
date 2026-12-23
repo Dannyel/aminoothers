@@ -5,12 +5,13 @@ import {
   PaymentMethod,
 } from '../../generated/prisma/enums.js';
 import { renderMail } from '../mail/mail-layout.js';
-import { orderLabel } from '../orders/order-label.js';
+import { CUSTOMER_CANCEL_NOTE, orderLabel } from '../orders/order-label.js';
 import type {
   InventoryDigestPayload,
   NotificationPayloads,
   OrderPlacedPayload,
   OrderStatusPayload,
+  RestockAvailablePayload,
   TransferToVerifyPayload,
 } from './notification-payloads.js';
 
@@ -25,14 +26,16 @@ export const money = (amount: string): string =>
     Number(amount),
   );
 
+/** Fecha y hora de Guatemala, en inglés (correos a clientes). */
 const dateTime = (iso: string): string =>
-  new Intl.DateTimeFormat('es-GT', {
+  new Intl.DateTimeFormat('en-US', {
     timeZone: BUSINESS_TIME_ZONE,
     dateStyle: 'long',
     timeStyle: 'short',
   }).format(new Date(iso));
 
-const NOT_INVOICE = 'Este correo es informativo; no constituye factura.';
+const NOT_INVOICE =
+  'This email is for your information only; it is not an invoice.';
 
 /** Estados del pedido que se avisan al cliente. */
 export const CUSTOMER_NOTIFIED_STATUSES: ReadonlySet<OrderStatus> = new Set([
@@ -46,6 +49,8 @@ export const CUSTOMER_NOTIFIED_STATUSES: ReadonlySet<OrderStatus> = new Set([
   OrderStatus.EXPIRED,
 ]);
 
+// ─── Correos a clientes (en inglés, ADR-011 D21) ────────────────────────────
+
 function orderPlaced(p: OrderPlacedPayload, ctx: TemplateContext) {
   const label = orderLabel(p.number);
   const lines = p.items.map(
@@ -53,32 +58,35 @@ function orderPlaced(p: OrderPlacedPayload, ctx: TemplateContext) {
   );
   const payment =
     p.paymentMethod === PaymentMethod.BANK_TRANSFER
-      ? `Forma de pago: transferencia bancaria. Reservamos sus productos hasta el ${dateTime(p.reservationExpiresAt!)}; registre su comprobante en su pedido antes de esa hora o el pedido se cancelará automáticamente.`
-      : `Forma de pago: efectivo contra entrega. Nuestro equipo confirmará su pedido y usted pagará ${money(p.total)} al recibirlo.`;
-  return renderMail({
-    subject: `Recibimos su pedido ${label}`,
-    paragraphs: [
-      `Hola, ${p.customerName}:`,
-      `Recibimos su pedido ${label}.`,
-      lines.join('\n'),
-      [
-        Number(p.discountTotal) > 0
-          ? `Descuentos: −${money(p.discountTotal)}`
-          : null,
-        `Envío (${p.shippingMethodName}): ${money(p.shippingCost)}`,
-        `Total: ${money(p.total)} (IVA incluido: ${money(p.taxTotal)})`,
-      ]
-        .filter(Boolean)
-        .join('\n'),
-      payment,
-      NOT_INVOICE,
-      ctx.storeName,
-    ],
-    action: {
-      label: 'Ver mi pedido',
-      url: `${ctx.frontendUrl}/cuenta/pedidos/${p.orderId}`,
+      ? `Payment method: bank transfer. We are holding your products until ${dateTime(p.reservationExpiresAt!)}. Upload your transfer receipt in your order before then, or the order will be cancelled automatically.`
+      : `Payment method: cash on delivery. Our team will confirm your order and you will pay ${money(p.total)} when you receive it.`;
+  return renderMail(
+    {
+      subject: `We received your order ${label}`,
+      paragraphs: [
+        `Hi ${p.customerName},`,
+        `We received your order ${label}.`,
+        lines.join('\n'),
+        [
+          Number(p.discountTotal) > 0
+            ? `Discounts: −${money(p.discountTotal)}`
+            : null,
+          `Shipping (${p.shippingMethodName}): ${money(p.shippingCost)}`,
+          `Total: ${money(p.total)} (VAT included: ${money(p.taxTotal)})`,
+        ]
+          .filter(Boolean)
+          .join('\n'),
+        payment,
+        NOT_INVOICE,
+        ctx.storeName,
+      ],
+      action: {
+        label: 'View my order',
+        url: `${ctx.frontendUrl}/cuenta/pedidos/${p.orderId}`,
+      },
     },
-  });
+    'en',
+  );
 }
 
 /** Asunto y texto de cada estado avisado. */
@@ -91,85 +99,91 @@ function statusMessage(p: OrderStatusPayload): {
     case OrderStatus.CONFIRMED:
       return p.from === OrderStatus.PAYMENT_IN_REVIEW
         ? {
-            subject: `Pago verificado: pedido ${label} confirmado`,
+            subject: `Payment verified: order ${label} confirmed`,
             paragraphs: [
-              `Verificamos su transferencia y su pedido ${label} quedó confirmado. Le avisaremos cuando lo enviemos.`,
+              `We verified your bank transfer and your order ${label} is confirmed. We will let you know when it ships.`,
             ],
           }
         : {
-            subject: `Su pedido ${label} fue confirmado`,
+            subject: `Your order ${label} is confirmed`,
             paragraphs: [
-              `Confirmamos su pedido ${label}. Pagará ${money(p.total)} en efectivo al recibirlo. Le avisaremos cuando lo enviemos.`,
+              `We confirmed your order ${label}. You will pay ${money(p.total)} in cash when you receive it. We will let you know when it ships.`,
             ],
           };
     case OrderStatus.PENDING_PAYMENT:
       return {
-        subject: `No pudimos verificar el pago del pedido ${label}`,
+        subject: `We could not verify the payment for order ${label}`,
         paragraphs: [
-          `Revisamos el comprobante de transferencia de su pedido ${label} y no pudimos verificarlo.`,
-          ...(p.note ? [`Motivo: ${p.note}`] : []),
+          `We reviewed the transfer receipt for your order ${label} and could not verify it.`,
+          ...(p.note ? [`Reason: ${p.note}`] : []),
           p.reservationExpiresAt
-            ? `Registre de nuevo su comprobante antes del ${dateTime(p.reservationExpiresAt)}; si no, el pedido se cancelará automáticamente.`
-            : 'Registre de nuevo su comprobante desde su pedido.',
+            ? `Please upload your receipt again before ${dateTime(p.reservationExpiresAt)}; otherwise, the order will be cancelled automatically.`
+            : 'Please upload your receipt again from your order.',
         ],
       };
     case OrderStatus.SHIPPED:
       return {
-        subject: `Su pedido ${label} va en camino`,
+        subject: `Your order ${label} is on its way`,
         paragraphs: [
-          `Entregamos su pedido ${label} a ${p.shipment?.courier ?? 'la mensajería'}.`,
+          `We handed your order ${label} to ${p.shipment?.courier ?? 'the courier'}.`,
           ...(p.shipment?.trackingNumber
-            ? [`Número de guía: ${p.shipment.trackingNumber}`]
+            ? [`Tracking number: ${p.shipment.trackingNumber}`]
             : []),
           ...(p.paymentMethod === PaymentMethod.CASH_ON_DELIVERY
-            ? [`Tenga listo el pago de ${money(p.total)} en efectivo.`]
+            ? [`Please have ${money(p.total)} in cash ready.`]
             : []),
         ],
       };
     case OrderStatus.DELIVERED:
       return {
-        subject: `Su pedido ${label} fue entregado`,
+        subject: `Your order ${label} was delivered`,
         paragraphs: [
-          `Su pedido ${label} fue entregado. Gracias por su compra.`,
-          'Puede consultar su comprobante en el detalle del pedido.',
+          `Your order ${label} was delivered. Thank you for your purchase.`,
+          'You can find your receipt in the order details.',
         ],
       };
     case OrderStatus.DELIVERY_FAILED:
       return {
-        subject: `No pudimos entregar su pedido ${label}`,
+        subject: `We could not deliver your order ${label}`,
         paragraphs: [
-          `La mensajería no pudo entregar su pedido ${label}. Nos comunicaremos con usted para coordinar un nuevo intento.`,
+          `The courier could not deliver your order ${label}. We will contact you to arrange another attempt.`,
         ],
       };
     case OrderStatus.RETURNED_TO_STORE:
       return {
-        subject: `Su pedido ${label} regresó a la tienda`,
+        subject: `Your order ${label} was returned to the store`,
         paragraphs: [
-          `Su pedido ${label} regresó a la tienda sin entregarse. Comuníquese con nosotros para resolverlo.`,
+          `Your order ${label} was returned to the store without being delivered. Please contact us to resolve it.`,
         ],
       };
     case OrderStatus.CANCELLED:
       return {
-        subject: `Su pedido ${label} fue cancelado`,
+        subject: `Your order ${label} was cancelled`,
         paragraphs: [
-          `Su pedido ${label} fue cancelado.`,
-          ...(p.note ? [`Motivo: ${p.note}`] : []),
+          `Your order ${label} was cancelled.`,
+          ...(p.note
+            ? [
+                p.note === CUSTOMER_CANCEL_NOTE
+                  ? 'Reason: cancelled at your request.'
+                  : `Reason: ${p.note}`,
+              ]
+            : []),
         ],
       };
     case OrderStatus.EXPIRED:
       return {
-        subject: `Su pedido ${label} se canceló por falta de pago`,
+        subject: `Your order ${label} was cancelled for non-payment`,
         paragraphs: [
           p.paymentMethod === PaymentMethod.BANK_TRANSFER
-            ? `No recibimos el comprobante de pago del pedido ${label} dentro del plazo, así que se canceló y los productos se liberaron.`
-            : `No pudimos confirmar el pedido ${label} dentro del plazo, así que se canceló y los productos se liberaron.`,
-          'Si aún los necesita, puede hacer un nuevo pedido.',
+            ? `We did not receive the payment receipt for order ${label} in time, so it was cancelled and the products were released.`
+            : `We could not confirm order ${label} in time, so it was cancelled and the products were released.`,
+          'If you still need them, you can place a new order.',
         ],
       };
     default:
       return {
-        subject: `Actualización de su pedido ${label}`,
-        paragraphs: [`Su pedido ${label} cambió de estado.`],
+        subject: `Update on your order ${label}`,
+        paragraphs: [`The status of your order ${label} changed.`],
       };
   }
 }
@@ -179,19 +193,42 @@ function orderStatusChanged(p: OrderStatusPayload, ctx: TemplateContext) {
   const orderUrl = `${ctx.frontendUrl}/cuenta/pedidos/${p.orderId}`;
   const tracking =
     p.to === OrderStatus.SHIPPED ? p.shipment?.trackingUrl : null;
-  return renderMail({
-    subject: message.subject,
-    paragraphs: [
-      `Hola, ${p.customerName}:`,
-      ...message.paragraphs,
-      ...(tracking ? [`Detalle del pedido: ${orderUrl}`] : []),
-      ctx.storeName,
-    ],
-    action: tracking
-      ? { label: 'Rastrear mi envío', url: tracking }
-      : { label: 'Ver mi pedido', url: orderUrl },
-  });
+  return renderMail(
+    {
+      subject: message.subject,
+      paragraphs: [
+        `Hi ${p.customerName},`,
+        ...message.paragraphs,
+        ...(tracking ? [`Order details: ${orderUrl}`] : []),
+        ctx.storeName,
+      ],
+      action: tracking
+        ? { label: 'Track my shipment', url: tracking }
+        : { label: 'View my order', url: orderUrl },
+    },
+    'en',
+  );
 }
+
+function restockAvailable(p: RestockAvailablePayload, ctx: TemplateContext) {
+  const productUrl = `${ctx.frontendUrl}/productos/${encodeURIComponent(p.productSlug)}`;
+  return renderMail(
+    {
+      subject: `${p.productName} is back in stock`,
+      paragraphs: [
+        `Hi ${p.customerName},`,
+        `${p.productName} is available again at ${ctx.storeName}. We are letting you know because you asked us to when it was out of stock.`,
+        'Stock may run out again: this alert does not reserve any units.',
+        'For laboratory research use only.',
+        ctx.storeName,
+      ],
+      action: { label: 'View the product', url: productUrl },
+    },
+    'en',
+  );
+}
+
+// ─── Correos al personal (en español) ────────────────────────────────────────
 
 function transferToVerify(p: TransferToVerifyPayload, ctx: TemplateContext) {
   const label = orderLabel(p.number);
@@ -241,6 +278,7 @@ const RENDERERS: {
   [NotificationType.ORDER_STATUS_CHANGED]: orderStatusChanged,
   [NotificationType.STAFF_TRANSFER_TO_VERIFY]: transferToVerify,
   [NotificationType.STAFF_INVENTORY_DIGEST]: inventoryDigest,
+  [NotificationType.RESTOCK_AVAILABLE]: restockAvailable,
 };
 
 /** Arma el correo (asunto, texto y HTML) a partir de los datos guardados. */

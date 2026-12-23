@@ -64,6 +64,7 @@ jobs:
       UPLOAD_DIR: ./storage/test-uploads
       RESERVATION_SWEEP_INTERVAL_SECONDS: 0
       NOTIFICATION_DISPATCH_INTERVAL_SECONDS: 0
+      RESTOCK_ALERT_INTERVAL_SECONDS: 0
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4

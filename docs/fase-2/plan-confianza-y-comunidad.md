@@ -20,7 +20,7 @@ Tres funcionalidades que suman interacción sin foros ni blog, y sin afectar lo 
 |---|---|---|
 | A | **Calculadora de reconstitución** (solo frontend) | ✅ Implementada |
 | B | **Verificador de lote + certificados de análisis (COA)** | ✅ Implementada |
-| C | **Alertas de reabastecimiento** (solo clientes con cuenta) | Pendiente |
+| C | **Alertas de reabastecimiento** (solo clientes con cuenta) | ✅ Implementada |
 | D | **Reseñas de compra verificada** (con aprobación previa) | Pendiente |
 
 ### A · Calculadora de reconstitución

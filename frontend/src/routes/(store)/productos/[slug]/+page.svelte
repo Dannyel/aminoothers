@@ -18,7 +18,12 @@
 	} from '#lib/utils/labels.ts';
 	import type { PageProps } from './$types';
 
-	let { data }: PageProps = $props();
+	let { data, form }: PageProps = $props();
+	const isCustomer = $derived(data.user?.type === 'CUSTOMER');
+	const loginForAlert = $derived(
+		`${resolve('login')}?redirectTo=${encodeURIComponent(page.url.pathname)}`
+	);
+	let alertSubmitting = $state(false);
 	const product = $derived(data.product);
 	let selected = $state(0);
 	const image = $derived(product.images[selected] ?? product.images[0]);
@@ -322,12 +327,57 @@
 						</p>
 					{/if}
 				{:else if product.availability === 'OUT_OF_STOCK'}
-					<p class="rounded-2xl bg-sunken px-5 py-4 text-sm text-stone-700">
-						{t(
-							'Producto agotado por el momento. Vuelva pronto.',
-							'Out of stock for now. Check back soon.'
-						)}
-					</p>
+					<div class="flex flex-col gap-4 rounded-2xl bg-sunken px-5 py-5 text-sm text-stone-700">
+						<p>
+							{t('Producto agotado por el momento.', 'Out of stock for now.')}
+							{#if data.restockAlertActive}
+								{t(
+									'Le avisaremos por correo cuando vuelva a haber existencias.',
+									"We'll email you when it's back in stock."
+								)}
+							{:else}
+								{t(
+									'¿Quiere que le avisemos por correo cuando vuelva a haber existencias?',
+									'Want us to email you when it is back in stock?'
+								)}
+							{/if}
+						</p>
+						{#if form && 'restock' in form}
+							<Alert variant="success" messages={form.restock} />
+						{:else if form && 'messages' in form}
+							<Alert variant="error" messages={form.messages} />
+						{/if}
+						{#if !isCustomer}
+							<a href={loginForAlert} class="btn btn-primary self-start">
+								<Icon name="mail" class="size-4" />
+								{t('Inicie sesión para recibir el aviso', 'Sign in to get notified')}
+							</a>
+						{:else}
+							<form
+								method="post"
+								action={data.restockAlertActive ? '?/cancelRestockAlert' : '?/restockAlert'}
+								class="self-start"
+								use:enhance={() => {
+									alertSubmitting = true;
+									return async ({ update }) => {
+										await update({ reset: false });
+										alertSubmitting = false;
+									};
+								}}
+							>
+								{#if data.restockAlertActive}
+									<Button type="submit" variant="secondary" loading={alertSubmitting}>
+										{t('Cancelar el aviso', 'Cancel the alert')}
+									</Button>
+								{:else}
+									<Button type="submit" loading={alertSubmitting}>
+										<Icon name="mail" class="size-4" />
+										{t('Avísenme cuando haya existencias', 'Notify me when in stock')}
+									</Button>
+								{/if}
+							</form>
+						{/if}
+					</div>
 				{:else}
 					<p class="rounded-2xl bg-sunken px-5 py-4 text-sm text-stone-700">
 						{t(

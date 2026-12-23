@@ -139,10 +139,11 @@ model Customer {
   createdAt DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
   updatedAt DateTime  @updatedAt @map("updated_at") @db.Timestamptz(3)
 
-  user      User              @relation(fields: [userId], references: [id], onDelete: Restrict)
-  addresses CustomerAddress[]
-  cart      Cart?
-  orders    Order[]
+  user          User              @relation(fields: [userId], references: [id], onDelete: Restrict)
+  addresses     CustomerAddress[]
+  cart          Cart?
+  orders        Order[]
+  restockAlerts RestockAlert[]
 
   @@map("customers")
 }
@@ -484,6 +485,7 @@ model Product {
   cartItems         CartItem[]
   orderItems        OrderItem[]
   promotions        PromotionProduct[]
+  restockAlerts     RestockAlert[]
 
   @@index([categoryId, isActive])
   @@index([subcategoryId])
@@ -1480,6 +1482,8 @@ enum NotificationType {
   ORDER_STATUS_CHANGED
   STAFF_TRANSFER_TO_VERIFY
   STAFF_INVENTORY_DIGEST
+  /// Aviso al cliente: volvió a haber existencias de un producto (Fase 2-C).
+  RESTOCK_AVAILABLE
 
   @@map("notification_type")
 }
@@ -1490,6 +1494,25 @@ enum NotificationStatus {
   FAILED
 
   @@map("notification_status")
+}
+
+/// Aviso de reabastecimiento (Fase 2-C): un cliente pide que se le avise
+/// cuando un producto agotado vuelva a tener existencias. Una sola alerta
+/// pendiente por cliente y producto (índice único parcial en la migración SQL).
+model RestockAlert {
+  id         String    @id @default(uuid(7)) @db.Uuid
+  productId  String    @map("product_id") @db.Uuid
+  customerId String    @map("customer_id") @db.Uuid
+  createdAt  DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+  /// Cuándo se encoló el aviso; nula mientras está pendiente.
+  notifiedAt DateTime? @map("notified_at") @db.Timestamptz(3)
+
+  product  Product  @relation(fields: [productId], references: [id], onDelete: Restrict)
+  customer Customer @relation(fields: [customerId], references: [userId], onDelete: Restrict)
+
+  @@index([productId, notifiedAt])
+  @@index([customerId, notifiedAt])
+  @@map("restock_alerts")
 }
 
 /// Bandeja de salida de correos: se encola en la transacción del evento y un

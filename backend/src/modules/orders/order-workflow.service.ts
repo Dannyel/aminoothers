@@ -32,7 +32,7 @@ import {
   transitionPayment,
   type LockedOrder,
 } from './order-status.js';
-import { orderLabel } from './order-label.js';
+import { CUSTOMER_CANCEL_NOTE, orderLabel } from './order-label.js';
 import { ReturnsService } from './returns.service.js';
 
 type Tx = Prisma.TransactionClient;
@@ -308,7 +308,7 @@ export class OrderWorkflowService {
           tx,
           order,
           customerId,
-          reason || 'Cancelado por el cliente',
+          reason || CUSTOMER_CANCEL_NOTE,
         );
       },
       customerId,

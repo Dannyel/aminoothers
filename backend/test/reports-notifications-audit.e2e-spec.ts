@@ -173,15 +173,15 @@ describe('Notificaciones, auditoría, reportes y dashboard (e2e)', () => {
       });
       const label = `PED-${String(order.number).padStart(6, '0')}`;
       expect(mail.messages.map((m) => [m.to, m.subject])).toEqual([
-        [customerEmail, `Recibimos su pedido ${label}`],
+        [customerEmail, `We received your order ${label}`],
         [STAFF_INBOX, `Comprobante por verificar: ${label}`],
-        [customerEmail, `No pudimos verificar el pago del pedido ${label}`],
-        [customerEmail, `Su pedido ${label} fue cancelado`],
+        [customerEmail, `We could not verify the payment for order ${label}`],
+        [customerEmail, `Your order ${label} was cancelled`],
       ]);
       expect(mail.messages[1].text).toContain('referencia REF-001');
-      expect(mail.messages[2].text).toContain('Motivo: El monto no coincide');
+      expect(mail.messages[2].text).toContain('Reason: El monto no coincide');
       expect(mail.messages[3].text).toContain(
-        'Motivo: Cancelado por el cliente',
+        'Reason: cancelled at your request.',
       );
       expect(
         (await queued()).every((r) => r.status === 'SENT' && r.sentAt),
@@ -256,9 +256,9 @@ describe('Notificaciones, auditoría, reportes y dashboard (e2e)', () => {
         .set(bearer(admin))
         .expect(200);
       expect(preview.body.previewSubject).toBe(
-        'Recibimos su pedido PED-000001',
+        'We received your order PED-000001',
       );
-      expect(preview.body.previewText).toContain('efectivo contra entrega');
+      expect(preview.body.previewText).toContain('cash on delivery');
 
       await http()
         .post(`/api/v1/admin/notifications/${failed.id}/retry`)
@@ -270,7 +270,7 @@ describe('Notificaciones, auditoría, reportes y dashboard (e2e)', () => {
         .expect(409);
       expect((await dispatcher.dispatchDue()).sent).toBe(1);
       expect(mail.lastTo(customerEmail)?.subject).toBe(
-        'Recibimos su pedido PED-000001',
+        'We received your order PED-000001',
       );
     });
 

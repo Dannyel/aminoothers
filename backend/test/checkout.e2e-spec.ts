@@ -284,7 +284,7 @@ describe('Carrito y checkout (e2e)', () => {
       ]);
       await app.get(NotificationDispatcherService).dispatchDue();
       expect(mail.lastTo(customerEmail)?.subject).toBe(
-        'Recibimos su pedido PED-000001',
+        'We received your order PED-000001',
       );
 
       // El precio del pedido no cambia si después cambia el del producto.

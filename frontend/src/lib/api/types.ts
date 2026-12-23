@@ -114,3 +114,6 @@ export type LotVerification = Schemas['LotVerificationDto'];
 export type VerifiedLot = Schemas['VerifiedLotDto'];
 export type PublicCertificate = Schemas['PublicCertificateDto'];
 export type PublicLotStatus = Schemas['PublicLotStatus'];
+
+// Avisos de reabastecimiento (Fase 2-C).
+export type RestockAlert = Schemas['RestockAlertDto'];

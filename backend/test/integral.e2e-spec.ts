@@ -357,11 +357,11 @@ describe('Ciclo completo del negocio (e2e integral)', () => {
     expect(
       mail.messages.filter((m) => m.to === email).map((m) => m.subject),
     ).toEqual([
-      'Confirme su correo electrónico',
-      'Recibimos su pedido PED-000001',
-      'Su pedido PED-000001 fue confirmado',
-      'Su pedido PED-000001 va en camino',
-      'Su pedido PED-000001 fue entregado',
+      'Confirm your email address',
+      'We received your order PED-000001',
+      'Your order PED-000001 is confirmed',
+      'Your order PED-000001 is on its way',
+      'Your order PED-000001 was delivered',
     ]);
   });
 });

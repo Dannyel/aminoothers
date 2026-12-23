@@ -51,9 +51,18 @@ export interface InventoryDigestPayload {
   recalledLots: number;
 }
 
+/** Volvió a haber existencias de un producto que el cliente pidió (Fase 2-C). */
+export interface RestockAvailablePayload {
+  productId: string;
+  productName: string;
+  productSlug: string;
+  customerName: string;
+}
+
 export interface NotificationPayloads {
   ORDER_PLACED: OrderPlacedPayload;
   ORDER_STATUS_CHANGED: OrderStatusPayload;
   STAFF_TRANSFER_TO_VERIFY: TransferToVerifyPayload;
   STAFF_INVENTORY_DIGEST: InventoryDigestPayload;
+  RESTOCK_AVAILABLE: RestockAvailablePayload;
 }

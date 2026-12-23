@@ -337,6 +337,9 @@ El comprobante `INTERNAL_RECEIPT` lleva la leyenda "Documento interno — no con
 
 **files** — `id` · `storage_key` UQ · `original_name` · `mime_type` · `size_bytes` · `sha256` · `purpose` enum(`PRODUCT_IMAGE`, `CATEGORY_IMAGE`, `PAYMENT_PROOF`, `PRESCRIPTION`, `LOGO`, `FEL_DOCUMENT`) · `is_public` bool · `uploaded_by?` FK · `created_at`.
 
+**restock_alerts** (Fase 2-C, ADR-014 D26) — Aviso de reabastecimiento pedido por un cliente.
+`id` PK · `product_id` FK · `customer_id` FK → customers · `created_at` · `notified_at?` (nula mientras está pendiente). Índice único parcial (`product_id`, `customer_id`) `WHERE notified_at IS NULL`: una sola alerta pendiente por cliente y producto; tras el aviso puede pedirse otra.
+
 **notification_logs** — Bandeja de salida de correo (outbox en la misma BD). `id` · `type` (ORDER_CONFIRMED, TRANSFER_APPROVED…) · `recipient` · `subject` · `payload` JSONB · `status` enum(`PENDING`,`SENT`,`FAILED`) · `attempts` · `last_error?` · `sent_at?` · `related_type?` · `related_id?` · `created_at`.
 
 **store_settings** — Fila única (`CHECK id = 1`), columnas tipadas: `trade_name` · `legal_name` · `tax_id` · `fiscal_address` · `logo_file_id?` · `phone` · `email` · `whatsapp?` · `currency` (USD; ver D22) · `timezone` · `prices_include_tax` bool · `near_expiry_days` (p. ej. 90) · `min_shelf_life_days_for_sale` (p. ej. 30) · `transfer_reservation_hours` · `cod_reservation_hours` · `max_failed_logins` · `notification_from_email` · `staff_alert_email?` · `updated_by` · `updated_at`.

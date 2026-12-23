@@ -181,6 +181,12 @@ export class EnvironmentVariables {
   @Max(23)
   INVENTORY_DIGEST_HOUR: number = 7;
 
+  /** Cada cuántos segundos se revisan las alertas de reabastecimiento; 0 lo desactiva. */
+  @IsInt()
+  @Min(0)
+  @Max(86400)
+  RESTOCK_ALERT_INTERVAL_SECONDS: number = 600;
+
   // ─── Correo ────────────────────────────────────────────────────────────────
 
   @IsEnum(MailTransport)

@@ -88,8 +88,8 @@ describe('Autenticación (e2e)', () => {
 
       expect(second.body).toEqual(first.body);
       expect(await prisma.user.count()).toBe(1);
-      expect(mail.lastTo('ana.lopez@example.com')?.subject).toMatch(
-        /Intento de registro/,
+      expect(mail.lastTo('ana.lopez@example.com')?.subject).toBe(
+        'Sign-up attempt with your email',
       );
     });
 
@@ -328,8 +328,8 @@ describe('Autenticación (e2e)', () => {
 
       await http().get('/api/v1/auth/me').set(bearer(current)).expect(200);
       await http().get('/api/v1/auth/me').set(bearer(other)).expect(401);
-      expect(mail.lastTo(customer.email)?.subject).toMatch(
-        /contraseña fue cambiada/,
+      expect(mail.lastTo(customer.email)?.subject).toBe(
+        'Your password was changed',
       );
     });
   });

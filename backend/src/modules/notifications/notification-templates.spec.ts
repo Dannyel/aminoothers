@@ -37,10 +37,10 @@ describe('plantillas de notificación', () => {
       }),
       ctx,
     );
-    expect(mail.subject).toBe('Su pedido PED-000007 va en camino');
+    expect(mail.subject).toBe('Your order PED-000007 is on its way');
     expect(mail.text).toContain('Cargo Expreso');
-    expect(mail.text).toContain('Número de guía: G-123');
-    expect(mail.text).toContain('Rastrear mi envío: https://rastreo.gt/G-123');
+    expect(mail.text).toContain('Tracking number: G-123');
+    expect(mail.text).toContain('Track my shipment: https://rastreo.gt/G-123');
   });
 
   it('el rechazo del comprobante muestra el motivo y el nuevo plazo', () => {
@@ -54,9 +54,9 @@ describe('plantillas de notificación', () => {
       }),
       ctx,
     );
-    expect(mail.subject).toContain('No pudimos verificar el pago');
-    expect(mail.text).toContain('Motivo: Monto no coincide');
-    expect(mail.text).toContain('antes del 2 de noviembre de 2026');
+    expect(mail.subject).toContain('We could not verify the payment');
+    expect(mail.text).toContain('Reason: Monto no coincide');
+    expect(mail.text).toContain('before November 2, 2026');
     expect(mail.text).toContain('https://farmacia.gt/cuenta/pedidos/o-1');
   });
 
@@ -79,9 +79,9 @@ describe('plantillas de notificación', () => {
       ctx,
     );
     expect(transfer.subject).toBe(
-      'Pago verificado: pedido PED-000007 confirmado',
+      'Payment verified: order PED-000007 confirmed',
     );
-    expect(cod.text).toContain('Pagará $156.00 en efectivo');
+    expect(cod.text).toContain('You will pay $156.00 in cash');
   });
 
   it('escapa en el HTML los textos que vienen del usuario', () => {
@@ -96,7 +96,7 @@ describe('plantillas de notificación', () => {
     );
     expect(mail.html).not.toContain('<script>');
     expect(mail.html).toContain('&lt;script&gt;');
-    expect(mail.html).toContain('Motivo: a &amp; b');
+    expect(mail.html).toContain('Reason: a &amp; b');
   });
 
   it('el resumen de inventario solo lista las alertas presentes', () => {
@@ -116,5 +116,56 @@ describe('plantillas de notificación', () => {
     expect(mail.text).toContain('2 lote(s) próximos a vencer');
     expect(mail.text).not.toContain('vencidos');
     expect(mail.text).toContain('https://farmacia.gt/admin/inventario');
+  });
+
+  it('el aviso de reabastecimiento enlaza al producto y aclara que no reserva', () => {
+    const mail = renderNotification(
+      NotificationType.RESTOCK_AVAILABLE,
+      {
+        productId: 'p-1',
+        productName: 'BPC-157 <5 mg>',
+        productSlug: 'bpc-157-5-mg',
+        customerName: 'Ana',
+      },
+      ctx,
+    );
+    expect(mail.subject).toBe('BPC-157 <5 mg> is back in stock');
+    expect(mail.text).toContain('Hi Ana,');
+    expect(mail.text).toContain('does not reserve any units');
+    expect(mail.text).toContain('https://farmacia.gt/productos/bpc-157-5-mg');
+    expect(mail.html).not.toContain('<5 mg>');
+  });
+
+  it('los correos a clientes van en inglés y los del personal en español', () => {
+    const customer = renderNotification(
+      NotificationType.ORDER_STATUS_CHANGED,
+      status({ to: OrderStatus.DELIVERED }),
+      ctx,
+    );
+    expect(customer.html).toContain('<html lang="en">');
+    expect(customer.html).toContain("If the button doesn't work");
+    const staff = renderNotification(
+      NotificationType.STAFF_TRANSFER_TO_VERIFY,
+      {
+        orderId: 'o-1',
+        number: 7,
+        total: '156.00',
+        customerName: 'Ana',
+        bankReference: null,
+      },
+      ctx,
+    );
+    expect(staff.subject).toBe('Comprobante por verificar: PED-000007');
+    expect(staff.html).toContain('<html lang="es">');
+  });
+
+  it('la cancelación pedida por el cliente se explica en inglés', () => {
+    const mail = renderNotification(
+      NotificationType.ORDER_STATUS_CHANGED,
+      status({ to: OrderStatus.CANCELLED, note: 'Cancelado por el cliente' }),
+      ctx,
+    );
+    expect(mail.text).toContain('Reason: cancelled at your request.');
+    expect(mail.text).not.toContain('Cancelado por el cliente');
   });
 });
